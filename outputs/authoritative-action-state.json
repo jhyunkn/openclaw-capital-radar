@@ -1,18 +1,16 @@
 {
-  "generatedAt": "2026-11-30T13:46:28.689Z",
+  "generatedAt": "2026-11-30T19:13:07.713Z",
   "layer": "authoritative-action-state",
   "policy": "All modules must obey this action state. Buy/trim/exit terms may remain visible as signal language, but execution permission is separate. Price zones are review zones only; verification, stale data, thesis gaps, risk budget, trim, and exit states override add proximity. Exit strategy must minimize loss intelligently rather than act as a dumb forced sell.",
   "summary": {
     "total": 15,
     "immediate": [],
     "lossControl": [
-      "AMZN",
       "TSLT",
       "TQQQ",
       "CONL",
       "DOGE",
-      "AVGO",
-      "VRT"
+      "AVGO"
     ],
     "blocked": [
       "AMZN",
@@ -42,7 +40,7 @@
   "actionStates": [
     {
       "ticker": "AMZN",
-      "price": 257.62,
+      "price": 257.72,
       "signal": "HOLD",
       "zone": {
         "state": "BETWEEN_LEVELS",
@@ -50,42 +48,42 @@
         "label": "Between major action levels"
       },
       "authority": {
-        "decision": "TRIM REVIEW",
-        "tone": "danger",
-        "urgency": "THIS WEEK",
-        "allowed": "Review staged trim / rebalance / rebound-exit paths only.",
-        "forbidden": "Do not add until trim watch clears.",
-        "reason": "Trim-watch state overrides add-zone proximity; objective is risk reduction with better execution, not forced selling."
+        "decision": "VERIFY FIRST",
+        "tone": "caution",
+        "urgency": "SOON",
+        "allowed": "Hold and verify live tape, thesis evidence, valuation, and source confidence.",
+        "forbidden": "No new capital from buy-zone proximity alone.",
+        "reason": "Portfolio decision state requires verification before exposure changes."
       },
       "levels": {
         "addZone": {
-          "low": 235.13,
-          "high": 248.87,
+          "low": 235.14,
+          "high": 248.86,
           "source": "ticker_specific_volatility_threshold"
         },
         "trimZone": {
-          "low": 280.11,
-          "high": 317.89,
+          "low": 280.13,
+          "high": 317.87,
           "source": "ticker_specific_volatility_threshold"
         },
         "stopReview": 222,
         "hardExit": 211,
         "volatility": {
-          "addPrice": 250.14,
-          "addPct": -2.9,
-          "trimPrice": 302.06,
-          "trimPct": 17.25,
-          "riskReviewPrice": 221.74,
-          "riskReviewPct": -13.93,
+          "addPrice": 250.26,
+          "addPct": -2.89,
+          "trimPrice": 302.05,
+          "trimPct": 17.2,
+          "riskReviewPrice": 221.93,
+          "riskReviewPct": -13.89,
           "formula": "volatility_adjusted_thresholds_v1 using annualized 20D realized volatility from sparkline log returns; low-vol names get tighter bands, high-vol/levered names get wider bands.",
           "exposureType": "standard_equity"
         },
         "nearestBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 250.14,
-          "thresholdPct": -2.9,
+          "value": 250.26,
+          "thresholdPct": -2.89,
           "tone": "positive",
-          "distancePct": -2.9035012809564544,
+          "distancePct": -2.8946143101040027,
           "source": "signalThresholds"
         }
       },
@@ -93,35 +91,35 @@
         {
           "key": "trimHigh",
           "label": "Trim high / target",
-          "price": 317.89,
+          "price": 317.87,
           "role": "trim",
           "pctOfRange": 100
         },
         {
           "key": "trimLow",
           "label": "Trim review",
-          "price": 280.11,
+          "price": 280.13,
           "role": "trim",
           "pctOfRange": 65
         },
         {
           "key": "current",
           "label": "Current price",
-          "price": 257.62,
-          "role": "danger",
+          "price": 257.72,
+          "role": "caution",
           "pctOfRange": 44
         },
         {
           "key": "addHigh",
           "label": "Buy review high",
-          "price": 248.87,
+          "price": 248.86,
           "role": "add",
           "pctOfRange": 35
         },
         {
           "key": "addLow",
           "label": "Buy review low",
-          "price": 235.13,
+          "price": 235.14,
           "role": "add",
           "pctOfRange": 23
         },
@@ -149,21 +147,21 @@
       },
       "permissionModel": {
         "signalLanguage": "HOLD_ZONE",
-        "executionPermission": "TRIM REVIEW",
+        "executionPermission": "VERIFY FIRST",
         "capitalAllowed": false,
-        "lossMinimizationRequired": true,
-        "blocker": "Trim-watch state overrides add-zone proximity; objective is risk reduction with better execution, not forced selling."
+        "lossMinimizationRequired": false,
+        "blocker": "Portfolio decision state requires verification before exposure changes."
       },
       "moduleDirective": {
         "buyZoneLabel": "Buy review zone",
-        "chartBadge": "TRIM REVIEW · THIS WEEK",
-        "actionBandOverride": "Trim-watch state overrides add-zone proximity; objective is risk reduction with better execution, not forced selling.",
+        "chartBadge": "VERIFY FIRST · SOON",
+        "actionBandOverride": "Portfolio decision state requires verification before exposure changes.",
         "proximityEligible": false
       }
     },
     {
       "ticker": "META",
-      "price": 634.7,
+      "price": 632,
       "signal": "HOLD",
       "zone": {
         "state": "BETWEEN_LEVELS",
@@ -180,33 +178,33 @@
       },
       "levels": {
         "addZone": {
-          "low": 579.21,
-          "high": 613.79,
+          "low": 576.24,
+          "high": 611.76,
           "source": "ticker_specific_volatility_threshold"
         },
         "trimZone": {
-          "low": 688.27,
-          "high": 784.73,
+          "low": 685.45,
+          "high": 780.55,
           "source": "ticker_specific_volatility_threshold"
         },
-        "stopReview": 546,
-        "hardExit": 520,
+        "stopReview": 544,
+        "hardExit": 518,
         "volatility": {
-          "addPrice": 615.54,
-          "addPct": -3.02,
-          "trimPrice": 748.35,
-          "trimPct": 17.91,
-          "riskReviewPrice": 542.73,
-          "riskReviewPct": -14.49,
+          "addPrice": 613,
+          "addPct": -3.01,
+          "trimPrice": 744.74,
+          "trimPct": 17.84,
+          "riskReviewPrice": 540.78,
+          "riskReviewPct": -14.43,
           "formula": "volatility_adjusted_thresholds_v1 using annualized 20D realized volatility from sparkline log returns; low-vol names get tighter bands, high-vol/levered names get wider bands.",
           "exposureType": "standard_equity"
         },
         "nearestBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 615.54,
-          "thresholdPct": -3.02,
+          "value": 613,
+          "thresholdPct": -3.01,
           "tone": "positive",
-          "distancePct": -3.0187490152828236,
+          "distancePct": -3.0063291139240507,
           "source": "signalThresholds"
         }
       },
@@ -214,49 +212,49 @@
         {
           "key": "trimHigh",
           "label": "Trim high / target",
-          "price": 784.73,
+          "price": 780.55,
           "role": "trim",
           "pctOfRange": 100
         },
         {
           "key": "trimLow",
           "label": "Trim review",
-          "price": 688.27,
+          "price": 685.45,
           "role": "trim",
           "pctOfRange": 64
         },
         {
           "key": "current",
           "label": "Current price",
-          "price": 634.7,
+          "price": 632,
           "role": "caution",
           "pctOfRange": 43
         },
         {
           "key": "addHigh",
           "label": "Buy review high",
-          "price": 613.79,
+          "price": 611.76,
           "role": "add",
-          "pctOfRange": 35
+          "pctOfRange": 36
         },
         {
           "key": "addLow",
           "label": "Buy review low",
-          "price": 579.21,
+          "price": 576.24,
           "role": "add",
           "pctOfRange": 22
         },
         {
           "key": "stopReview",
           "label": "Stop / review",
-          "price": 546,
+          "price": 544,
           "role": "risk",
           "pctOfRange": 10
         },
         {
           "key": "hardExit",
           "label": "Hard exit",
-          "price": 520,
+          "price": 518,
           "role": "danger",
           "pctOfRange": 0
         }
@@ -284,7 +282,7 @@
     },
     {
       "ticker": "TSLT",
-      "price": 15.92,
+      "price": 15.78,
       "signal": "TRIM WATCH",
       "zone": {
         "state": "BELOW_HARD_EXIT",
@@ -306,28 +304,28 @@
           "source": "ticker_specific_volatility_threshold"
         },
         "trimZone": {
-          "low": 24.92,
-          "high": 29.58,
+          "low": 24.93,
+          "high": 29.57,
           "source": "ticker_specific_volatility_threshold"
         },
         "stopReview": 19,
         "hardExit": 18.25,
         "volatility": {
-          "addPrice": 14.35,
+          "addPrice": 14.22,
           "addPct": -9.88,
-          "trimPrice": 21.33,
+          "trimPrice": 21.15,
           "trimPct": 34,
-          "riskReviewPrice": 10.51,
+          "riskReviewPrice": 10.41,
           "riskReviewPct": -34,
           "formula": "volatility_adjusted_thresholds_v1 using annualized 20D realized volatility from sparkline log returns; low-vol names get tighter bands, high-vol/levered names get wider bands.",
           "exposureType": "levered"
         },
         "nearestBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 14.35,
+          "value": 14.22,
           "thresholdPct": -9.88,
           "tone": "positive",
-          "distancePct": -9.861809045226133,
+          "distancePct": -9.885931558935354,
           "source": "signalThresholds"
         }
       },
@@ -335,14 +333,14 @@
         {
           "key": "trimHigh",
           "label": "Trim high / target",
-          "price": 29.58,
+          "price": 29.57,
           "role": "trim",
           "pctOfRange": 100
         },
         {
           "key": "trimLow",
           "label": "Trim review",
-          "price": 24.92,
+          "price": 24.93,
           "role": "trim",
           "pctOfRange": 66
         },
@@ -351,7 +349,7 @@
           "label": "Buy review high",
           "price": 22.39,
           "role": "invalidated",
-          "pctOfRange": 47
+          "pctOfRange": 48
         },
         {
           "key": "addLow",
@@ -372,12 +370,12 @@
           "label": "Hard exit",
           "price": 18.25,
           "role": "danger",
-          "pctOfRange": 17
+          "pctOfRange": 18
         },
         {
           "key": "current",
           "label": "Current price",
-          "price": 15.92,
+          "price": 15.78,
           "role": "danger",
           "pctOfRange": 0
         }
@@ -405,7 +403,7 @@
     },
     {
       "ticker": "TQQQ",
-      "price": 49.81,
+      "price": 50.75,
       "signal": "TRIM WATCH",
       "zone": {
         "state": "BETWEEN_LEVELS",
@@ -422,33 +420,33 @@
       },
       "levels": {
         "addZone": {
-          "low": 44.6,
-          "high": 49.05,
+          "low": 45.44,
+          "high": 49.97,
           "source": "ticker_specific_volatility_threshold"
         },
         "trimZone": {
-          "low": 52.4,
-          "high": 63.16,
+          "low": 53.39,
+          "high": 64.35,
           "source": "ticker_specific_volatility_threshold"
         },
-        "stopReview": 42.84,
-        "hardExit": 40.84,
+        "stopReview": 43.64,
+        "hardExit": 41.62,
         "volatility": {
-          "addPrice": 44.89,
+          "addPrice": 45.74,
           "addPct": -9.88,
-          "trimPrice": 66.75,
+          "trimPrice": 68.01,
           "trimPct": 34,
-          "riskReviewPrice": 32.87,
+          "riskReviewPrice": 33.49,
           "riskReviewPct": -34,
           "formula": "volatility_adjusted_thresholds_v1 using annualized 20D realized volatility from sparkline log returns; low-vol names get tighter bands, high-vol/levered names get wider bands.",
           "exposureType": "levered"
         },
         "nearestBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 44.89,
+          "value": 45.74,
           "thresholdPct": -9.88,
           "tone": "positive",
-          "distancePct": -9.877534631600083,
+          "distancePct": -9.871921182266007,
           "source": "signalThresholds"
         }
       },
@@ -456,49 +454,49 @@
         {
           "key": "trimHigh",
           "label": "Trim high / target",
-          "price": 63.16,
+          "price": 64.35,
           "role": "trim",
           "pctOfRange": 100
         },
         {
           "key": "trimLow",
           "label": "Trim review",
-          "price": 52.4,
+          "price": 53.39,
           "role": "trim",
           "pctOfRange": 52
         },
         {
           "key": "current",
           "label": "Current price",
-          "price": 49.81,
+          "price": 50.75,
           "role": "danger",
           "pctOfRange": 40
         },
         {
           "key": "addHigh",
           "label": "Buy review high",
-          "price": 49.05,
+          "price": 49.97,
           "role": "add",
           "pctOfRange": 37
         },
         {
           "key": "addLow",
           "label": "Buy review low",
-          "price": 44.6,
+          "price": 45.44,
           "role": "add",
           "pctOfRange": 17
         },
         {
           "key": "stopReview",
           "label": "Stop / review",
-          "price": 42.84,
+          "price": 43.64,
           "role": "risk",
           "pctOfRange": 9
         },
         {
           "key": "hardExit",
           "label": "Hard exit",
-          "price": 40.84,
+          "price": 41.62,
           "role": "danger",
           "pctOfRange": 0
         }
@@ -526,7 +524,7 @@
     },
     {
       "ticker": "CONL",
-      "price": 1.68,
+      "price": 1.63,
       "signal": "EXIT REVIEW",
       "zone": {
         "state": "BELOW_HARD_EXIT",
@@ -543,33 +541,33 @@
       },
       "levels": {
         "addZone": {
-          "low": 8.159,
-          "high": 8.641,
+          "low": 8.16,
+          "high": 8.64,
           "source": "ticker_specific_volatility_threshold"
         },
         "trimZone": {
-          "low": 9.286,
-          "high": 10.114,
+          "low": 9.289,
+          "high": 10.111,
           "source": "ticker_specific_volatility_threshold"
         },
         "stopReview": 7.8,
         "hardExit": 7.7,
         "volatility": {
-          "addPrice": 1.51,
+          "addPrice": 1.47,
           "addPct": -9.88,
-          "trimPrice": 2.25,
+          "trimPrice": 2.18,
           "trimPct": 34,
-          "riskReviewPrice": 1.11,
+          "riskReviewPrice": 1.08,
           "riskReviewPct": -34,
           "formula": "volatility_adjusted_thresholds_v1 using annualized 20D realized volatility from sparkline log returns; low-vol names get tighter bands, high-vol/levered names get wider bands.",
           "exposureType": "levered"
         },
         "nearestBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 1.51,
+          "value": 1.47,
           "thresholdPct": -9.88,
           "tone": "positive",
-          "distancePct": -10.119047619047615,
+          "distancePct": -9.815950920245395,
           "source": "signalThresholds"
         }
       },
@@ -577,28 +575,28 @@
         {
           "key": "trimHigh",
           "label": "Trim high / target",
-          "price": 10.114,
+          "price": 10.111,
           "role": "trim",
           "pctOfRange": 100
         },
         {
           "key": "trimLow",
           "label": "Trim review",
-          "price": 9.286,
+          "price": 9.289,
           "role": "trim",
           "pctOfRange": 90
         },
         {
           "key": "addHigh",
           "label": "Buy review high",
-          "price": 8.641,
+          "price": 8.64,
           "role": "invalidated",
           "pctOfRange": 83
         },
         {
           "key": "addLow",
           "label": "Buy review low",
-          "price": 8.159,
+          "price": 8.16,
           "role": "invalidated",
           "pctOfRange": 77
         },
@@ -614,12 +612,12 @@
           "label": "Hard exit",
           "price": 7.7,
           "role": "danger",
-          "pctOfRange": 71
+          "pctOfRange": 72
         },
         {
           "key": "current",
           "label": "Current price",
-          "price": 1.68,
+          "price": 1.63,
           "role": "danger",
           "pctOfRange": 0
         }
@@ -768,7 +766,7 @@
     },
     {
       "ticker": "SPY",
-      "price": 730.9,
+      "price": 733.39,
       "signal": "HOLD",
       "zone": {
         "state": "BETWEEN_LEVELS",
@@ -785,33 +783,33 @@
       },
       "levels": {
         "addZone": {
-          "low": 668.66,
-          "high": 705.34,
+          "low": 671.64,
+          "high": 707.36,
           "source": "ticker_specific_volatility_threshold"
         },
         "trimZone": {
-          "low": 804.81,
-          "high": 891.19,
+          "low": 806.82,
+          "high": 894.18,
           "source": "ticker_specific_volatility_threshold"
         },
-        "stopReview": 629,
-        "hardExit": 599,
+        "stopReview": 631,
+        "hardExit": 601,
         "volatility": {
-          "addPrice": 717.49,
+          "addPrice": 720,
           "addPct": -1.83,
-          "trimPrice": 801.85,
-          "trimPct": 9.71,
-          "riskReviewPrice": 677.96,
-          "riskReviewPct": -7.24,
+          "trimPrice": 804.29,
+          "trimPct": 9.67,
+          "riskReviewPrice": 680.52,
+          "riskReviewPct": -7.21,
           "formula": "volatility_adjusted_thresholds_v1 using annualized 20D realized volatility from sparkline log returns; low-vol names get tighter bands, high-vol/levered names get wider bands.",
           "exposureType": "low_vol_quality"
         },
         "nearestBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 717.49,
+          "value": 720,
           "thresholdPct": -1.83,
           "tone": "positive",
-          "distancePct": -1.8347243124914445,
+          "distancePct": -1.825768008835679,
           "source": "signalThresholds"
         }
       },
@@ -819,49 +817,49 @@
         {
           "key": "trimHigh",
           "label": "Trim high / target",
-          "price": 891.19,
+          "price": 894.18,
           "role": "trim",
           "pctOfRange": 100
         },
         {
           "key": "trimLow",
           "label": "Trim review",
-          "price": 804.81,
+          "price": 806.82,
           "role": "trim",
           "pctOfRange": 70
         },
         {
           "key": "current",
           "label": "Current price",
-          "price": 730.9,
+          "price": 733.39,
           "role": "caution",
           "pctOfRange": 45
         },
         {
           "key": "addHigh",
           "label": "Buy review high",
-          "price": 705.34,
+          "price": 707.36,
           "role": "add",
           "pctOfRange": 36
         },
         {
           "key": "addLow",
           "label": "Buy review low",
-          "price": 668.66,
+          "price": 671.64,
           "role": "add",
           "pctOfRange": 24
         },
         {
           "key": "stopReview",
           "label": "Stop / review",
-          "price": 629,
+          "price": 631,
           "role": "risk",
           "pctOfRange": 10
         },
         {
           "key": "hardExit",
           "label": "Hard exit",
-          "price": 599,
+          "price": 601,
           "role": "danger",
           "pctOfRange": 0
         }
@@ -889,7 +887,7 @@
     },
     {
       "ticker": "MA",
-      "price": 667,
+      "price": 662.44,
       "signal": "HOLD",
       "zone": {
         "state": "BETWEEN_LEVELS",
@@ -906,33 +904,33 @@
       },
       "levels": {
         "addZone": {
-          "low": 611.12,
-          "high": 642.88,
+          "low": 606.13,
+          "high": 638.87,
           "source": "ticker_specific_volatility_threshold"
         },
         "trimZone": {
-          "low": 734.67,
-          "high": 812.33,
+          "low": 729.73,
+          "high": 807.27,
           "source": "ticker_specific_volatility_threshold"
         },
-        "stopReview": 574,
-        "hardExit": 547,
+        "stopReview": 570,
+        "hardExit": 543,
         "volatility": {
-          "addPrice": 655.47,
+          "addPrice": 650.95,
           "addPct": -1.73,
-          "trimPrice": 728.63,
-          "trimPct": 9.24,
-          "riskReviewPrice": 621.41,
-          "riskReviewPct": -6.84,
+          "trimPrice": 723.79,
+          "trimPct": 9.26,
+          "riskReviewPrice": 617.04,
+          "riskReviewPct": -6.85,
           "formula": "volatility_adjusted_thresholds_v1 using annualized 20D realized volatility from sparkline log returns; low-vol names get tighter bands, high-vol/levered names get wider bands.",
           "exposureType": "low_vol_quality"
         },
         "nearestBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 655.47,
+          "value": 650.95,
           "thresholdPct": -1.73,
           "tone": "positive",
-          "distancePct": -1.7286356821589164,
+          "distancePct": -1.734496709135923,
           "source": "signalThresholds"
         }
       },
@@ -940,49 +938,49 @@
         {
           "key": "trimHigh",
           "label": "Trim high / target",
-          "price": 812.33,
+          "price": 807.27,
           "role": "trim",
           "pctOfRange": 100
         },
         {
           "key": "trimLow",
           "label": "Trim review",
-          "price": 734.67,
+          "price": 729.73,
           "role": "trim",
           "pctOfRange": 71
         },
         {
           "key": "current",
           "label": "Current price",
-          "price": 667,
+          "price": 662.44,
           "role": "caution",
           "pctOfRange": 45
         },
         {
           "key": "addHigh",
           "label": "Buy review high",
-          "price": 642.88,
+          "price": 638.87,
           "role": "add",
           "pctOfRange": 36
         },
         {
           "key": "addLow",
           "label": "Buy review low",
-          "price": 611.12,
+          "price": 606.13,
           "role": "add",
           "pctOfRange": 24
         },
         {
           "key": "stopReview",
           "label": "Stop / review",
-          "price": 574,
+          "price": 570,
           "role": "risk",
           "pctOfRange": 10
         },
         {
           "key": "hardExit",
           "label": "Hard exit",
-          "price": 547,
+          "price": 543,
           "role": "danger",
           "pctOfRange": 0
         }
@@ -1010,7 +1008,7 @@
     },
     {
       "ticker": "BMNR",
-      "price": 13.7,
+      "price": 13.59,
       "signal": "INVESTIGATE",
       "zone": {
         "state": "BETWEEN_LEVELS",
@@ -1027,33 +1025,33 @@
       },
       "levels": {
         "addZone": {
-          "low": 11.77,
-          "high": 13.03,
+          "low": 11.67,
+          "high": 12.93,
           "source": "ticker_specific_volatility_threshold"
         },
         "trimZone": {
-          "low": 13.94,
-          "high": 16.61,
+          "low": 13.83,
+          "high": 16.48,
           "source": "ticker_specific_volatility_threshold"
         },
-        "stopReview": 12.33,
-        "hardExit": 11.64,
+        "stopReview": 12.23,
+        "hardExit": 11.55,
         "volatility": {
-          "addPrice": 12.54,
+          "addPrice": 12.43,
           "addPct": -8.5,
-          "trimPrice": 17.98,
+          "trimPrice": 17.84,
           "trimPct": 31.25,
-          "riskReviewPrice": 9.32,
+          "riskReviewPrice": 9.24,
           "riskReviewPct": -32,
           "formula": "volatility_adjusted_thresholds_v1 using annualized 20D realized volatility from sparkline log returns; low-vol names get tighter bands, high-vol/levered names get wider bands.",
           "exposureType": "high_vol_speculative"
         },
         "nearestBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 12.54,
+          "value": 12.43,
           "thresholdPct": -8.5,
           "tone": "positive",
-          "distancePct": -8.467153284671534,
+          "distancePct": -8.535688005886682,
           "source": "signalThresholds"
         }
       },
@@ -1061,49 +1059,49 @@
         {
           "key": "trimHigh",
           "label": "Trim high / target",
-          "price": 16.61,
+          "price": 16.48,
           "role": "trim",
           "pctOfRange": 100
         },
         {
           "key": "trimLow",
           "label": "Trim review",
-          "price": 13.94,
+          "price": 13.83,
           "role": "trim",
           "pctOfRange": 46
         },
         {
           "key": "current",
           "label": "Current price",
-          "price": 13.7,
+          "price": 13.59,
           "role": "caution",
           "pctOfRange": 41
         },
         {
           "key": "addHigh",
           "label": "Buy review high",
-          "price": 13.03,
+          "price": 12.93,
           "role": "add",
           "pctOfRange": 28
         },
         {
           "key": "stopReview",
           "label": "Stop / review",
-          "price": 12.33,
+          "price": 12.23,
           "role": "risk",
           "pctOfRange": 14
         },
         {
           "key": "addLow",
           "label": "Buy review low",
-          "price": 11.77,
+          "price": 11.67,
           "role": "add",
-          "pctOfRange": 3
+          "pctOfRange": 2
         },
         {
           "key": "hardExit",
           "label": "Hard exit",
-          "price": 11.64,
+          "price": 11.55,
           "role": "danger",
           "pctOfRange": 0
         }
@@ -1131,7 +1129,7 @@
     },
     {
       "ticker": "NFLX",
-      "price": 60.46,
+      "price": 61.54,
       "signal": "HOLD / WATCH",
       "zone": {
         "state": "BETWEEN_LEVELS",
@@ -1148,33 +1146,33 @@
       },
       "levels": {
         "addZone": {
-          "low": 54.04,
-          "high": 57.2,
+          "low": 55.01,
+          "high": 58.23,
           "source": "ticker_specific_volatility_threshold"
         },
         "trimZone": {
-          "low": 64.71,
-          "high": 71.93,
+          "low": 65.85,
+          "high": 73.23,
           "source": "ticker_specific_volatility_threshold"
         },
-        "stopReview": 53.2,
-        "hardExit": 50.79,
+        "stopReview": 54.16,
+        "hardExit": 51.69,
         "volatility": {
-          "addPrice": 58.96,
-          "addPct": -2.48,
-          "trimPrice": 69.45,
-          "trimPct": 14.87,
-          "riskReviewPrice": 53.27,
-          "riskReviewPct": -11.89,
+          "addPrice": 60.01,
+          "addPct": -2.49,
+          "trimPrice": 70.72,
+          "trimPct": 14.92,
+          "riskReviewPrice": 54.2,
+          "riskReviewPct": -11.93,
           "formula": "volatility_adjusted_thresholds_v1 using annualized 20D realized volatility from sparkline log returns; low-vol names get tighter bands, high-vol/levered names get wider bands.",
           "exposureType": "standard_equity"
         },
         "nearestBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 58.96,
-          "thresholdPct": -2.48,
+          "value": 60.01,
+          "thresholdPct": -2.49,
           "tone": "positive",
-          "distancePct": -2.480979159775058,
+          "distancePct": -2.4861878453038693,
           "source": "signalThresholds"
         }
       },
@@ -1182,49 +1180,49 @@
         {
           "key": "trimHigh",
           "label": "Trim high / target",
-          "price": 71.93,
+          "price": 73.23,
           "role": "trim",
           "pctOfRange": 100
         },
         {
           "key": "trimLow",
           "label": "Trim review",
-          "price": 64.71,
+          "price": 65.85,
           "role": "trim",
           "pctOfRange": 66
         },
         {
           "key": "current",
           "label": "Current price",
-          "price": 60.46,
+          "price": 61.54,
           "role": "caution",
           "pctOfRange": 46
         },
         {
           "key": "addHigh",
           "label": "Buy review high",
-          "price": 57.2,
+          "price": 58.23,
           "role": "add",
           "pctOfRange": 30
         },
         {
           "key": "addLow",
           "label": "Buy review low",
-          "price": 54.04,
+          "price": 55.01,
           "role": "add",
           "pctOfRange": 15
         },
         {
           "key": "stopReview",
           "label": "Stop / review",
-          "price": 53.2,
+          "price": 54.16,
           "role": "risk",
           "pctOfRange": 11
         },
         {
           "key": "hardExit",
           "label": "Hard exit",
-          "price": 50.79,
+          "price": 51.69,
           "role": "danger",
           "pctOfRange": 0
         }
@@ -1252,7 +1250,7 @@
     },
     {
       "ticker": "IAU",
-      "price": 68.35,
+      "price": 68.3,
       "signal": "REVIEW",
       "zone": {
         "state": "BETWEEN_LEVELS",
@@ -1269,33 +1267,33 @@
       },
       "levels": {
         "addZone": {
-          "low": 62.45,
-          "high": 66.05,
+          "low": 62.43,
+          "high": 65.98,
           "source": "ticker_specific_volatility_threshold"
         },
         "trimZone": {
           "low": 74.5,
-          "high": 84.07,
+          "high": 83.96,
           "source": "ticker_specific_volatility_threshold"
         },
-        "stopReview": 58.78,
-        "hardExit": 56.05,
+        "stopReview": 58.74,
+        "hardExit": 56.01,
         "volatility": {
           "addPrice": 66.64,
-          "addPct": -2.5,
-          "trimPrice": 78.61,
-          "trimPct": 15.01,
-          "riskReviewPrice": 60.14,
-          "riskReviewPct": -12.01,
+          "addPct": -2.43,
+          "trimPrice": 78.29,
+          "trimPct": 14.62,
+          "riskReviewPrice": 60.33,
+          "riskReviewPct": -11.68,
           "formula": "volatility_adjusted_thresholds_v1 using annualized 20D realized volatility from sparkline log returns; low-vol names get tighter bands, high-vol/levered names get wider bands.",
           "exposureType": "standard_equity"
         },
         "nearestBoundary": {
           "label": "vol-adjusted add zone",
           "value": 66.64,
-          "thresholdPct": -2.5,
+          "thresholdPct": -2.43,
           "tone": "positive",
-          "distancePct": -2.5018288222384695,
+          "distancePct": -2.43045387994143,
           "source": "signalThresholds"
         }
       },
@@ -1303,7 +1301,7 @@
         {
           "key": "trimHigh",
           "label": "Trim high / target",
-          "price": 84.07,
+          "price": 83.96,
           "role": "trim",
           "pctOfRange": 100
         },
@@ -1317,35 +1315,35 @@
         {
           "key": "current",
           "label": "Current price",
-          "price": 68.35,
+          "price": 68.3,
           "role": "caution",
           "pctOfRange": 44
         },
         {
           "key": "addHigh",
           "label": "Buy review high",
-          "price": 66.05,
+          "price": 65.98,
           "role": "add",
           "pctOfRange": 36
         },
         {
           "key": "addLow",
           "label": "Buy review low",
-          "price": 62.45,
+          "price": 62.43,
           "role": "add",
           "pctOfRange": 23
         },
         {
           "key": "stopReview",
           "label": "Stop / review",
-          "price": 58.78,
+          "price": 58.74,
           "role": "risk",
           "pctOfRange": 10
         },
         {
           "key": "hardExit",
           "label": "Hard exit",
-          "price": 56.05,
+          "price": 56.01,
           "role": "danger",
           "pctOfRange": 0
         }
@@ -1373,7 +1371,7 @@
     },
     {
       "ticker": "VST",
-      "price": 124.75,
+      "price": 125.71,
       "signal": "REVIEW",
       "zone": {
         "state": "BETWEEN_LEVELS",
@@ -1390,33 +1388,33 @@
       },
       "levels": {
         "addZone": {
-          "low": 110.65,
-          "high": 118.35,
+          "low": 111.63,
+          "high": 119.37,
           "source": "ticker_specific_volatility_threshold"
         },
         "trimZone": {
-          "low": 130.69,
-          "high": 151.31,
+          "low": 131.61,
+          "high": 152.39,
           "source": "ticker_specific_volatility_threshold"
         },
-        "stopReview": 110,
-        "hardExit": 105,
+        "stopReview": 111,
+        "hardExit": 106,
         "volatility": {
-          "addPrice": 119.34,
-          "addPct": -4.34,
-          "trimPrice": 156.31,
-          "trimPct": 25.3,
-          "riskReviewPrice": 98.77,
-          "riskReviewPct": -20.83,
+          "addPrice": 120.23,
+          "addPct": -4.36,
+          "trimPrice": 157.66,
+          "trimPct": 25.42,
+          "riskReviewPrice": 99.4,
+          "riskReviewPct": -20.93,
           "formula": "volatility_adjusted_thresholds_v1 using annualized 20D realized volatility from sparkline log returns; low-vol names get tighter bands, high-vol/levered names get wider bands.",
           "exposureType": "standard_equity"
         },
         "nearestBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 119.34,
-          "thresholdPct": -4.34,
+          "value": 120.23,
+          "thresholdPct": -4.36,
           "tone": "positive",
-          "distancePct": -4.3366733466933844,
+          "distancePct": -4.359239519529067,
           "source": "signalThresholds"
         }
       },
@@ -1424,49 +1422,49 @@
         {
           "key": "trimHigh",
           "label": "Trim high / target",
-          "price": 151.31,
+          "price": 152.39,
           "role": "trim",
           "pctOfRange": 100
         },
         {
           "key": "trimLow",
           "label": "Trim review",
-          "price": 130.69,
+          "price": 131.61,
           "role": "trim",
           "pctOfRange": 55
         },
         {
           "key": "current",
           "label": "Current price",
-          "price": 124.75,
+          "price": 125.71,
           "role": "caution",
-          "pctOfRange": 43
+          "pctOfRange": 42
         },
         {
           "key": "addHigh",
           "label": "Buy review high",
-          "price": 118.35,
+          "price": 119.37,
           "role": "add",
           "pctOfRange": 29
         },
         {
           "key": "addLow",
           "label": "Buy review low",
-          "price": 110.65,
+          "price": 111.63,
           "role": "add",
           "pctOfRange": 12
         },
         {
           "key": "stopReview",
           "label": "Stop / review",
-          "price": 110,
+          "price": 111,
           "role": "risk",
           "pctOfRange": 11
         },
         {
           "key": "hardExit",
           "label": "Hard exit",
-          "price": 105,
+          "price": 106,
           "role": "danger",
           "pctOfRange": 0
         }
@@ -1494,7 +1492,7 @@
     },
     {
       "ticker": "UBER",
-      "price": 66.64,
+      "price": 66.09,
       "signal": "REVIEW",
       "zone": {
         "state": "BETWEEN_LEVELS",
@@ -1511,33 +1509,33 @@
       },
       "levels": {
         "addZone": {
-          "low": 60.89,
-          "high": 64.39,
+          "low": 60.38,
+          "high": 63.87,
           "source": "ticker_specific_volatility_threshold"
         },
         "trimZone": {
-          "low": 72.61,
-          "high": 82,
+          "low": 72.01,
+          "high": 81.32,
           "source": "ticker_specific_volatility_threshold"
         },
-        "stopReview": 57.31,
-        "hardExit": 54.64,
+        "stopReview": 56.84,
+        "hardExit": 54.19,
         "volatility": {
-          "addPrice": 64.95,
+          "addPrice": 64.41,
           "addPct": -2.54,
-          "trimPrice": 76.78,
+          "trimPrice": 76.15,
           "trimPct": 15.21,
-          "riskReviewPrice": 58.52,
+          "riskReviewPrice": 58.04,
           "riskReviewPct": -12.18,
           "formula": "volatility_adjusted_thresholds_v1 using annualized 20D realized volatility from sparkline log returns; low-vol names get tighter bands, high-vol/levered names get wider bands.",
           "exposureType": "standard_equity"
         },
         "nearestBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 64.95,
+          "value": 64.41,
           "thresholdPct": -2.54,
           "tone": "positive",
-          "distancePct": -2.5360144057623013,
+          "distancePct": -2.5419881979119485,
           "source": "signalThresholds"
         }
       },
@@ -1545,49 +1543,49 @@
         {
           "key": "trimHigh",
           "label": "Trim high / target",
-          "price": 82,
+          "price": 81.32,
           "role": "trim",
           "pctOfRange": 100
         },
         {
           "key": "trimLow",
           "label": "Trim review",
-          "price": 72.61,
+          "price": 72.01,
           "role": "trim",
           "pctOfRange": 66
         },
         {
           "key": "current",
           "label": "Current price",
-          "price": 66.64,
+          "price": 66.09,
           "role": "caution",
           "pctOfRange": 44
         },
         {
           "key": "addHigh",
           "label": "Buy review high",
-          "price": 64.39,
+          "price": 63.87,
           "role": "add",
           "pctOfRange": 36
         },
         {
           "key": "addLow",
           "label": "Buy review low",
-          "price": 60.89,
+          "price": 60.38,
           "role": "add",
           "pctOfRange": 23
         },
         {
           "key": "stopReview",
           "label": "Stop / review",
-          "price": 57.31,
+          "price": 56.84,
           "role": "risk",
           "pctOfRange": 10
         },
         {
           "key": "hardExit",
           "label": "Hard exit",
-          "price": 54.64,
+          "price": 54.19,
           "role": "danger",
           "pctOfRange": 0
         }
@@ -1615,7 +1613,7 @@
     },
     {
       "ticker": "AVGO",
-      "price": 319.07,
+      "price": 328.44,
       "signal": "REVIEW",
       "zone": {
         "state": "BETWEEN_LEVELS",
@@ -1632,33 +1630,33 @@
       },
       "levels": {
         "addZone": {
-          "low": 290.54,
-          "high": 309.46,
+          "low": 298.44,
+          "high": 318.56,
           "source": "ticker_specific_volatility_threshold"
         },
         "trimZone": {
-          "low": 340.85,
-          "high": 399.15,
+          "low": 351.39,
+          "high": 410.61,
           "source": "ticker_specific_volatility_threshold"
         },
-        "stopReview": 274,
-        "hardExit": 262,
+        "stopReview": 282,
+        "hardExit": 269,
         "volatility": {
-          "addPrice": 305.22,
+          "addPrice": 314.2,
           "addPct": -4.34,
-          "trimPrice": 399.81,
-          "trimPct": 25.31,
-          "riskReviewPrice": 252.6,
-          "riskReviewPct": -20.83,
+          "trimPrice": 411.47,
+          "trimPct": 25.28,
+          "riskReviewPrice": 260.09,
+          "riskReviewPct": -20.81,
           "formula": "volatility_adjusted_thresholds_v1 using annualized 20D realized volatility from sparkline log returns; low-vol names get tighter bands, high-vol/levered names get wider bands.",
           "exposureType": "standard_equity"
         },
         "nearestBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 305.22,
+          "value": 314.2,
           "thresholdPct": -4.34,
           "tone": "positive",
-          "distancePct": -4.34074027642836,
+          "distancePct": -4.335647302399223,
           "source": "signalThresholds"
         }
       },
@@ -1666,49 +1664,49 @@
         {
           "key": "trimHigh",
           "label": "Trim high / target",
-          "price": 399.15,
+          "price": 410.61,
           "role": "trim",
           "pctOfRange": 100
         },
         {
           "key": "trimLow",
           "label": "Trim review",
-          "price": 340.85,
+          "price": 351.39,
           "role": "trim",
-          "pctOfRange": 57
+          "pctOfRange": 58
         },
         {
           "key": "current",
           "label": "Current price",
-          "price": 319.07,
+          "price": 328.44,
           "role": "danger",
           "pctOfRange": 42
         },
         {
           "key": "addHigh",
           "label": "Buy review high",
-          "price": 309.46,
+          "price": 318.56,
           "role": "add",
           "pctOfRange": 35
         },
         {
           "key": "addLow",
           "label": "Buy review low",
-          "price": 290.54,
+          "price": 298.44,
           "role": "add",
           "pctOfRange": 21
         },
         {
           "key": "stopReview",
           "label": "Stop / review",
-          "price": 274,
+          "price": 282,
           "role": "risk",
           "pctOfRange": 9
         },
         {
           "key": "hardExit",
           "label": "Hard exit",
-          "price": 262,
+          "price": 269,
           "role": "danger",
           "pctOfRange": 0
         }
@@ -1736,7 +1734,7 @@
     },
     {
       "ticker": "VRT",
-      "price": 184.2,
+      "price": 186.09,
       "signal": "REVIEW",
       "zone": {
         "state": "BETWEEN_LEVELS",
@@ -1744,42 +1742,42 @@
         "label": "Between major action levels"
       },
       "authority": {
-        "decision": "TRIM REVIEW",
-        "tone": "danger",
-        "urgency": "THIS WEEK",
-        "allowed": "Review staged trim / rebalance / rebound-exit paths only.",
-        "forbidden": "Do not add until trim watch clears.",
-        "reason": "Trim-watch state overrides add-zone proximity; objective is risk reduction with better execution, not forced selling."
+        "decision": "VERIFY FIRST",
+        "tone": "caution",
+        "urgency": "SOON",
+        "allowed": "Research / verification only.",
+        "forbidden": "No capital action until verification clears.",
+        "reason": "Investigate or verification state blocks trading action."
       },
       "levels": {
         "addZone": {
-          "low": 166.84,
-          "high": 179.16,
+          "low": 168.82,
+          "high": 181.18,
           "source": "ticker_specific_volatility_threshold"
         },
         "trimZone": {
-          "low": 195.96,
-          "high": 231.04,
+          "low": 197.86,
+          "high": 233.14,
           "source": "ticker_specific_volatility_threshold"
         },
-        "stopReview": 158,
-        "hardExit": 151,
+        "stopReview": 160,
+        "hardExit": 153,
         "volatility": {
-          "addPrice": 175.57,
+          "addPrice": 177.37,
           "addPct": -4.69,
-          "trimPrice": 234.39,
+          "trimPrice": 236.8,
           "trimPct": 27.25,
-          "riskReviewPrice": 142.75,
+          "riskReviewPrice": 144.22,
           "riskReviewPct": -22.5,
           "formula": "volatility_adjusted_thresholds_v1 using annualized 20D realized volatility from sparkline log returns; low-vol names get tighter bands, high-vol/levered names get wider bands.",
           "exposureType": "standard_equity"
         },
         "nearestBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 175.57,
+          "value": 177.37,
           "thresholdPct": -4.69,
           "tone": "positive",
-          "distancePct": -4.685124864277956,
+          "distancePct": -4.6859046697834374,
           "source": "signalThresholds"
         }
       },
@@ -1787,49 +1785,49 @@
         {
           "key": "trimHigh",
           "label": "Trim high / target",
-          "price": 231.04,
+          "price": 233.14,
           "role": "trim",
           "pctOfRange": 100
         },
         {
           "key": "trimLow",
           "label": "Trim review",
-          "price": 195.96,
+          "price": 197.86,
           "role": "trim",
           "pctOfRange": 56
         },
         {
           "key": "current",
           "label": "Current price",
-          "price": 184.2,
-          "role": "danger",
+          "price": 186.09,
+          "role": "caution",
           "pctOfRange": 41
         },
         {
           "key": "addHigh",
           "label": "Buy review high",
-          "price": 179.16,
+          "price": 181.18,
           "role": "add",
           "pctOfRange": 35
         },
         {
           "key": "addLow",
           "label": "Buy review low",
-          "price": 166.84,
+          "price": 168.82,
           "role": "add",
           "pctOfRange": 20
         },
         {
           "key": "stopReview",
           "label": "Stop / review",
-          "price": 158,
+          "price": 160,
           "role": "risk",
           "pctOfRange": 9
         },
         {
           "key": "hardExit",
           "label": "Hard exit",
-          "price": 151,
+          "price": 153,
           "role": "danger",
           "pctOfRange": 0
         }
@@ -1843,15 +1841,15 @@
       },
       "permissionModel": {
         "signalLanguage": "HOLD_ZONE",
-        "executionPermission": "TRIM REVIEW",
+        "executionPermission": "VERIFY FIRST",
         "capitalAllowed": false,
-        "lossMinimizationRequired": true,
-        "blocker": "Trim-watch state overrides add-zone proximity; objective is risk reduction with better execution, not forced selling."
+        "lossMinimizationRequired": false,
+        "blocker": "Investigate or verification state blocks trading action."
       },
       "moduleDirective": {
         "buyZoneLabel": "Buy review zone",
-        "chartBadge": "TRIM REVIEW · THIS WEEK",
-        "actionBandOverride": "Trim-watch state overrides add-zone proximity; objective is risk reduction with better execution, not forced selling.",
+        "chartBadge": "VERIFY FIRST · SOON",
+        "actionBandOverride": "Investigate or verification state blocks trading action.",
         "proximityEligible": false
       }
     }

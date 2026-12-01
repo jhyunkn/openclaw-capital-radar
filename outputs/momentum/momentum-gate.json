@@ -1,20 +1,20 @@
 {
-  "generatedAt": "2026-12-01T13:38:54.831Z",
+  "generatedAt": "2026-12-01T14:51:04.272Z",
   "gateVersion": "v2",
-  "score": 1,
+  "score": 0,
   "legs": {
-    "spxBelow200d": true,
+    "spxBelow200d": false,
     "hyOasStress": false,
     "vixStress": false
   },
   "legsAvailable": 3,
-  "targetTier": 1,
-  "targetTierLabel": "REDUCED",
-  "targetExposure": 0.6,
+  "targetTier": 0,
+  "targetTierLabel": "FULL",
+  "targetExposure": 1,
   "tier": 1,
   "tierLabel": "REDUCED",
   "exposure": 0.6,
-  "reason": "Stress score 1/3 (SPX BELOW 200D (-0.16%); HY OAS 3.68%; VIX 21). Target REDUCED (60% exposure) — effective REDUCED (60% exposure). Top decile scaled by exposure; remainder cash.",
+  "reason": "Stress score 0/3 (SPX above 200D (+0.41%); HY OAS 3.68%; VIX 20.8). Target FULL (100% exposure) — held at REDUCED (60%) by re-risk hysteresis: the lower score must hold 2 consecutive months before stepping exposure back up.Top decile scaled by exposure; remainder cash.",
   "thresholds": {
     "hyOasStress": 4,
     "vixStress": 30,
@@ -27,11 +27,11 @@
   },
   "inputs": {
     "spxVs200d": {
-      "above": false,
-      "marginPct": -0.0016,
-      "price": 7344.73,
-      "sma200": 7356.830814000003,
-      "asOf": "2026-11-30",
+      "above": true,
+      "marginPct": 0.0041,
+      "price": 7389.8901,
+      "sma200": 7359.5994150000015,
+      "asOf": "2026-12-01",
       "source": "cached ^GSPC Yahoo adjclose (same series family as engine history)"
     },
     "hyOas": {
@@ -40,7 +40,7 @@
       "freshness": "PUBLIC_REFRESHED 2026-11-27"
     },
     "vix": {
-      "value": 21,
+      "value": 20.8,
       "source": "outputs/current-market-state.json groups.volatility.metrics[vix]",
       "freshness": "PUBLIC_REFRESHED 2026-12-01"
     }
@@ -48,8 +48,8 @@
   "checks": [
     {
       "name": "spx_below_200d",
-      "value": true,
-      "detail": "SPX 7344.73 vs 200D 7356.83 (margin -0.16%) as of 2026-11-30"
+      "value": false,
+      "detail": "SPX 7389.89 vs 200D 7359.60 (margin 0.41%) as of 2026-12-01"
     },
     {
       "name": "hy_oas_ge_4",
@@ -59,7 +59,7 @@
     {
       "name": "vix_ge_30",
       "value": false,
-      "detail": "VIX 21 (outputs/current-market-state.json groups.volatility.metrics[vix], PUBLIC_REFRESHED 2026-12-01)"
+      "detail": "VIX 20.8 (outputs/current-market-state.json groups.volatility.metrics[vix], PUBLIC_REFRESHED 2026-12-01)"
     }
   ],
   "scoreHistory": [
@@ -73,7 +73,7 @@
     },
     {
       "date": "2026-12-01",
-      "score": 1
+      "score": 0
     }
   ],
   "hysteresisNote": "Live hysteresis is approximated on a monthly score history (one entry per calendar month, latest run wins; last 12 kept) using the same shared module as the backtest. A leg with an unavailable input contributes 0 to the score (same substitution the backtest uses for HY OAS before 2023-09-30).",

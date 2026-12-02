@@ -470,7 +470,15 @@ function main() {
 
   // crash episodes
   function episodeReturn(curve, startIso, endIso) {
-    const a = curve.reduce((best, c) => (c.date <= startIso && (!best || c.date > best.date) ? c : best), null);
+    // Clamp the episode start to the first available curve point when the
+    // episode begins before the window. The 6y sliding cache + 273 warmup
+    // bars moved firstEligible past 2022-01-03 on 2026-12-02, so the 2022
+    // episode's January leg is outside the window; the returned period then
+    // states the actually-measured window (callers must describe it as such,
+    // not as the full peak-to-trough episode). Returns null only when the
+    // episode ends before the curve starts (fully out of window).
+    let a = curve.reduce((best, c) => (c.date <= startIso && (!best || c.date > best.date) ? c : best), null);
+    if (!a) a = curve[0] || null;
     const b = curve.reduce((best, c) => (c.date <= endIso && (!best || c.date > best.date) ? c : best), null);
     if (!a || !b) return null;
     return { period: `${a.date} -> ${b.date}`, ret: r6(b.nav / a.nav - 1) };
@@ -478,16 +486,28 @@ function main() {
   const crashEpisodes = [
     {
       name: '2022 bear market',
-      inSample: true,
       ...(() => {
         const g = episodeReturn(gated.curve, '2022-01-03', '2022-10-12');
         const g2 = episodeReturn(gatedV2.curve, '2022-01-03', '2022-10-12');
         const gf = episodeReturn(gatedV2Fast.curve, '2022-01-03', '2022-10-12');
         const u = episodeReturn(ungated.curve, '2022-01-03', '2022-10-12');
         const b = episodeReturn(benchCurve, '2022-01-03', '2022-10-12');
-        return { period: g.period, gatedReturn: g.ret, gatedV2Return: g2.ret, gatedV2FastReturn: gf.ret, ungatedReturn: u.ret, benchmarkReturn: b.ret };
+        if (!g || !g2 || !gf || !u || !b) {
+          // Episode ends before the first eligible bar: fully out of window.
+          // (Cannot happen while the curve starts before 2022-10-12; kept so
+          // a future window slide fails validation with a clear message
+          // instead of crashing on null.period — the validator requires this
+          // entry in-sample with numeric returns, so this branch is a
+          // deliberate tripwire, not a silent pass.)
+          return { inSample: false, period: '2022-01-03 -> 2022-10-12 (reference)', gatedReturn: null, gatedV2Return: null, gatedV2FastReturn: null, ungatedReturn: null, benchmarkReturn: null, note: 'OUT OF SAMPLE — episode ends before the first eligible bar; the 6y window has slid past it. Lengthen the price-history window to restore the 2022 crash test.' };
+        }
+        return {
+          inSample: true,
+          period: g.period,
+          gatedReturn: g.ret, gatedV2Return: g2.ret, gatedV2FastReturn: gf.ret, ungatedReturn: u.ret, benchmarkReturn: b.ret,
+          note: `In-sample: measured ${g.period} — the 2022-01-03 peak predates the first eligible bar (6y sliding cache + 273 warmup bars), so the January leg is outside the window; SPX fell -25.4% peak-to-trough over the full episode, the returns below are the measured window only. VIX leg active (weekly obs); HY OAS unavailable before 2023-09-30, so the 2022 gate ran on SPX-200d + VIX only.`,
+        };
       })(),
-      note: 'In-sample: SPX fell -25.4% peak (2022-01-03) to trough (2022-10-12). VIX leg active (weekly obs); HY OAS unavailable before 2023-09-30, so the 2022 gate ran on SPX-200d + VIX only.',
     },
     {
       name: '2025 tariff drawdown',
@@ -546,7 +566,7 @@ function main() {
     ],
     limitations: [
       'SURVIVORSHIP BIAS: universe = CURRENT S&P 500 constituents (as of 2026-10-01). Names that were members during the window but were later removed (bankruptcies, delistings, takeovers) are absent — this flatters backfilled historical returns and momentum ranks.',
-      '6-YEAR WINDOW ONLY: covers the 2022 bear market (-25.4% SPX) and the 2025 tariff drawdown (-10.1%), but NOT the 2008-09 GFC or the 2020 COVID crash. The engine is untested in -40%+ systemic drawdowns and in violent V-shaped rebounds (momentum whipsaw regime).',
+      '6-YEAR WINDOW ONLY: covers the 2022 bear market from Feb 2022 (the Jan 2022 peak predates the first eligible bar — measured Feb->Oct, not the full -25.4% peak-to-trough) and the 2025 tariff drawdown (-10.1%), but NOT the 2008-09 GFC or the 2020 COVID crash. The engine is untested in -40%+ systemic drawdowns and in violent V-shaped rebounds (momentum whipsaw regime).',
       'GATE INPUT SUBSTITUTION: HY OAS history (BAMLH0A0HYM2) exists only from 2023-09-30. For rebalance dates before that, the gate ran on the SPX-200d + VIX legs only (no credit leg) — including the entire 2022 bear market. VIX series is weekly-sampled (median 5-day gaps); the gate uses the latest observation dated <= T.',
       'First trading day of month = first bar of the month in the cache (actual trading days); exchange-holiday edge cases are handled exactly by the data.',
       'Cash earns 0% (no T-bill yield credited); benchmark is total return including dividends via adjusted close.',

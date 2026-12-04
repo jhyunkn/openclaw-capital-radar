@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T14:07:56.662Z",
+  "generatedAt": "2026-12-04T19:01:02.654Z",
   "policy": "Strategy Interpreter uses h.signalThresholds as the authoritative signal-change source. Index instruments use the index ballast cap framework rather than the single-name cap.",
   "homepage": {
     "actNow": [
@@ -32,10 +32,10 @@
         ],
         "nearestDecisionBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 1.23,
+          "value": 1.09,
           "thresholdPct": -9.88,
           "tone": "positive",
-          "distancePct": -10.218978102189789,
+          "distancePct": -9.917355371900817,
           "source": "signalThresholds"
         },
         "positionPressure": {
@@ -43,7 +43,7 @@
           "tone": "positive",
           "cap": 5,
           "framework": "Levered / decay risk framework",
-          "reason": "0.08% is inside 5% levered / decay risk framework cap."
+          "reason": "0.07% is inside 5% levered / decay risk framework cap."
         },
         "trendRead": {
           "status": "Deteriorating",
@@ -68,9 +68,9 @@
           "reason": "Decision is constrained by weak data, risk, trend, or thesis conflict."
         },
         "signalChangeConditions": [
-          "Add review only near $1.23 (-9.88% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $1.84 (+34.00% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $0.90 (-34.00% vol-adjusted band) or thesis invalidation triggers."
+          "Add review only near $1.09 (-9.88% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $1.62 (+34.00% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $0.80 (-34.00% vol-adjusted band) or thesis invalidation triggers."
         ]
       }
     ],
@@ -99,15 +99,16 @@
           "reason": "Near vol-adjusted add zone."
         },
         "newInformation": [
-          "Near vol-adjusted add zone (-2.69%; -2.69% threshold).",
+          "Near vol-adjusted add zone (-2.68%; -2.68% threshold).",
+          "5D, 1M, and 3M are negative.",
           "3 holdings map to AI/infrastructure exposure; avoid treating each as independent risk."
         ],
         "nearestDecisionBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 250.1,
-          "thresholdPct": -2.69,
+          "value": 247.28,
+          "thresholdPct": -2.68,
           "tone": "positive",
-          "distancePct": -2.69239747879542,
+          "distancePct": -2.6839826839826815,
           "source": "signalThresholds"
         },
         "positionPressure": {
@@ -115,12 +116,83 @@
           "tone": "positive",
           "cap": 15,
           "framework": "Single-name concentration framework",
-          "reason": "12.17% is inside 15% single-name concentration framework cap."
+          "reason": "12.19% is inside 15% single-name concentration framework cap."
         },
         "trendRead": {
-          "status": "Broadly supportive",
+          "status": "Deteriorating",
+          "tone": "danger",
+          "reason": "5D, 1M, and 3M are negative."
+        },
+        "dataConfidence": {
+          "status": "Usable data",
           "tone": "positive",
-          "reason": "5D, 1M, and 3M are positive."
+          "missing": [],
+          "reason": "Core valuation/event fields are available."
+        },
+        "portfolioConflict": {
+          "status": "AI concentration",
+          "tone": "caution",
+          "reason": "3 holdings map to AI/infrastructure exposure; avoid treating each as independent risk."
+        },
+        "decisionConfidence": {
+          "level": "Medium",
+          "score": 70,
+          "tone": "caution",
+          "reason": "Several factors conflict or require verification."
+        },
+        "signalChangeConditions": [
+          "Add review only near $247.28 (-2.68% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $294.82 (+16.03% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $221.37 (-12.88% vol-adjusted band) or thesis invalidation triggers."
+        ]
+      },
+      {
+        "ticker": "META",
+        "signal": "HOLD",
+        "role": "Core AI / infrastructure compounder",
+        "exposureType": "equity",
+        "riskCap": 15,
+        "capFramework": "Single-name concentration framework",
+        "thresholdPolicy": "volatility_adjusted_thresholds_v1 using annualized 20D realized volatility from sparkline log returns; low-vol names get tighter bands, high-vol/levered names get wider bands.",
+        "thesisStatus": {
+          "status": "Intact",
+          "tone": "positive",
+          "reason": "Thesis, rationale, and invalidation language are present."
+        },
+        "actionPermission": {
+          "status": "Add review allowed",
+          "tone": "positive",
+          "reason": "Price is near volatility-adjusted add zone and no risk-budget block is detected."
+        },
+        "urgency": {
+          "level": "Soon",
+          "tone": "caution",
+          "reason": "Near vol-adjusted add zone."
+        },
+        "newInformation": [
+          "Near vol-adjusted add zone (-2.95%; -2.95% threshold).",
+          "Momentum signals are split.",
+          "3 holdings map to AI/infrastructure exposure; avoid treating each as independent risk."
+        ],
+        "nearestDecisionBoundary": {
+          "label": "vol-adjusted add zone",
+          "value": 609.67,
+          "thresholdPct": -2.95,
+          "tone": "positive",
+          "distancePct": -2.9496975485514305,
+          "source": "signalThresholds"
+        },
+        "positionPressure": {
+          "status": "Inside budget",
+          "tone": "positive",
+          "cap": 15,
+          "framework": "Single-name concentration framework",
+          "reason": "7.54% is inside 15% single-name concentration framework cap."
+        },
+        "trendRead": {
+          "status": "Mixed",
+          "tone": "caution",
+          "reason": "Momentum signals are split."
         },
         "dataConfidence": {
           "status": "Usable data",
@@ -135,14 +207,14 @@
         },
         "decisionConfidence": {
           "level": "High",
-          "score": 90,
+          "score": 80,
           "tone": "positive",
           "reason": "Most decision factors are supportive."
         },
         "signalChangeConditions": [
-          "Add review only near $250.10 (-2.69% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $298.33 (+16.07% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $223.81 (-12.92% vol-adjusted band) or thesis invalidation triggers."
+          "Add review only near $609.67 (-2.95% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $738.24 (+17.52% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $539.26 (-14.16% vol-adjusted band) or thesis invalidation triggers."
         ]
       },
       {
@@ -173,10 +245,10 @@
         ],
         "nearestDecisionBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 14.72,
+          "value": 14.12,
           "thresholdPct": -9.88,
           "tone": "positive",
-          "distancePct": -9.859154929577452,
+          "distancePct": -9.89151244416082,
           "source": "signalThresholds"
         },
         "positionPressure": {
@@ -184,7 +256,7 @@
           "tone": "positive",
           "cap": 5,
           "framework": "Levered / decay risk framework",
-          "reason": "0.35% is inside 5% levered / decay risk framework cap."
+          "reason": "0.34% is inside 5% levered / decay risk framework cap."
         },
         "trendRead": {
           "status": "Broadly supportive",
@@ -209,9 +281,9 @@
           "reason": "Most decision factors are supportive."
         },
         "signalChangeConditions": [
-          "Add review only near $14.72 (-9.88% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $21.88 (+34.00% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $10.78 (-34.00% vol-adjusted band) or thesis invalidation triggers."
+          "Add review only near $14.12 (-9.88% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $21.00 (+34.00% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $10.34 (-34.00% vol-adjusted band) or thesis invalidation triggers."
         ]
       },
       {
@@ -244,10 +316,10 @@
         ],
         "nearestDecisionBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 45.46,
+          "value": 44.8,
           "thresholdPct": -9.88,
           "tone": "positive",
-          "distancePct": -9.873116574147495,
+          "distancePct": -9.877288271977475,
           "source": "signalThresholds"
         },
         "positionPressure": {
@@ -284,9 +356,9 @@
           "reason": "Several factors conflict or require verification."
         },
         "signalChangeConditions": [
-          "Add review only near $45.46 (-9.88% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $67.59 (+34.00% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $33.29 (-34.00% vol-adjusted band) or thesis invalidation triggers.",
+          "Add review only near $44.80 (-9.88% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $66.61 (+34.00% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $32.81 (-34.00% vol-adjusted band) or thesis invalidation triggers.",
           "Signal confidence improves only after missing data is resolved."
         ]
       },
@@ -319,10 +391,10 @@
         ],
         "nearestDecisionBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 0.05,
-          "thresholdPct": -12.05,
+          "value": 0.04,
+          "thresholdPct": -12.25,
           "tone": "positive",
-          "distancePct": -16.66666666666666,
+          "distancePct": -20.000000000000004,
           "source": "signalThresholds"
         },
         "positionPressure": {
@@ -330,7 +402,7 @@
           "tone": "positive",
           "cap": 5,
           "framework": "Crypto / liquidity-beta framework",
-          "reason": "1.51% is inside 5% crypto / liquidity-beta framework cap."
+          "reason": "1.28% is inside 5% crypto / liquidity-beta framework cap."
         },
         "trendRead": {
           "status": "Deteriorating",
@@ -359,9 +431,9 @@
           "reason": "Several factors conflict or require verification."
         },
         "signalChangeConditions": [
-          "Add review only near $0.05 (-12.05% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $0.09 (+41.83% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $0.03 (-41.83% vol-adjusted band) or thesis invalidation triggers.",
+          "Add review only near $0.04 (-12.25% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $0.07 (+42.50% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $0.03 (-42.50% vol-adjusted band) or thesis invalidation triggers.",
           "Signal confidence improves only after missing data is resolved."
         ]
       },
@@ -389,15 +461,15 @@
           "reason": "Near vol-adjusted add zone."
         },
         "newInformation": [
-          "Near vol-adjusted add zone (-1.81%; -1.81% threshold).",
+          "Near vol-adjusted add zone (-1.71%; -1.71% threshold).",
           "1M and 3M trend are negative."
         ],
         "nearestDecisionBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 721.31,
-          "thresholdPct": -1.81,
+          "value": 716.07,
+          "thresholdPct": -1.71,
           "tone": "positive",
-          "distancePct": -1.8118210775639187,
+          "distancePct": -1.7102933304050518,
           "source": "signalThresholds"
         },
         "positionPressure": {
@@ -405,7 +477,7 @@
           "tone": "positive",
           "cap": 55,
           "framework": "Index ballast framework",
-          "reason": "45.14% is inside 55% index ballast framework cap."
+          "reason": "45.36% is inside 55% index ballast framework cap."
         },
         "trendRead": {
           "status": "Weakening",
@@ -430,9 +502,9 @@
           "reason": "Most decision factors are supportive."
         },
         "signalChangeConditions": [
-          "Add review only near $721.31 (-1.81% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $805.19 (+9.61% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $682.06 (-7.15% vol-adjusted band) or thesis invalidation triggers."
+          "Add review only near $716.07 (-1.71% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $795.23 (+9.16% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $679.27 (-6.76% vol-adjusted band) or thesis invalidation triggers."
         ]
       },
       {
@@ -459,14 +531,15 @@
           "reason": "Near vol-adjusted add zone."
         },
         "newInformation": [
-          "Near vol-adjusted add zone (-1.67%; -1.68% threshold)."
+          "Near vol-adjusted add zone (-1.67%; -1.68% threshold).",
+          "Momentum signals are split."
         ],
         "nearestDecisionBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 664.68,
+          "value": 655.23,
           "thresholdPct": -1.68,
           "tone": "positive",
-          "distancePct": -1.674556213017759,
+          "distancePct": -1.6746949984243413,
           "source": "signalThresholds"
         },
         "positionPressure": {
@@ -477,9 +550,9 @@
           "reason": "3.85% is inside 15% single-name concentration framework cap."
         },
         "trendRead": {
-          "status": "Broadly supportive",
-          "tone": "positive",
-          "reason": "5D, 1M, and 3M are positive."
+          "status": "Mixed",
+          "tone": "caution",
+          "reason": "Momentum signals are split."
         },
         "dataConfidence": {
           "status": "Usable data",
@@ -494,14 +567,14 @@
         },
         "decisionConfidence": {
           "level": "High",
-          "score": 100,
+          "score": 90,
           "tone": "positive",
           "reason": "Most decision factors are supportive."
         },
         "signalChangeConditions": [
-          "Add review only near $664.68 (-1.68% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $736.84 (+9.00% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $631.22 (-6.63% vol-adjusted band) or thesis invalidation triggers."
+          "Add review only near $655.23 (-1.68% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $726.37 (+9.00% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $622.24 (-6.63% vol-adjusted band) or thesis invalidation triggers."
         ]
       },
       {
@@ -533,10 +606,10 @@
         ],
         "nearestDecisionBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 11.83,
-          "thresholdPct": -8.5,
+          "value": 11.34,
+          "thresholdPct": -8.22,
           "tone": "positive",
-          "distancePct": -8.507347254447021,
+          "distancePct": -8.252427184466015,
           "source": "signalThresholds"
         },
         "positionPressure": {
@@ -544,7 +617,7 @@
           "tone": "positive",
           "cap": 15,
           "framework": "Single-name concentration framework",
-          "reason": "8.27% is inside 15% single-name concentration framework cap."
+          "reason": "8.01% is inside 15% single-name concentration framework cap."
         },
         "trendRead": {
           "status": "Deteriorating",
@@ -571,9 +644,9 @@
           "reason": "Several factors conflict or require verification."
         },
         "signalChangeConditions": [
-          "Add review only near $11.83 (-8.50% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $16.97 (+31.25% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $8.79 (-32.00% vol-adjusted band) or thesis invalidation triggers."
+          "Add review only near $11.34 (-8.22% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $16.10 (+30.25% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $8.55 (-30.86% vol-adjusted band) or thesis invalidation triggers."
         ]
       },
       {
@@ -600,15 +673,15 @@
           "reason": "Near vol-adjusted add zone."
         },
         "newInformation": [
-          "Near vol-adjusted add zone (-2.30%; -2.29% threshold).",
-          "1M and 3M trend are negative."
+          "Near vol-adjusted add zone (-2.30%; -2.30% threshold).",
+          "5D, 1M, and 3M are negative."
         ],
         "nearestDecisionBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 58.73,
-          "thresholdPct": -2.29,
+          "value": 57.38,
+          "thresholdPct": -2.3,
           "tone": "positive",
-          "distancePct": -2.2957910497421437,
+          "distancePct": -2.298654861229345,
           "source": "signalThresholds"
         },
         "positionPressure": {
@@ -616,12 +689,12 @@
           "tone": "positive",
           "cap": 15,
           "framework": "Single-name concentration framework",
-          "reason": "2.14% is inside 15% single-name concentration framework cap."
+          "reason": "2.11% is inside 15% single-name concentration framework cap."
         },
         "trendRead": {
-          "status": "Weakening",
-          "tone": "caution",
-          "reason": "1M and 3M trend are negative."
+          "status": "Deteriorating",
+          "tone": "danger",
+          "reason": "5D, 1M, and 3M are negative."
         },
         "dataConfidence": {
           "status": "Usable data",
@@ -636,14 +709,14 @@
         },
         "decisionConfidence": {
           "level": "High",
-          "score": 90,
+          "score": 80,
           "tone": "positive",
           "reason": "Most decision factors are supportive."
         },
         "signalChangeConditions": [
-          "Add review only near $58.73 (-2.29% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $68.42 (+13.83% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $53.50 (-10.99% vol-adjusted band) or thesis invalidation triggers."
+          "Add review only near $57.38 (-2.30% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $66.88 (+13.87% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $52.25 (-11.03% vol-adjusted band) or thesis invalidation triggers."
         ]
       },
       {
@@ -670,16 +743,16 @@
           "reason": "Trim watch or weak data needs near-term review."
         },
         "newInformation": [
-          "Near vol-adjusted add zone (-2.36%; -2.36% threshold).",
+          "Near vol-adjusted add zone (-2.36%; -2.35% threshold).",
           "Missing forwardPE, fcfYield, nextEarningsDate.",
           "1M and 3M trend are negative."
         ],
         "nearestDecisionBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 67.97,
-          "thresholdPct": -2.36,
+          "value": 69.09,
+          "thresholdPct": -2.35,
           "tone": "positive",
-          "distancePct": -2.3559833357276263,
+          "distancePct": -2.360090446579991,
           "source": "signalThresholds"
         },
         "positionPressure": {
@@ -687,7 +760,7 @@
           "tone": "positive",
           "cap": 15,
           "framework": "Single-name concentration framework",
-          "reason": "8.90% is inside 15% single-name concentration framework cap."
+          "reason": "9.17% is inside 15% single-name concentration framework cap."
         },
         "trendRead": {
           "status": "Weakening",
@@ -716,9 +789,9 @@
           "reason": "Several factors conflict or require verification."
         },
         "signalChangeConditions": [
-          "Add review only near $67.97 (-2.36% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $79.49 (+14.19% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $61.74 (-11.31% vol-adjusted band) or thesis invalidation triggers.",
+          "Add review only near $69.09 (-2.35% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $80.79 (+14.18% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $62.77 (-11.30% vol-adjusted band) or thesis invalidation triggers.",
           "Signal confidence improves only after missing data is resolved."
         ]
       },
@@ -746,16 +819,16 @@
           "reason": "Trim watch or weak data needs near-term review."
         },
         "newInformation": [
-          "Near vol-adjusted add zone (-3.68%; -3.68% threshold).",
+          "Near vol-adjusted add zone (-3.55%; -3.56% threshold).",
           "Missing forwardPE, fcfYield, nextEarningsDate.",
-          "1M and 3M trend are negative."
+          "Momentum signals are split."
         ],
         "nearestDecisionBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 127.4,
-          "thresholdPct": -3.68,
+          "value": 125.08,
+          "thresholdPct": -3.56,
           "tone": "positive",
-          "distancePct": -3.6818628562788267,
+          "distancePct": -3.5546302721875236,
           "source": "signalThresholds"
         },
         "positionPressure": {
@@ -763,12 +836,12 @@
           "tone": "positive",
           "cap": 15,
           "framework": "Single-name concentration framework",
-          "reason": "3.39% is inside 15% single-name concentration framework cap."
+          "reason": "3.36% is inside 15% single-name concentration framework cap."
         },
         "trendRead": {
-          "status": "Weakening",
+          "status": "Mixed",
           "tone": "caution",
-          "reason": "1M and 3M trend are negative."
+          "reason": "Momentum signals are split."
         },
         "dataConfidence": {
           "status": "Weak data",
@@ -792,9 +865,9 @@
           "reason": "Several factors conflict or require verification."
         },
         "signalChangeConditions": [
-          "Add review only near $127.40 (-3.68% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $160.88 (+21.63% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $108.88 (-17.68% vol-adjusted band) or thesis invalidation triggers.",
+          "Add review only near $125.08 (-3.56% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $156.83 (+20.92% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $107.54 (-17.08% vol-adjusted band) or thesis invalidation triggers.",
           "Signal confidence improves only after missing data is resolved."
         ]
       },
@@ -822,16 +895,16 @@
           "reason": "Trim watch or weak data needs near-term review."
         },
         "newInformation": [
-          "Near vol-adjusted add zone (-2.34%; -2.34% threshold).",
+          "Near vol-adjusted add zone (-2.33%; -2.33% threshold).",
           "Missing forwardPE, fcfYield, nextEarningsDate.",
           "5D, 1M, and 3M are negative."
         ],
         "nearestDecisionBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 64.15,
-          "thresholdPct": -2.34,
+          "value": 63.28,
+          "thresholdPct": -2.33,
           "tone": "positive",
-          "distancePct": -2.3443446491094413,
+          "distancePct": -2.3306065750887557,
           "source": "signalThresholds"
         },
         "positionPressure": {
@@ -868,9 +941,9 @@
           "reason": "Several factors conflict or require verification."
         },
         "signalChangeConditions": [
-          "Add review only near $64.15 (-2.34% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $74.96 (+14.11% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $58.31 (-11.24% vol-adjusted band) or thesis invalidation triggers.",
+          "Add review only near $63.28 (-2.33% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $73.89 (+14.05% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $57.54 (-11.19% vol-adjusted band) or thesis invalidation triggers.",
           "Signal confidence improves only after missing data is resolved."
         ]
       },
@@ -903,10 +976,10 @@
         ],
         "nearestDecisionBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 313.28,
-          "thresholdPct": -4.34,
+          "value": 303.54,
+          "thresholdPct": -4.19,
           "tone": "positive",
-          "distancePct": -4.341984732824436,
+          "distancePct": -4.185606060606058,
           "source": "signalThresholds"
         },
         "positionPressure": {
@@ -914,7 +987,7 @@
           "tone": "positive",
           "cap": 15,
           "framework": "Single-name concentration framework",
-          "reason": "1.40% is inside 15% single-name concentration framework cap."
+          "reason": "1.37% is inside 15% single-name concentration framework cap."
         },
         "trendRead": {
           "status": "Weakening",
@@ -943,9 +1016,9 @@
           "reason": "Several factors conflict or require verification."
         },
         "signalChangeConditions": [
-          "Add review only near $313.28 (-4.34% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $410.39 (+25.31% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $259.26 (-20.84% vol-adjusted band) or thesis invalidation triggers.",
+          "Add review only near $303.54 (-4.19% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $394.24 (+24.44% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $253.14 (-20.09% vol-adjusted band) or thesis invalidation triggers.",
           "Signal confidence improves only after missing data is resolved."
         ]
       },
@@ -978,10 +1051,10 @@
         ],
         "nearestDecisionBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 187.29,
-          "thresholdPct": -4.69,
+          "value": 183.21,
+          "thresholdPct": -4.61,
           "tone": "positive",
-          "distancePct": -4.687022900763363,
+          "distancePct": -4.607935020306151,
           "source": "signalThresholds"
         },
         "positionPressure": {
@@ -989,7 +1062,7 @@
           "tone": "positive",
           "cap": 15,
           "framework": "Single-name concentration framework",
-          "reason": "1.12% is inside 15% single-name concentration framework cap."
+          "reason": "1.11% is inside 15% single-name concentration framework cap."
         },
         "trendRead": {
           "status": "Weakening",
@@ -1018,9 +1091,9 @@
           "reason": "Several factors conflict or require verification."
         },
         "signalChangeConditions": [
-          "Add review only near $187.29 (-4.69% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $250.05 (+27.25% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $152.29 (-22.50% vol-adjusted band) or thesis invalidation triggers.",
+          "Add review only near $183.21 (-4.61% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $243.55 (+26.81% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $149.57 (-22.12% vol-adjusted band) or thesis invalidation triggers.",
           "Signal confidence improves only after missing data is resolved."
         ]
       }
@@ -1054,10 +1127,10 @@
         ],
         "nearestDecisionBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 14.72,
+          "value": 14.12,
           "thresholdPct": -9.88,
           "tone": "positive",
-          "distancePct": -9.859154929577452,
+          "distancePct": -9.89151244416082,
           "source": "signalThresholds"
         },
         "positionPressure": {
@@ -1065,7 +1138,7 @@
           "tone": "positive",
           "cap": 5,
           "framework": "Levered / decay risk framework",
-          "reason": "0.35% is inside 5% levered / decay risk framework cap."
+          "reason": "0.34% is inside 5% levered / decay risk framework cap."
         },
         "trendRead": {
           "status": "Broadly supportive",
@@ -1090,9 +1163,9 @@
           "reason": "Most decision factors are supportive."
         },
         "signalChangeConditions": [
-          "Add review only near $14.72 (-9.88% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $21.88 (+34.00% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $10.78 (-34.00% vol-adjusted band) or thesis invalidation triggers."
+          "Add review only near $14.12 (-9.88% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $21.00 (+34.00% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $10.34 (-34.00% vol-adjusted band) or thesis invalidation triggers."
         ]
       },
       {
@@ -1125,10 +1198,10 @@
         ],
         "nearestDecisionBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 45.46,
+          "value": 44.8,
           "thresholdPct": -9.88,
           "tone": "positive",
-          "distancePct": -9.873116574147495,
+          "distancePct": -9.877288271977475,
           "source": "signalThresholds"
         },
         "positionPressure": {
@@ -1165,9 +1238,9 @@
           "reason": "Several factors conflict or require verification."
         },
         "signalChangeConditions": [
-          "Add review only near $45.46 (-9.88% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $67.59 (+34.00% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $33.29 (-34.00% vol-adjusted band) or thesis invalidation triggers.",
+          "Add review only near $44.80 (-9.88% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $66.61 (+34.00% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $32.81 (-34.00% vol-adjusted band) or thesis invalidation triggers.",
           "Signal confidence improves only after missing data is resolved."
         ]
       },
@@ -1200,10 +1273,10 @@
         ],
         "nearestDecisionBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 1.23,
+          "value": 1.09,
           "thresholdPct": -9.88,
           "tone": "positive",
-          "distancePct": -10.218978102189789,
+          "distancePct": -9.917355371900817,
           "source": "signalThresholds"
         },
         "positionPressure": {
@@ -1211,7 +1284,7 @@
           "tone": "positive",
           "cap": 5,
           "framework": "Levered / decay risk framework",
-          "reason": "0.08% is inside 5% levered / decay risk framework cap."
+          "reason": "0.07% is inside 5% levered / decay risk framework cap."
         },
         "trendRead": {
           "status": "Deteriorating",
@@ -1236,9 +1309,9 @@
           "reason": "Decision is constrained by weak data, risk, trend, or thesis conflict."
         },
         "signalChangeConditions": [
-          "Add review only near $1.23 (-9.88% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $1.84 (+34.00% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $0.90 (-34.00% vol-adjusted band) or thesis invalidation triggers."
+          "Add review only near $1.09 (-9.88% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $1.62 (+34.00% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $0.80 (-34.00% vol-adjusted band) or thesis invalidation triggers."
         ]
       },
       {
@@ -1270,10 +1343,10 @@
         ],
         "nearestDecisionBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 0.05,
-          "thresholdPct": -12.05,
+          "value": 0.04,
+          "thresholdPct": -12.25,
           "tone": "positive",
-          "distancePct": -16.66666666666666,
+          "distancePct": -20.000000000000004,
           "source": "signalThresholds"
         },
         "positionPressure": {
@@ -1281,7 +1354,7 @@
           "tone": "positive",
           "cap": 5,
           "framework": "Crypto / liquidity-beta framework",
-          "reason": "1.51% is inside 5% crypto / liquidity-beta framework cap."
+          "reason": "1.28% is inside 5% crypto / liquidity-beta framework cap."
         },
         "trendRead": {
           "status": "Deteriorating",
@@ -1310,9 +1383,9 @@
           "reason": "Several factors conflict or require verification."
         },
         "signalChangeConditions": [
-          "Add review only near $0.05 (-12.05% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $0.09 (+41.83% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $0.03 (-41.83% vol-adjusted band) or thesis invalidation triggers.",
+          "Add review only near $0.04 (-12.25% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $0.07 (+42.50% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $0.03 (-42.50% vol-adjusted band) or thesis invalidation triggers.",
           "Signal confidence improves only after missing data is resolved."
         ]
       },
@@ -1345,10 +1418,10 @@
         ],
         "nearestDecisionBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 11.83,
-          "thresholdPct": -8.5,
+          "value": 11.34,
+          "thresholdPct": -8.22,
           "tone": "positive",
-          "distancePct": -8.507347254447021,
+          "distancePct": -8.252427184466015,
           "source": "signalThresholds"
         },
         "positionPressure": {
@@ -1356,7 +1429,7 @@
           "tone": "positive",
           "cap": 15,
           "framework": "Single-name concentration framework",
-          "reason": "8.27% is inside 15% single-name concentration framework cap."
+          "reason": "8.01% is inside 15% single-name concentration framework cap."
         },
         "trendRead": {
           "status": "Deteriorating",
@@ -1383,9 +1456,9 @@
           "reason": "Several factors conflict or require verification."
         },
         "signalChangeConditions": [
-          "Add review only near $11.83 (-8.50% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $16.97 (+31.25% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $8.79 (-32.00% vol-adjusted band) or thesis invalidation triggers."
+          "Add review only near $11.34 (-8.22% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $16.10 (+30.25% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $8.55 (-30.86% vol-adjusted band) or thesis invalidation triggers."
         ]
       },
       {
@@ -1412,16 +1485,16 @@
           "reason": "Trim watch or weak data needs near-term review."
         },
         "newInformation": [
-          "Near vol-adjusted add zone (-2.36%; -2.36% threshold).",
+          "Near vol-adjusted add zone (-2.36%; -2.35% threshold).",
           "Missing forwardPE, fcfYield, nextEarningsDate.",
           "1M and 3M trend are negative."
         ],
         "nearestDecisionBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 67.97,
-          "thresholdPct": -2.36,
+          "value": 69.09,
+          "thresholdPct": -2.35,
           "tone": "positive",
-          "distancePct": -2.3559833357276263,
+          "distancePct": -2.360090446579991,
           "source": "signalThresholds"
         },
         "positionPressure": {
@@ -1429,7 +1502,7 @@
           "tone": "positive",
           "cap": 15,
           "framework": "Single-name concentration framework",
-          "reason": "8.90% is inside 15% single-name concentration framework cap."
+          "reason": "9.17% is inside 15% single-name concentration framework cap."
         },
         "trendRead": {
           "status": "Weakening",
@@ -1458,9 +1531,9 @@
           "reason": "Several factors conflict or require verification."
         },
         "signalChangeConditions": [
-          "Add review only near $67.97 (-2.36% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $79.49 (+14.19% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $61.74 (-11.31% vol-adjusted band) or thesis invalidation triggers.",
+          "Add review only near $69.09 (-2.35% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $80.79 (+14.18% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $62.77 (-11.30% vol-adjusted band) or thesis invalidation triggers.",
           "Signal confidence improves only after missing data is resolved."
         ]
       },
@@ -1488,16 +1561,16 @@
           "reason": "Trim watch or weak data needs near-term review."
         },
         "newInformation": [
-          "Near vol-adjusted add zone (-3.68%; -3.68% threshold).",
+          "Near vol-adjusted add zone (-3.55%; -3.56% threshold).",
           "Missing forwardPE, fcfYield, nextEarningsDate.",
-          "1M and 3M trend are negative."
+          "Momentum signals are split."
         ],
         "nearestDecisionBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 127.4,
-          "thresholdPct": -3.68,
+          "value": 125.08,
+          "thresholdPct": -3.56,
           "tone": "positive",
-          "distancePct": -3.6818628562788267,
+          "distancePct": -3.5546302721875236,
           "source": "signalThresholds"
         },
         "positionPressure": {
@@ -1505,12 +1578,12 @@
           "tone": "positive",
           "cap": 15,
           "framework": "Single-name concentration framework",
-          "reason": "3.39% is inside 15% single-name concentration framework cap."
+          "reason": "3.36% is inside 15% single-name concentration framework cap."
         },
         "trendRead": {
-          "status": "Weakening",
+          "status": "Mixed",
           "tone": "caution",
-          "reason": "1M and 3M trend are negative."
+          "reason": "Momentum signals are split."
         },
         "dataConfidence": {
           "status": "Weak data",
@@ -1534,9 +1607,9 @@
           "reason": "Several factors conflict or require verification."
         },
         "signalChangeConditions": [
-          "Add review only near $127.40 (-3.68% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $160.88 (+21.63% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $108.88 (-17.68% vol-adjusted band) or thesis invalidation triggers.",
+          "Add review only near $125.08 (-3.56% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $156.83 (+20.92% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $107.54 (-17.08% vol-adjusted band) or thesis invalidation triggers.",
           "Signal confidence improves only after missing data is resolved."
         ]
       },
@@ -1564,16 +1637,16 @@
           "reason": "Trim watch or weak data needs near-term review."
         },
         "newInformation": [
-          "Near vol-adjusted add zone (-2.34%; -2.34% threshold).",
+          "Near vol-adjusted add zone (-2.33%; -2.33% threshold).",
           "Missing forwardPE, fcfYield, nextEarningsDate.",
           "5D, 1M, and 3M are negative."
         ],
         "nearestDecisionBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 64.15,
-          "thresholdPct": -2.34,
+          "value": 63.28,
+          "thresholdPct": -2.33,
           "tone": "positive",
-          "distancePct": -2.3443446491094413,
+          "distancePct": -2.3306065750887557,
           "source": "signalThresholds"
         },
         "positionPressure": {
@@ -1610,9 +1683,9 @@
           "reason": "Several factors conflict or require verification."
         },
         "signalChangeConditions": [
-          "Add review only near $64.15 (-2.34% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $74.96 (+14.11% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $58.31 (-11.24% vol-adjusted band) or thesis invalidation triggers.",
+          "Add review only near $63.28 (-2.33% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $73.89 (+14.05% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $57.54 (-11.19% vol-adjusted band) or thesis invalidation triggers.",
           "Signal confidence improves only after missing data is resolved."
         ]
       },
@@ -1645,10 +1718,10 @@
         ],
         "nearestDecisionBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 313.28,
-          "thresholdPct": -4.34,
+          "value": 303.54,
+          "thresholdPct": -4.19,
           "tone": "positive",
-          "distancePct": -4.341984732824436,
+          "distancePct": -4.185606060606058,
           "source": "signalThresholds"
         },
         "positionPressure": {
@@ -1656,7 +1729,7 @@
           "tone": "positive",
           "cap": 15,
           "framework": "Single-name concentration framework",
-          "reason": "1.40% is inside 15% single-name concentration framework cap."
+          "reason": "1.37% is inside 15% single-name concentration framework cap."
         },
         "trendRead": {
           "status": "Weakening",
@@ -1685,9 +1758,9 @@
           "reason": "Several factors conflict or require verification."
         },
         "signalChangeConditions": [
-          "Add review only near $313.28 (-4.34% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $410.39 (+25.31% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $259.26 (-20.84% vol-adjusted band) or thesis invalidation triggers.",
+          "Add review only near $303.54 (-4.19% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $394.24 (+24.44% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $253.14 (-20.09% vol-adjusted band) or thesis invalidation triggers.",
           "Signal confidence improves only after missing data is resolved."
         ]
       },
@@ -1720,10 +1793,10 @@
         ],
         "nearestDecisionBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 187.29,
-          "thresholdPct": -4.69,
+          "value": 183.21,
+          "thresholdPct": -4.61,
           "tone": "positive",
-          "distancePct": -4.687022900763363,
+          "distancePct": -4.607935020306151,
           "source": "signalThresholds"
         },
         "positionPressure": {
@@ -1731,7 +1804,7 @@
           "tone": "positive",
           "cap": 15,
           "framework": "Single-name concentration framework",
-          "reason": "1.12% is inside 15% single-name concentration framework cap."
+          "reason": "1.11% is inside 15% single-name concentration framework cap."
         },
         "trendRead": {
           "status": "Weakening",
@@ -1760,9 +1833,9 @@
           "reason": "Several factors conflict or require verification."
         },
         "signalChangeConditions": [
-          "Add review only near $187.29 (-4.69% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $250.05 (+27.25% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $152.29 (-22.50% vol-adjusted band) or thesis invalidation triggers.",
+          "Add review only near $183.21 (-4.61% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $243.55 (+26.81% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $149.57 (-22.12% vol-adjusted band) or thesis invalidation triggers.",
           "Signal confidence improves only after missing data is resolved."
         ]
       }
@@ -1798,10 +1871,10 @@
         ],
         "nearestDecisionBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 45.46,
+          "value": 44.8,
           "thresholdPct": -9.88,
           "tone": "positive",
-          "distancePct": -9.873116574147495,
+          "distancePct": -9.877288271977475,
           "source": "signalThresholds"
         },
         "positionPressure": {
@@ -1838,9 +1911,9 @@
           "reason": "Several factors conflict or require verification."
         },
         "signalChangeConditions": [
-          "Add review only near $45.46 (-9.88% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $67.59 (+34.00% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $33.29 (-34.00% vol-adjusted band) or thesis invalidation triggers.",
+          "Add review only near $44.80 (-9.88% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $66.61 (+34.00% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $32.81 (-34.00% vol-adjusted band) or thesis invalidation triggers.",
           "Signal confidence improves only after missing data is resolved."
         ]
       },
@@ -1873,10 +1946,10 @@
         ],
         "nearestDecisionBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 0.05,
-          "thresholdPct": -12.05,
+          "value": 0.04,
+          "thresholdPct": -12.25,
           "tone": "positive",
-          "distancePct": -16.66666666666666,
+          "distancePct": -20.000000000000004,
           "source": "signalThresholds"
         },
         "positionPressure": {
@@ -1884,7 +1957,7 @@
           "tone": "positive",
           "cap": 5,
           "framework": "Crypto / liquidity-beta framework",
-          "reason": "1.51% is inside 5% crypto / liquidity-beta framework cap."
+          "reason": "1.28% is inside 5% crypto / liquidity-beta framework cap."
         },
         "trendRead": {
           "status": "Deteriorating",
@@ -1913,9 +1986,9 @@
           "reason": "Several factors conflict or require verification."
         },
         "signalChangeConditions": [
-          "Add review only near $0.05 (-12.05% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $0.09 (+41.83% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $0.03 (-41.83% vol-adjusted band) or thesis invalidation triggers.",
+          "Add review only near $0.04 (-12.25% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $0.07 (+42.50% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $0.03 (-42.50% vol-adjusted band) or thesis invalidation triggers.",
           "Signal confidence improves only after missing data is resolved."
         ]
       },
@@ -1948,10 +2021,10 @@
         ],
         "nearestDecisionBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 11.83,
-          "thresholdPct": -8.5,
+          "value": 11.34,
+          "thresholdPct": -8.22,
           "tone": "positive",
-          "distancePct": -8.507347254447021,
+          "distancePct": -8.252427184466015,
           "source": "signalThresholds"
         },
         "positionPressure": {
@@ -1959,7 +2032,7 @@
           "tone": "positive",
           "cap": 15,
           "framework": "Single-name concentration framework",
-          "reason": "8.27% is inside 15% single-name concentration framework cap."
+          "reason": "8.01% is inside 15% single-name concentration framework cap."
         },
         "trendRead": {
           "status": "Deteriorating",
@@ -1986,9 +2059,9 @@
           "reason": "Several factors conflict or require verification."
         },
         "signalChangeConditions": [
-          "Add review only near $11.83 (-8.50% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $16.97 (+31.25% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $8.79 (-32.00% vol-adjusted band) or thesis invalidation triggers."
+          "Add review only near $11.34 (-8.22% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $16.10 (+30.25% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $8.55 (-30.86% vol-adjusted band) or thesis invalidation triggers."
         ]
       },
       {
@@ -2015,16 +2088,16 @@
           "reason": "Trim watch or weak data needs near-term review."
         },
         "newInformation": [
-          "Near vol-adjusted add zone (-2.36%; -2.36% threshold).",
+          "Near vol-adjusted add zone (-2.36%; -2.35% threshold).",
           "Missing forwardPE, fcfYield, nextEarningsDate.",
           "1M and 3M trend are negative."
         ],
         "nearestDecisionBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 67.97,
-          "thresholdPct": -2.36,
+          "value": 69.09,
+          "thresholdPct": -2.35,
           "tone": "positive",
-          "distancePct": -2.3559833357276263,
+          "distancePct": -2.360090446579991,
           "source": "signalThresholds"
         },
         "positionPressure": {
@@ -2032,7 +2105,7 @@
           "tone": "positive",
           "cap": 15,
           "framework": "Single-name concentration framework",
-          "reason": "8.90% is inside 15% single-name concentration framework cap."
+          "reason": "9.17% is inside 15% single-name concentration framework cap."
         },
         "trendRead": {
           "status": "Weakening",
@@ -2061,9 +2134,9 @@
           "reason": "Several factors conflict or require verification."
         },
         "signalChangeConditions": [
-          "Add review only near $67.97 (-2.36% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $79.49 (+14.19% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $61.74 (-11.31% vol-adjusted band) or thesis invalidation triggers.",
+          "Add review only near $69.09 (-2.35% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $80.79 (+14.18% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $62.77 (-11.30% vol-adjusted band) or thesis invalidation triggers.",
           "Signal confidence improves only after missing data is resolved."
         ]
       },
@@ -2091,16 +2164,16 @@
           "reason": "Trim watch or weak data needs near-term review."
         },
         "newInformation": [
-          "Near vol-adjusted add zone (-3.68%; -3.68% threshold).",
+          "Near vol-adjusted add zone (-3.55%; -3.56% threshold).",
           "Missing forwardPE, fcfYield, nextEarningsDate.",
-          "1M and 3M trend are negative."
+          "Momentum signals are split."
         ],
         "nearestDecisionBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 127.4,
-          "thresholdPct": -3.68,
+          "value": 125.08,
+          "thresholdPct": -3.56,
           "tone": "positive",
-          "distancePct": -3.6818628562788267,
+          "distancePct": -3.5546302721875236,
           "source": "signalThresholds"
         },
         "positionPressure": {
@@ -2108,12 +2181,12 @@
           "tone": "positive",
           "cap": 15,
           "framework": "Single-name concentration framework",
-          "reason": "3.39% is inside 15% single-name concentration framework cap."
+          "reason": "3.36% is inside 15% single-name concentration framework cap."
         },
         "trendRead": {
-          "status": "Weakening",
+          "status": "Mixed",
           "tone": "caution",
-          "reason": "1M and 3M trend are negative."
+          "reason": "Momentum signals are split."
         },
         "dataConfidence": {
           "status": "Weak data",
@@ -2137,9 +2210,9 @@
           "reason": "Several factors conflict or require verification."
         },
         "signalChangeConditions": [
-          "Add review only near $127.40 (-3.68% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $160.88 (+21.63% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $108.88 (-17.68% vol-adjusted band) or thesis invalidation triggers.",
+          "Add review only near $125.08 (-3.56% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $156.83 (+20.92% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $107.54 (-17.08% vol-adjusted band) or thesis invalidation triggers.",
           "Signal confidence improves only after missing data is resolved."
         ]
       },
@@ -2167,16 +2240,16 @@
           "reason": "Trim watch or weak data needs near-term review."
         },
         "newInformation": [
-          "Near vol-adjusted add zone (-2.34%; -2.34% threshold).",
+          "Near vol-adjusted add zone (-2.33%; -2.33% threshold).",
           "Missing forwardPE, fcfYield, nextEarningsDate.",
           "5D, 1M, and 3M are negative."
         ],
         "nearestDecisionBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 64.15,
-          "thresholdPct": -2.34,
+          "value": 63.28,
+          "thresholdPct": -2.33,
           "tone": "positive",
-          "distancePct": -2.3443446491094413,
+          "distancePct": -2.3306065750887557,
           "source": "signalThresholds"
         },
         "positionPressure": {
@@ -2213,9 +2286,9 @@
           "reason": "Several factors conflict or require verification."
         },
         "signalChangeConditions": [
-          "Add review only near $64.15 (-2.34% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $74.96 (+14.11% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $58.31 (-11.24% vol-adjusted band) or thesis invalidation triggers.",
+          "Add review only near $63.28 (-2.33% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $73.89 (+14.05% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $57.54 (-11.19% vol-adjusted band) or thesis invalidation triggers.",
           "Signal confidence improves only after missing data is resolved."
         ]
       },
@@ -2248,10 +2321,10 @@
         ],
         "nearestDecisionBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 313.28,
-          "thresholdPct": -4.34,
+          "value": 303.54,
+          "thresholdPct": -4.19,
           "tone": "positive",
-          "distancePct": -4.341984732824436,
+          "distancePct": -4.185606060606058,
           "source": "signalThresholds"
         },
         "positionPressure": {
@@ -2259,7 +2332,7 @@
           "tone": "positive",
           "cap": 15,
           "framework": "Single-name concentration framework",
-          "reason": "1.40% is inside 15% single-name concentration framework cap."
+          "reason": "1.37% is inside 15% single-name concentration framework cap."
         },
         "trendRead": {
           "status": "Weakening",
@@ -2288,9 +2361,9 @@
           "reason": "Several factors conflict or require verification."
         },
         "signalChangeConditions": [
-          "Add review only near $313.28 (-4.34% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $410.39 (+25.31% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $259.26 (-20.84% vol-adjusted band) or thesis invalidation triggers.",
+          "Add review only near $303.54 (-4.19% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $394.24 (+24.44% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $253.14 (-20.09% vol-adjusted band) or thesis invalidation triggers.",
           "Signal confidence improves only after missing data is resolved."
         ]
       },
@@ -2323,10 +2396,10 @@
         ],
         "nearestDecisionBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 187.29,
-          "thresholdPct": -4.69,
+          "value": 183.21,
+          "thresholdPct": -4.61,
           "tone": "positive",
-          "distancePct": -4.687022900763363,
+          "distancePct": -4.607935020306151,
           "source": "signalThresholds"
         },
         "positionPressure": {
@@ -2334,7 +2407,7 @@
           "tone": "positive",
           "cap": 15,
           "framework": "Single-name concentration framework",
-          "reason": "1.12% is inside 15% single-name concentration framework cap."
+          "reason": "1.11% is inside 15% single-name concentration framework cap."
         },
         "trendRead": {
           "status": "Weakening",
@@ -2363,9 +2436,9 @@
           "reason": "Several factors conflict or require verification."
         },
         "signalChangeConditions": [
-          "Add review only near $187.29 (-4.69% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $250.05 (+27.25% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $152.29 (-22.50% vol-adjusted band) or thesis invalidation triggers.",
+          "Add review only near $183.21 (-4.61% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $243.55 (+26.81% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $149.57 (-22.12% vol-adjusted band) or thesis invalidation triggers.",
           "Signal confidence improves only after missing data is resolved."
         ]
       }
@@ -2395,15 +2468,16 @@
           "reason": "Near vol-adjusted add zone."
         },
         "newInformation": [
-          "Near vol-adjusted add zone (-2.69%; -2.69% threshold).",
+          "Near vol-adjusted add zone (-2.68%; -2.68% threshold).",
+          "5D, 1M, and 3M are negative.",
           "3 holdings map to AI/infrastructure exposure; avoid treating each as independent risk."
         ],
         "nearestDecisionBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 250.1,
-          "thresholdPct": -2.69,
+          "value": 247.28,
+          "thresholdPct": -2.68,
           "tone": "positive",
-          "distancePct": -2.69239747879542,
+          "distancePct": -2.6839826839826815,
           "source": "signalThresholds"
         },
         "positionPressure": {
@@ -2411,12 +2485,12 @@
           "tone": "positive",
           "cap": 15,
           "framework": "Single-name concentration framework",
-          "reason": "12.17% is inside 15% single-name concentration framework cap."
+          "reason": "12.19% is inside 15% single-name concentration framework cap."
         },
         "trendRead": {
-          "status": "Broadly supportive",
-          "tone": "positive",
-          "reason": "5D, 1M, and 3M are positive."
+          "status": "Deteriorating",
+          "tone": "danger",
+          "reason": "5D, 1M, and 3M are negative."
         },
         "dataConfidence": {
           "status": "Usable data",
@@ -2430,15 +2504,15 @@
           "reason": "3 holdings map to AI/infrastructure exposure; avoid treating each as independent risk."
         },
         "decisionConfidence": {
-          "level": "High",
-          "score": 90,
-          "tone": "positive",
-          "reason": "Most decision factors are supportive."
+          "level": "Medium",
+          "score": 70,
+          "tone": "caution",
+          "reason": "Several factors conflict or require verification."
         },
         "signalChangeConditions": [
-          "Add review only near $250.10 (-2.69% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $298.33 (+16.07% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $223.81 (-12.92% vol-adjusted band) or thesis invalidation triggers."
+          "Add review only near $247.28 (-2.68% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $294.82 (+16.03% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $221.37 (-12.88% vol-adjusted band) or thesis invalidation triggers."
         ]
       },
       {
@@ -2460,20 +2534,21 @@
           "reason": "Price is near volatility-adjusted add zone and no risk-budget block is detected."
         },
         "urgency": {
-          "level": "Monitor",
-          "tone": "positive",
-          "reason": "No urgent conflict detected."
+          "level": "Soon",
+          "tone": "caution",
+          "reason": "Near vol-adjusted add zone."
         },
         "newInformation": [
-          "Near vol-adjusted add zone (-3.03%; -3.03% threshold).",
+          "Near vol-adjusted add zone (-2.95%; -2.95% threshold).",
+          "Momentum signals are split.",
           "3 holdings map to AI/infrastructure exposure; avoid treating each as independent risk."
         ],
         "nearestDecisionBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 610.9,
-          "thresholdPct": -3.03,
+          "value": 609.67,
+          "thresholdPct": -2.95,
           "tone": "positive",
-          "distancePct": -3.031746031746035,
+          "distancePct": -2.9496975485514305,
           "source": "signalThresholds"
         },
         "positionPressure": {
@@ -2481,12 +2556,12 @@
           "tone": "positive",
           "cap": 15,
           "framework": "Single-name concentration framework",
-          "reason": "7.46% is inside 15% single-name concentration framework cap."
+          "reason": "7.54% is inside 15% single-name concentration framework cap."
         },
         "trendRead": {
-          "status": "Broadly supportive",
-          "tone": "positive",
-          "reason": "5D, 1M, and 3M are positive."
+          "status": "Mixed",
+          "tone": "caution",
+          "reason": "Momentum signals are split."
         },
         "dataConfidence": {
           "status": "Usable data",
@@ -2501,14 +2576,14 @@
         },
         "decisionConfidence": {
           "level": "High",
-          "score": 90,
+          "score": 80,
           "tone": "positive",
           "reason": "Most decision factors are supportive."
         },
         "signalChangeConditions": [
-          "Add review only near $610.90 (-3.03% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $743.27 (+17.98% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $538.31 (-14.55% vol-adjusted band) or thesis invalidation triggers."
+          "Add review only near $609.67 (-2.95% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $738.24 (+17.52% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $539.26 (-14.16% vol-adjusted band) or thesis invalidation triggers."
         ]
       },
       {
@@ -2539,10 +2614,10 @@
         ],
         "nearestDecisionBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 14.72,
+          "value": 14.12,
           "thresholdPct": -9.88,
           "tone": "positive",
-          "distancePct": -9.859154929577452,
+          "distancePct": -9.89151244416082,
           "source": "signalThresholds"
         },
         "positionPressure": {
@@ -2550,7 +2625,7 @@
           "tone": "positive",
           "cap": 5,
           "framework": "Levered / decay risk framework",
-          "reason": "0.35% is inside 5% levered / decay risk framework cap."
+          "reason": "0.34% is inside 5% levered / decay risk framework cap."
         },
         "trendRead": {
           "status": "Broadly supportive",
@@ -2575,9 +2650,9 @@
           "reason": "Most decision factors are supportive."
         },
         "signalChangeConditions": [
-          "Add review only near $14.72 (-9.88% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $21.88 (+34.00% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $10.78 (-34.00% vol-adjusted band) or thesis invalidation triggers."
+          "Add review only near $14.12 (-9.88% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $21.00 (+34.00% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $10.34 (-34.00% vol-adjusted band) or thesis invalidation triggers."
         ]
       },
       {
@@ -2610,10 +2685,10 @@
         ],
         "nearestDecisionBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 45.46,
+          "value": 44.8,
           "thresholdPct": -9.88,
           "tone": "positive",
-          "distancePct": -9.873116574147495,
+          "distancePct": -9.877288271977475,
           "source": "signalThresholds"
         },
         "positionPressure": {
@@ -2650,9 +2725,9 @@
           "reason": "Several factors conflict or require verification."
         },
         "signalChangeConditions": [
-          "Add review only near $45.46 (-9.88% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $67.59 (+34.00% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $33.29 (-34.00% vol-adjusted band) or thesis invalidation triggers.",
+          "Add review only near $44.80 (-9.88% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $66.61 (+34.00% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $32.81 (-34.00% vol-adjusted band) or thesis invalidation triggers.",
           "Signal confidence improves only after missing data is resolved."
         ]
       },
@@ -2685,10 +2760,10 @@
         ],
         "nearestDecisionBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 1.23,
+          "value": 1.09,
           "thresholdPct": -9.88,
           "tone": "positive",
-          "distancePct": -10.218978102189789,
+          "distancePct": -9.917355371900817,
           "source": "signalThresholds"
         },
         "positionPressure": {
@@ -2696,7 +2771,7 @@
           "tone": "positive",
           "cap": 5,
           "framework": "Levered / decay risk framework",
-          "reason": "0.08% is inside 5% levered / decay risk framework cap."
+          "reason": "0.07% is inside 5% levered / decay risk framework cap."
         },
         "trendRead": {
           "status": "Deteriorating",
@@ -2721,15 +2796,15 @@
           "reason": "Decision is constrained by weak data, risk, trend, or thesis conflict."
         },
         "signalChangeConditions": [
-          "Add review only near $1.23 (-9.88% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $1.84 (+34.00% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $0.90 (-34.00% vol-adjusted band) or thesis invalidation triggers."
+          "Add review only near $1.09 (-9.88% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $1.62 (+34.00% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $0.80 (-34.00% vol-adjusted band) or thesis invalidation triggers."
         ]
       }
     ],
     "highConfidence": [
       {
-        "ticker": "AMZN",
+        "ticker": "META",
         "signal": "HOLD",
         "role": "Core AI / infrastructure compounder",
         "exposureType": "equity",
@@ -2752,15 +2827,16 @@
           "reason": "Near vol-adjusted add zone."
         },
         "newInformation": [
-          "Near vol-adjusted add zone (-2.69%; -2.69% threshold).",
+          "Near vol-adjusted add zone (-2.95%; -2.95% threshold).",
+          "Momentum signals are split.",
           "3 holdings map to AI/infrastructure exposure; avoid treating each as independent risk."
         ],
         "nearestDecisionBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 250.1,
-          "thresholdPct": -2.69,
+          "value": 609.67,
+          "thresholdPct": -2.95,
           "tone": "positive",
-          "distancePct": -2.69239747879542,
+          "distancePct": -2.9496975485514305,
           "source": "signalThresholds"
         },
         "positionPressure": {
@@ -2768,12 +2844,12 @@
           "tone": "positive",
           "cap": 15,
           "framework": "Single-name concentration framework",
-          "reason": "12.17% is inside 15% single-name concentration framework cap."
+          "reason": "7.54% is inside 15% single-name concentration framework cap."
         },
         "trendRead": {
-          "status": "Broadly supportive",
-          "tone": "positive",
-          "reason": "5D, 1M, and 3M are positive."
+          "status": "Mixed",
+          "tone": "caution",
+          "reason": "Momentum signals are split."
         },
         "dataConfidence": {
           "status": "Usable data",
@@ -2788,84 +2864,14 @@
         },
         "decisionConfidence": {
           "level": "High",
-          "score": 90,
+          "score": 80,
           "tone": "positive",
           "reason": "Most decision factors are supportive."
         },
         "signalChangeConditions": [
-          "Add review only near $250.10 (-2.69% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $298.33 (+16.07% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $223.81 (-12.92% vol-adjusted band) or thesis invalidation triggers."
-        ]
-      },
-      {
-        "ticker": "META",
-        "signal": "HOLD",
-        "role": "Core AI / infrastructure compounder",
-        "exposureType": "equity",
-        "riskCap": 15,
-        "capFramework": "Single-name concentration framework",
-        "thresholdPolicy": "volatility_adjusted_thresholds_v1 using annualized 20D realized volatility from sparkline log returns; low-vol names get tighter bands, high-vol/levered names get wider bands.",
-        "thesisStatus": {
-          "status": "Intact",
-          "tone": "positive",
-          "reason": "Thesis, rationale, and invalidation language are present."
-        },
-        "actionPermission": {
-          "status": "Add review allowed",
-          "tone": "positive",
-          "reason": "Price is near volatility-adjusted add zone and no risk-budget block is detected."
-        },
-        "urgency": {
-          "level": "Monitor",
-          "tone": "positive",
-          "reason": "No urgent conflict detected."
-        },
-        "newInformation": [
-          "Near vol-adjusted add zone (-3.03%; -3.03% threshold).",
-          "3 holdings map to AI/infrastructure exposure; avoid treating each as independent risk."
-        ],
-        "nearestDecisionBoundary": {
-          "label": "vol-adjusted add zone",
-          "value": 610.9,
-          "thresholdPct": -3.03,
-          "tone": "positive",
-          "distancePct": -3.031746031746035,
-          "source": "signalThresholds"
-        },
-        "positionPressure": {
-          "status": "Inside budget",
-          "tone": "positive",
-          "cap": 15,
-          "framework": "Single-name concentration framework",
-          "reason": "7.46% is inside 15% single-name concentration framework cap."
-        },
-        "trendRead": {
-          "status": "Broadly supportive",
-          "tone": "positive",
-          "reason": "5D, 1M, and 3M are positive."
-        },
-        "dataConfidence": {
-          "status": "Usable data",
-          "tone": "positive",
-          "missing": [],
-          "reason": "Core valuation/event fields are available."
-        },
-        "portfolioConflict": {
-          "status": "AI concentration",
-          "tone": "caution",
-          "reason": "3 holdings map to AI/infrastructure exposure; avoid treating each as independent risk."
-        },
-        "decisionConfidence": {
-          "level": "High",
-          "score": 90,
-          "tone": "positive",
-          "reason": "Most decision factors are supportive."
-        },
-        "signalChangeConditions": [
-          "Add review only near $610.90 (-3.03% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $743.27 (+17.98% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $538.31 (-14.55% vol-adjusted band) or thesis invalidation triggers."
+          "Add review only near $609.67 (-2.95% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $738.24 (+17.52% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $539.26 (-14.16% vol-adjusted band) or thesis invalidation triggers."
         ]
       },
       {
@@ -2896,10 +2902,10 @@
         ],
         "nearestDecisionBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 14.72,
+          "value": 14.12,
           "thresholdPct": -9.88,
           "tone": "positive",
-          "distancePct": -9.859154929577452,
+          "distancePct": -9.89151244416082,
           "source": "signalThresholds"
         },
         "positionPressure": {
@@ -2907,7 +2913,7 @@
           "tone": "positive",
           "cap": 5,
           "framework": "Levered / decay risk framework",
-          "reason": "0.35% is inside 5% levered / decay risk framework cap."
+          "reason": "0.34% is inside 5% levered / decay risk framework cap."
         },
         "trendRead": {
           "status": "Broadly supportive",
@@ -2932,9 +2938,9 @@
           "reason": "Most decision factors are supportive."
         },
         "signalChangeConditions": [
-          "Add review only near $14.72 (-9.88% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $21.88 (+34.00% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $10.78 (-34.00% vol-adjusted band) or thesis invalidation triggers."
+          "Add review only near $14.12 (-9.88% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $21.00 (+34.00% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $10.34 (-34.00% vol-adjusted band) or thesis invalidation triggers."
         ]
       },
       {
@@ -2961,15 +2967,15 @@
           "reason": "Near vol-adjusted add zone."
         },
         "newInformation": [
-          "Near vol-adjusted add zone (-1.81%; -1.81% threshold).",
+          "Near vol-adjusted add zone (-1.71%; -1.71% threshold).",
           "1M and 3M trend are negative."
         ],
         "nearestDecisionBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 721.31,
-          "thresholdPct": -1.81,
+          "value": 716.07,
+          "thresholdPct": -1.71,
           "tone": "positive",
-          "distancePct": -1.8118210775639187,
+          "distancePct": -1.7102933304050518,
           "source": "signalThresholds"
         },
         "positionPressure": {
@@ -2977,7 +2983,7 @@
           "tone": "positive",
           "cap": 55,
           "framework": "Index ballast framework",
-          "reason": "45.14% is inside 55% index ballast framework cap."
+          "reason": "45.36% is inside 55% index ballast framework cap."
         },
         "trendRead": {
           "status": "Weakening",
@@ -3002,9 +3008,9 @@
           "reason": "Most decision factors are supportive."
         },
         "signalChangeConditions": [
-          "Add review only near $721.31 (-1.81% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $805.19 (+9.61% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $682.06 (-7.15% vol-adjusted band) or thesis invalidation triggers."
+          "Add review only near $716.07 (-1.71% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $795.23 (+9.16% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $679.27 (-6.76% vol-adjusted band) or thesis invalidation triggers."
         ]
       },
       {
@@ -3031,14 +3037,15 @@
           "reason": "Near vol-adjusted add zone."
         },
         "newInformation": [
-          "Near vol-adjusted add zone (-1.67%; -1.68% threshold)."
+          "Near vol-adjusted add zone (-1.67%; -1.68% threshold).",
+          "Momentum signals are split."
         ],
         "nearestDecisionBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 664.68,
+          "value": 655.23,
           "thresholdPct": -1.68,
           "tone": "positive",
-          "distancePct": -1.674556213017759,
+          "distancePct": -1.6746949984243413,
           "source": "signalThresholds"
         },
         "positionPressure": {
@@ -3049,9 +3056,9 @@
           "reason": "3.85% is inside 15% single-name concentration framework cap."
         },
         "trendRead": {
-          "status": "Broadly supportive",
-          "tone": "positive",
-          "reason": "5D, 1M, and 3M are positive."
+          "status": "Mixed",
+          "tone": "caution",
+          "reason": "Momentum signals are split."
         },
         "dataConfidence": {
           "status": "Usable data",
@@ -3066,14 +3073,14 @@
         },
         "decisionConfidence": {
           "level": "High",
-          "score": 100,
+          "score": 90,
           "tone": "positive",
           "reason": "Most decision factors are supportive."
         },
         "signalChangeConditions": [
-          "Add review only near $664.68 (-1.68% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $736.84 (+9.00% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $631.22 (-6.63% vol-adjusted band) or thesis invalidation triggers."
+          "Add review only near $655.23 (-1.68% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $726.37 (+9.00% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $622.24 (-6.63% vol-adjusted band) or thesis invalidation triggers."
         ]
       },
       {
@@ -3100,15 +3107,15 @@
           "reason": "Near vol-adjusted add zone."
         },
         "newInformation": [
-          "Near vol-adjusted add zone (-2.30%; -2.29% threshold).",
-          "1M and 3M trend are negative."
+          "Near vol-adjusted add zone (-2.30%; -2.30% threshold).",
+          "5D, 1M, and 3M are negative."
         ],
         "nearestDecisionBoundary": {
           "label": "vol-adjusted add zone",
-          "value": 58.73,
-          "thresholdPct": -2.29,
+          "value": 57.38,
+          "thresholdPct": -2.3,
           "tone": "positive",
-          "distancePct": -2.2957910497421437,
+          "distancePct": -2.298654861229345,
           "source": "signalThresholds"
         },
         "positionPressure": {
@@ -3116,12 +3123,12 @@
           "tone": "positive",
           "cap": 15,
           "framework": "Single-name concentration framework",
-          "reason": "2.14% is inside 15% single-name concentration framework cap."
+          "reason": "2.11% is inside 15% single-name concentration framework cap."
         },
         "trendRead": {
-          "status": "Weakening",
-          "tone": "caution",
-          "reason": "1M and 3M trend are negative."
+          "status": "Deteriorating",
+          "tone": "danger",
+          "reason": "5D, 1M, and 3M are negative."
         },
         "dataConfidence": {
           "status": "Usable data",
@@ -3136,14 +3143,14 @@
         },
         "decisionConfidence": {
           "level": "High",
-          "score": 90,
+          "score": 80,
           "tone": "positive",
           "reason": "Most decision factors are supportive."
         },
         "signalChangeConditions": [
-          "Add review only near $58.73 (-2.29% vol-adjusted band) with thesis/data gates clear.",
-          "Trim/rebalance review near $68.42 (+13.83% vol-adjusted band) or if weight exceeds cap.",
-          "Risk/exit review if price breaks $53.50 (-10.99% vol-adjusted band) or thesis invalidation triggers."
+          "Add review only near $57.38 (-2.30% vol-adjusted band) with thesis/data gates clear.",
+          "Trim/rebalance review near $66.88 (+13.87% vol-adjusted band) or if weight exceeds cap.",
+          "Risk/exit review if price breaks $52.25 (-11.03% vol-adjusted band) or thesis invalidation triggers."
         ]
       }
     ]
@@ -3173,15 +3180,16 @@
         "reason": "Near vol-adjusted add zone."
       },
       "newInformation": [
-        "Near vol-adjusted add zone (-2.69%; -2.69% threshold).",
+        "Near vol-adjusted add zone (-2.68%; -2.68% threshold).",
+        "5D, 1M, and 3M are negative.",
         "3 holdings map to AI/infrastructure exposure; avoid treating each as independent risk."
       ],
       "nearestDecisionBoundary": {
         "label": "vol-adjusted add zone",
-        "value": 250.1,
-        "thresholdPct": -2.69,
+        "value": 247.28,
+        "thresholdPct": -2.68,
         "tone": "positive",
-        "distancePct": -2.69239747879542,
+        "distancePct": -2.6839826839826815,
         "source": "signalThresholds"
       },
       "positionPressure": {
@@ -3189,12 +3197,12 @@
         "tone": "positive",
         "cap": 15,
         "framework": "Single-name concentration framework",
-        "reason": "12.17% is inside 15% single-name concentration framework cap."
+        "reason": "12.19% is inside 15% single-name concentration framework cap."
       },
       "trendRead": {
-        "status": "Broadly supportive",
-        "tone": "positive",
-        "reason": "5D, 1M, and 3M are positive."
+        "status": "Deteriorating",
+        "tone": "danger",
+        "reason": "5D, 1M, and 3M are negative."
       },
       "dataConfidence": {
         "status": "Usable data",
@@ -3208,15 +3216,15 @@
         "reason": "3 holdings map to AI/infrastructure exposure; avoid treating each as independent risk."
       },
       "decisionConfidence": {
-        "level": "High",
-        "score": 90,
-        "tone": "positive",
-        "reason": "Most decision factors are supportive."
+        "level": "Medium",
+        "score": 70,
+        "tone": "caution",
+        "reason": "Several factors conflict or require verification."
       },
       "signalChangeConditions": [
-        "Add review only near $250.10 (-2.69% vol-adjusted band) with thesis/data gates clear.",
-        "Trim/rebalance review near $298.33 (+16.07% vol-adjusted band) or if weight exceeds cap.",
-        "Risk/exit review if price breaks $223.81 (-12.92% vol-adjusted band) or thesis invalidation triggers."
+        "Add review only near $247.28 (-2.68% vol-adjusted band) with thesis/data gates clear.",
+        "Trim/rebalance review near $294.82 (+16.03% vol-adjusted band) or if weight exceeds cap.",
+        "Risk/exit review if price breaks $221.37 (-12.88% vol-adjusted band) or thesis invalidation triggers."
       ]
     },
     {
@@ -3238,20 +3246,21 @@
         "reason": "Price is near volatility-adjusted add zone and no risk-budget block is detected."
       },
       "urgency": {
-        "level": "Monitor",
-        "tone": "positive",
-        "reason": "No urgent conflict detected."
+        "level": "Soon",
+        "tone": "caution",
+        "reason": "Near vol-adjusted add zone."
       },
       "newInformation": [
-        "Near vol-adjusted add zone (-3.03%; -3.03% threshold).",
+        "Near vol-adjusted add zone (-2.95%; -2.95% threshold).",
+        "Momentum signals are split.",
         "3 holdings map to AI/infrastructure exposure; avoid treating each as independent risk."
       ],
       "nearestDecisionBoundary": {
         "label": "vol-adjusted add zone",
-        "value": 610.9,
-        "thresholdPct": -3.03,
+        "value": 609.67,
+        "thresholdPct": -2.95,
         "tone": "positive",
-        "distancePct": -3.031746031746035,
+        "distancePct": -2.9496975485514305,
         "source": "signalThresholds"
       },
       "positionPressure": {
@@ -3259,12 +3268,12 @@
         "tone": "positive",
         "cap": 15,
         "framework": "Single-name concentration framework",
-        "reason": "7.46% is inside 15% single-name concentration framework cap."
+        "reason": "7.54% is inside 15% single-name concentration framework cap."
       },
       "trendRead": {
-        "status": "Broadly supportive",
-        "tone": "positive",
-        "reason": "5D, 1M, and 3M are positive."
+        "status": "Mixed",
+        "tone": "caution",
+        "reason": "Momentum signals are split."
       },
       "dataConfidence": {
         "status": "Usable data",
@@ -3279,14 +3288,14 @@
       },
       "decisionConfidence": {
         "level": "High",
-        "score": 90,
+        "score": 80,
         "tone": "positive",
         "reason": "Most decision factors are supportive."
       },
       "signalChangeConditions": [
-        "Add review only near $610.90 (-3.03% vol-adjusted band) with thesis/data gates clear.",
-        "Trim/rebalance review near $743.27 (+17.98% vol-adjusted band) or if weight exceeds cap.",
-        "Risk/exit review if price breaks $538.31 (-14.55% vol-adjusted band) or thesis invalidation triggers."
+        "Add review only near $609.67 (-2.95% vol-adjusted band) with thesis/data gates clear.",
+        "Trim/rebalance review near $738.24 (+17.52% vol-adjusted band) or if weight exceeds cap.",
+        "Risk/exit review if price breaks $539.26 (-14.16% vol-adjusted band) or thesis invalidation triggers."
       ]
     },
     {
@@ -3317,10 +3326,10 @@
       ],
       "nearestDecisionBoundary": {
         "label": "vol-adjusted add zone",
-        "value": 14.72,
+        "value": 14.12,
         "thresholdPct": -9.88,
         "tone": "positive",
-        "distancePct": -9.859154929577452,
+        "distancePct": -9.89151244416082,
         "source": "signalThresholds"
       },
       "positionPressure": {
@@ -3328,7 +3337,7 @@
         "tone": "positive",
         "cap": 5,
         "framework": "Levered / decay risk framework",
-        "reason": "0.35% is inside 5% levered / decay risk framework cap."
+        "reason": "0.34% is inside 5% levered / decay risk framework cap."
       },
       "trendRead": {
         "status": "Broadly supportive",
@@ -3353,9 +3362,9 @@
         "reason": "Most decision factors are supportive."
       },
       "signalChangeConditions": [
-        "Add review only near $14.72 (-9.88% vol-adjusted band) with thesis/data gates clear.",
-        "Trim/rebalance review near $21.88 (+34.00% vol-adjusted band) or if weight exceeds cap.",
-        "Risk/exit review if price breaks $10.78 (-34.00% vol-adjusted band) or thesis invalidation triggers."
+        "Add review only near $14.12 (-9.88% vol-adjusted band) with thesis/data gates clear.",
+        "Trim/rebalance review near $21.00 (+34.00% vol-adjusted band) or if weight exceeds cap.",
+        "Risk/exit review if price breaks $10.34 (-34.00% vol-adjusted band) or thesis invalidation triggers."
       ]
     },
     {
@@ -3388,10 +3397,10 @@
       ],
       "nearestDecisionBoundary": {
         "label": "vol-adjusted add zone",
-        "value": 45.46,
+        "value": 44.8,
         "thresholdPct": -9.88,
         "tone": "positive",
-        "distancePct": -9.873116574147495,
+        "distancePct": -9.877288271977475,
         "source": "signalThresholds"
       },
       "positionPressure": {
@@ -3428,9 +3437,9 @@
         "reason": "Several factors conflict or require verification."
       },
       "signalChangeConditions": [
-        "Add review only near $45.46 (-9.88% vol-adjusted band) with thesis/data gates clear.",
-        "Trim/rebalance review near $67.59 (+34.00% vol-adjusted band) or if weight exceeds cap.",
-        "Risk/exit review if price breaks $33.29 (-34.00% vol-adjusted band) or thesis invalidation triggers.",
+        "Add review only near $44.80 (-9.88% vol-adjusted band) with thesis/data gates clear.",
+        "Trim/rebalance review near $66.61 (+34.00% vol-adjusted band) or if weight exceeds cap.",
+        "Risk/exit review if price breaks $32.81 (-34.00% vol-adjusted band) or thesis invalidation triggers.",
         "Signal confidence improves only after missing data is resolved."
       ]
     },
@@ -3463,10 +3472,10 @@
       ],
       "nearestDecisionBoundary": {
         "label": "vol-adjusted add zone",
-        "value": 1.23,
+        "value": 1.09,
         "thresholdPct": -9.88,
         "tone": "positive",
-        "distancePct": -10.218978102189789,
+        "distancePct": -9.917355371900817,
         "source": "signalThresholds"
       },
       "positionPressure": {
@@ -3474,7 +3483,7 @@
         "tone": "positive",
         "cap": 5,
         "framework": "Levered / decay risk framework",
-        "reason": "0.08% is inside 5% levered / decay risk framework cap."
+        "reason": "0.07% is inside 5% levered / decay risk framework cap."
       },
       "trendRead": {
         "status": "Deteriorating",
@@ -3499,9 +3508,9 @@
         "reason": "Decision is constrained by weak data, risk, trend, or thesis conflict."
       },
       "signalChangeConditions": [
-        "Add review only near $1.23 (-9.88% vol-adjusted band) with thesis/data gates clear.",
-        "Trim/rebalance review near $1.84 (+34.00% vol-adjusted band) or if weight exceeds cap.",
-        "Risk/exit review if price breaks $0.90 (-34.00% vol-adjusted band) or thesis invalidation triggers."
+        "Add review only near $1.09 (-9.88% vol-adjusted band) with thesis/data gates clear.",
+        "Trim/rebalance review near $1.62 (+34.00% vol-adjusted band) or if weight exceeds cap.",
+        "Risk/exit review if price breaks $0.80 (-34.00% vol-adjusted band) or thesis invalidation triggers."
       ]
     },
     {
@@ -3533,10 +3542,10 @@
       ],
       "nearestDecisionBoundary": {
         "label": "vol-adjusted add zone",
-        "value": 0.05,
-        "thresholdPct": -12.05,
+        "value": 0.04,
+        "thresholdPct": -12.25,
         "tone": "positive",
-        "distancePct": -16.66666666666666,
+        "distancePct": -20.000000000000004,
         "source": "signalThresholds"
       },
       "positionPressure": {
@@ -3544,7 +3553,7 @@
         "tone": "positive",
         "cap": 5,
         "framework": "Crypto / liquidity-beta framework",
-        "reason": "1.51% is inside 5% crypto / liquidity-beta framework cap."
+        "reason": "1.28% is inside 5% crypto / liquidity-beta framework cap."
       },
       "trendRead": {
         "status": "Deteriorating",
@@ -3573,9 +3582,9 @@
         "reason": "Several factors conflict or require verification."
       },
       "signalChangeConditions": [
-        "Add review only near $0.05 (-12.05% vol-adjusted band) with thesis/data gates clear.",
-        "Trim/rebalance review near $0.09 (+41.83% vol-adjusted band) or if weight exceeds cap.",
-        "Risk/exit review if price breaks $0.03 (-41.83% vol-adjusted band) or thesis invalidation triggers.",
+        "Add review only near $0.04 (-12.25% vol-adjusted band) with thesis/data gates clear.",
+        "Trim/rebalance review near $0.07 (+42.50% vol-adjusted band) or if weight exceeds cap.",
+        "Risk/exit review if price breaks $0.03 (-42.50% vol-adjusted band) or thesis invalidation triggers.",
         "Signal confidence improves only after missing data is resolved."
       ]
     },
@@ -3603,15 +3612,15 @@
         "reason": "Near vol-adjusted add zone."
       },
       "newInformation": [
-        "Near vol-adjusted add zone (-1.81%; -1.81% threshold).",
+        "Near vol-adjusted add zone (-1.71%; -1.71% threshold).",
         "1M and 3M trend are negative."
       ],
       "nearestDecisionBoundary": {
         "label": "vol-adjusted add zone",
-        "value": 721.31,
-        "thresholdPct": -1.81,
+        "value": 716.07,
+        "thresholdPct": -1.71,
         "tone": "positive",
-        "distancePct": -1.8118210775639187,
+        "distancePct": -1.7102933304050518,
         "source": "signalThresholds"
       },
       "positionPressure": {
@@ -3619,7 +3628,7 @@
         "tone": "positive",
         "cap": 55,
         "framework": "Index ballast framework",
-        "reason": "45.14% is inside 55% index ballast framework cap."
+        "reason": "45.36% is inside 55% index ballast framework cap."
       },
       "trendRead": {
         "status": "Weakening",
@@ -3644,9 +3653,9 @@
         "reason": "Most decision factors are supportive."
       },
       "signalChangeConditions": [
-        "Add review only near $721.31 (-1.81% vol-adjusted band) with thesis/data gates clear.",
-        "Trim/rebalance review near $805.19 (+9.61% vol-adjusted band) or if weight exceeds cap.",
-        "Risk/exit review if price breaks $682.06 (-7.15% vol-adjusted band) or thesis invalidation triggers."
+        "Add review only near $716.07 (-1.71% vol-adjusted band) with thesis/data gates clear.",
+        "Trim/rebalance review near $795.23 (+9.16% vol-adjusted band) or if weight exceeds cap.",
+        "Risk/exit review if price breaks $679.27 (-6.76% vol-adjusted band) or thesis invalidation triggers."
       ]
     },
     {
@@ -3673,14 +3682,15 @@
         "reason": "Near vol-adjusted add zone."
       },
       "newInformation": [
-        "Near vol-adjusted add zone (-1.67%; -1.68% threshold)."
+        "Near vol-adjusted add zone (-1.67%; -1.68% threshold).",
+        "Momentum signals are split."
       ],
       "nearestDecisionBoundary": {
         "label": "vol-adjusted add zone",
-        "value": 664.68,
+        "value": 655.23,
         "thresholdPct": -1.68,
         "tone": "positive",
-        "distancePct": -1.674556213017759,
+        "distancePct": -1.6746949984243413,
         "source": "signalThresholds"
       },
       "positionPressure": {
@@ -3691,9 +3701,9 @@
         "reason": "3.85% is inside 15% single-name concentration framework cap."
       },
       "trendRead": {
-        "status": "Broadly supportive",
-        "tone": "positive",
-        "reason": "5D, 1M, and 3M are positive."
+        "status": "Mixed",
+        "tone": "caution",
+        "reason": "Momentum signals are split."
       },
       "dataConfidence": {
         "status": "Usable data",
@@ -3708,14 +3718,14 @@
       },
       "decisionConfidence": {
         "level": "High",
-        "score": 100,
+        "score": 90,
         "tone": "positive",
         "reason": "Most decision factors are supportive."
       },
       "signalChangeConditions": [
-        "Add review only near $664.68 (-1.68% vol-adjusted band) with thesis/data gates clear.",
-        "Trim/rebalance review near $736.84 (+9.00% vol-adjusted band) or if weight exceeds cap.",
-        "Risk/exit review if price breaks $631.22 (-6.63% vol-adjusted band) or thesis invalidation triggers."
+        "Add review only near $655.23 (-1.68% vol-adjusted band) with thesis/data gates clear.",
+        "Trim/rebalance review near $726.37 (+9.00% vol-adjusted band) or if weight exceeds cap.",
+        "Risk/exit review if price breaks $622.24 (-6.63% vol-adjusted band) or thesis invalidation triggers."
       ]
     },
     {
@@ -3747,10 +3757,10 @@
       ],
       "nearestDecisionBoundary": {
         "label": "vol-adjusted add zone",
-        "value": 11.83,
-        "thresholdPct": -8.5,
+        "value": 11.34,
+        "thresholdPct": -8.22,
         "tone": "positive",
-        "distancePct": -8.507347254447021,
+        "distancePct": -8.252427184466015,
         "source": "signalThresholds"
       },
       "positionPressure": {
@@ -3758,7 +3768,7 @@
         "tone": "positive",
         "cap": 15,
         "framework": "Single-name concentration framework",
-        "reason": "8.27% is inside 15% single-name concentration framework cap."
+        "reason": "8.01% is inside 15% single-name concentration framework cap."
       },
       "trendRead": {
         "status": "Deteriorating",
@@ -3785,9 +3795,9 @@
         "reason": "Several factors conflict or require verification."
       },
       "signalChangeConditions": [
-        "Add review only near $11.83 (-8.50% vol-adjusted band) with thesis/data gates clear.",
-        "Trim/rebalance review near $16.97 (+31.25% vol-adjusted band) or if weight exceeds cap.",
-        "Risk/exit review if price breaks $8.79 (-32.00% vol-adjusted band) or thesis invalidation triggers."
+        "Add review only near $11.34 (-8.22% vol-adjusted band) with thesis/data gates clear.",
+        "Trim/rebalance review near $16.10 (+30.25% vol-adjusted band) or if weight exceeds cap.",
+        "Risk/exit review if price breaks $8.55 (-30.86% vol-adjusted band) or thesis invalidation triggers."
       ]
     },
     {
@@ -3814,15 +3824,15 @@
         "reason": "Near vol-adjusted add zone."
       },
       "newInformation": [
-        "Near vol-adjusted add zone (-2.30%; -2.29% threshold).",
-        "1M and 3M trend are negative."
+        "Near vol-adjusted add zone (-2.30%; -2.30% threshold).",
+        "5D, 1M, and 3M are negative."
       ],
       "nearestDecisionBoundary": {
         "label": "vol-adjusted add zone",
-        "value": 58.73,
-        "thresholdPct": -2.29,
+        "value": 57.38,
+        "thresholdPct": -2.3,
         "tone": "positive",
-        "distancePct": -2.2957910497421437,
+        "distancePct": -2.298654861229345,
         "source": "signalThresholds"
       },
       "positionPressure": {
@@ -3830,12 +3840,12 @@
         "tone": "positive",
         "cap": 15,
         "framework": "Single-name concentration framework",
-        "reason": "2.14% is inside 15% single-name concentration framework cap."
+        "reason": "2.11% is inside 15% single-name concentration framework cap."
       },
       "trendRead": {
-        "status": "Weakening",
-        "tone": "caution",
-        "reason": "1M and 3M trend are negative."
+        "status": "Deteriorating",
+        "tone": "danger",
+        "reason": "5D, 1M, and 3M are negative."
       },
       "dataConfidence": {
         "status": "Usable data",
@@ -3850,14 +3860,14 @@
       },
       "decisionConfidence": {
         "level": "High",
-        "score": 90,
+        "score": 80,
         "tone": "positive",
         "reason": "Most decision factors are supportive."
       },
       "signalChangeConditions": [
-        "Add review only near $58.73 (-2.29% vol-adjusted band) with thesis/data gates clear.",
-        "Trim/rebalance review near $68.42 (+13.83% vol-adjusted band) or if weight exceeds cap.",
-        "Risk/exit review if price breaks $53.50 (-10.99% vol-adjusted band) or thesis invalidation triggers."
+        "Add review only near $57.38 (-2.30% vol-adjusted band) with thesis/data gates clear.",
+        "Trim/rebalance review near $66.88 (+13.87% vol-adjusted band) or if weight exceeds cap.",
+        "Risk/exit review if price breaks $52.25 (-11.03% vol-adjusted band) or thesis invalidation triggers."
       ]
     },
     {
@@ -3884,16 +3894,16 @@
         "reason": "Trim watch or weak data needs near-term review."
       },
       "newInformation": [
-        "Near vol-adjusted add zone (-2.36%; -2.36% threshold).",
+        "Near vol-adjusted add zone (-2.36%; -2.35% threshold).",
         "Missing forwardPE, fcfYield, nextEarningsDate.",
         "1M and 3M trend are negative."
       ],
       "nearestDecisionBoundary": {
         "label": "vol-adjusted add zone",
-        "value": 67.97,
-        "thresholdPct": -2.36,
+        "value": 69.09,
+        "thresholdPct": -2.35,
         "tone": "positive",
-        "distancePct": -2.3559833357276263,
+        "distancePct": -2.360090446579991,
         "source": "signalThresholds"
       },
       "positionPressure": {
@@ -3901,7 +3911,7 @@
         "tone": "positive",
         "cap": 15,
         "framework": "Single-name concentration framework",
-        "reason": "8.90% is inside 15% single-name concentration framework cap."
+        "reason": "9.17% is inside 15% single-name concentration framework cap."
       },
       "trendRead": {
         "status": "Weakening",
@@ -3930,9 +3940,9 @@
         "reason": "Several factors conflict or require verification."
       },
       "signalChangeConditions": [
-        "Add review only near $67.97 (-2.36% vol-adjusted band) with thesis/data gates clear.",
-        "Trim/rebalance review near $79.49 (+14.19% vol-adjusted band) or if weight exceeds cap.",
-        "Risk/exit review if price breaks $61.74 (-11.31% vol-adjusted band) or thesis invalidation triggers.",
+        "Add review only near $69.09 (-2.35% vol-adjusted band) with thesis/data gates clear.",
+        "Trim/rebalance review near $80.79 (+14.18% vol-adjusted band) or if weight exceeds cap.",
+        "Risk/exit review if price breaks $62.77 (-11.30% vol-adjusted band) or thesis invalidation triggers.",
         "Signal confidence improves only after missing data is resolved."
       ]
     },
@@ -3960,16 +3970,16 @@
         "reason": "Trim watch or weak data needs near-term review."
       },
       "newInformation": [
-        "Near vol-adjusted add zone (-3.68%; -3.68% threshold).",
+        "Near vol-adjusted add zone (-3.55%; -3.56% threshold).",
         "Missing forwardPE, fcfYield, nextEarningsDate.",
-        "1M and 3M trend are negative."
+        "Momentum signals are split."
       ],
       "nearestDecisionBoundary": {
         "label": "vol-adjusted add zone",
-        "value": 127.4,
-        "thresholdPct": -3.68,
+        "value": 125.08,
+        "thresholdPct": -3.56,
         "tone": "positive",
-        "distancePct": -3.6818628562788267,
+        "distancePct": -3.5546302721875236,
         "source": "signalThresholds"
       },
       "positionPressure": {
@@ -3977,12 +3987,12 @@
         "tone": "positive",
         "cap": 15,
         "framework": "Single-name concentration framework",
-        "reason": "3.39% is inside 15% single-name concentration framework cap."
+        "reason": "3.36% is inside 15% single-name concentration framework cap."
       },
       "trendRead": {
-        "status": "Weakening",
+        "status": "Mixed",
         "tone": "caution",
-        "reason": "1M and 3M trend are negative."
+        "reason": "Momentum signals are split."
       },
       "dataConfidence": {
         "status": "Weak data",
@@ -4006,9 +4016,9 @@
         "reason": "Several factors conflict or require verification."
       },
       "signalChangeConditions": [
-        "Add review only near $127.40 (-3.68% vol-adjusted band) with thesis/data gates clear.",
-        "Trim/rebalance review near $160.88 (+21.63% vol-adjusted band) or if weight exceeds cap.",
-        "Risk/exit review if price breaks $108.88 (-17.68% vol-adjusted band) or thesis invalidation triggers.",
+        "Add review only near $125.08 (-3.56% vol-adjusted band) with thesis/data gates clear.",
+        "Trim/rebalance review near $156.83 (+20.92% vol-adjusted band) or if weight exceeds cap.",
+        "Risk/exit review if price breaks $107.54 (-17.08% vol-adjusted band) or thesis invalidation triggers.",
         "Signal confidence improves only after missing data is resolved."
       ]
     },
@@ -4036,16 +4046,16 @@
         "reason": "Trim watch or weak data needs near-term review."
       },
       "newInformation": [
-        "Near vol-adjusted add zone (-2.34%; -2.34% threshold).",
+        "Near vol-adjusted add zone (-2.33%; -2.33% threshold).",
         "Missing forwardPE, fcfYield, nextEarningsDate.",
         "5D, 1M, and 3M are negative."
       ],
       "nearestDecisionBoundary": {
         "label": "vol-adjusted add zone",
-        "value": 64.15,
-        "thresholdPct": -2.34,
+        "value": 63.28,
+        "thresholdPct": -2.33,
         "tone": "positive",
-        "distancePct": -2.3443446491094413,
+        "distancePct": -2.3306065750887557,
         "source": "signalThresholds"
       },
       "positionPressure": {
@@ -4082,9 +4092,9 @@
         "reason": "Several factors conflict or require verification."
       },
       "signalChangeConditions": [
-        "Add review only near $64.15 (-2.34% vol-adjusted band) with thesis/data gates clear.",
-        "Trim/rebalance review near $74.96 (+14.11% vol-adjusted band) or if weight exceeds cap.",
-        "Risk/exit review if price breaks $58.31 (-11.24% vol-adjusted band) or thesis invalidation triggers.",
+        "Add review only near $63.28 (-2.33% vol-adjusted band) with thesis/data gates clear.",
+        "Trim/rebalance review near $73.89 (+14.05% vol-adjusted band) or if weight exceeds cap.",
+        "Risk/exit review if price breaks $57.54 (-11.19% vol-adjusted band) or thesis invalidation triggers.",
         "Signal confidence improves only after missing data is resolved."
       ]
     },
@@ -4117,10 +4127,10 @@
       ],
       "nearestDecisionBoundary": {
         "label": "vol-adjusted add zone",
-        "value": 313.28,
-        "thresholdPct": -4.34,
+        "value": 303.54,
+        "thresholdPct": -4.19,
         "tone": "positive",
-        "distancePct": -4.341984732824436,
+        "distancePct": -4.185606060606058,
         "source": "signalThresholds"
       },
       "positionPressure": {
@@ -4128,7 +4138,7 @@
         "tone": "positive",
         "cap": 15,
         "framework": "Single-name concentration framework",
-        "reason": "1.40% is inside 15% single-name concentration framework cap."
+        "reason": "1.37% is inside 15% single-name concentration framework cap."
       },
       "trendRead": {
         "status": "Weakening",
@@ -4157,9 +4167,9 @@
         "reason": "Several factors conflict or require verification."
       },
       "signalChangeConditions": [
-        "Add review only near $313.28 (-4.34% vol-adjusted band) with thesis/data gates clear.",
-        "Trim/rebalance review near $410.39 (+25.31% vol-adjusted band) or if weight exceeds cap.",
-        "Risk/exit review if price breaks $259.26 (-20.84% vol-adjusted band) or thesis invalidation triggers.",
+        "Add review only near $303.54 (-4.19% vol-adjusted band) with thesis/data gates clear.",
+        "Trim/rebalance review near $394.24 (+24.44% vol-adjusted band) or if weight exceeds cap.",
+        "Risk/exit review if price breaks $253.14 (-20.09% vol-adjusted band) or thesis invalidation triggers.",
         "Signal confidence improves only after missing data is resolved."
       ]
     },
@@ -4192,10 +4202,10 @@
       ],
       "nearestDecisionBoundary": {
         "label": "vol-adjusted add zone",
-        "value": 187.29,
-        "thresholdPct": -4.69,
+        "value": 183.21,
+        "thresholdPct": -4.61,
         "tone": "positive",
-        "distancePct": -4.687022900763363,
+        "distancePct": -4.607935020306151,
         "source": "signalThresholds"
       },
       "positionPressure": {
@@ -4203,7 +4213,7 @@
         "tone": "positive",
         "cap": 15,
         "framework": "Single-name concentration framework",
-        "reason": "1.12% is inside 15% single-name concentration framework cap."
+        "reason": "1.11% is inside 15% single-name concentration framework cap."
       },
       "trendRead": {
         "status": "Weakening",
@@ -4232,9 +4242,9 @@
         "reason": "Several factors conflict or require verification."
       },
       "signalChangeConditions": [
-        "Add review only near $187.29 (-4.69% vol-adjusted band) with thesis/data gates clear.",
-        "Trim/rebalance review near $250.05 (+27.25% vol-adjusted band) or if weight exceeds cap.",
-        "Risk/exit review if price breaks $152.29 (-22.50% vol-adjusted band) or thesis invalidation triggers.",
+        "Add review only near $183.21 (-4.61% vol-adjusted band) with thesis/data gates clear.",
+        "Trim/rebalance review near $243.55 (+26.81% vol-adjusted band) or if weight exceeds cap.",
+        "Risk/exit review if price breaks $149.57 (-22.12% vol-adjusted band) or thesis invalidation triggers.",
         "Signal confidence improves only after missing data is resolved."
       ]
     }

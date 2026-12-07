@@ -1,17 +1,17 @@
 {
   "artifact": "dollar-stress-state",
   "version": 1,
-  "generatedAt": "2026-12-06T20:26:53.363Z",
+  "generatedAt": "2026-12-07T13:43:51.832Z",
   "generatedBy": "scripts/generate-dollar-stress-state.cjs",
-  "anchorDate": "2026-12-04",
+  "anchorDate": "2026-12-07",
   "coverage": "FULL",
   "partial": false,
   "staleInputs": [],
   "verdict": "NORMAL_RISK_OFF",
-  "verdictLabel": "Normal risk-off — haven bid working",
-  "dollarHaven": "WORKING",
-  "implication": "Equities down with a dollar bid, but Treasury yields have not confirmed (no yield decline). Haven is working on the FX leg only — size accordingly.",
-  "whatWouldChange": "Escalates to DOLLAR_LIQUIDITY_STRESS on a DXY 5d spike >= +2.0%, VIX >= 35, or HY OAS widening >= +50bp in 5d. Flips to SELL_AMERICA_STRESS if the dollar starts falling while yields rise into equity weakness.",
+  "verdictLabel": "Equity stress — dollar bid not confirmed",
+  "dollarHaven": "NOT_CONFIRMED",
+  "implication": "Equities are selling off but the dollar is not bid and yields are not rising — this is equity stress first, not a dollar-liquidity event and not a Sell-America pattern.",
+  "whatWouldChange": "A dollar bid (DXY 5d >= +0.3%) confirms NORMAL_RISK_OFF; a falling dollar with yields up >= +10bp flips it to SELL_AMERICA_STRESS.",
   "thresholds": {
     "spyDown5": -1,
     "spyDown20": -3,
@@ -24,30 +24,30 @@
   },
   "inputs": {
     "dxy": {
-      "level": 104.9,
-      "asOf": "2026-12-04",
-      "change5dPct": 0.856,
-      "change20dPct": 1.441,
+      "level": 104.656,
+      "asOf": "2026-12-07",
+      "change5dPct": -0.176,
+      "change20dPct": 1.127,
       "window5d": {
-        "fromDate": "2026-11-27",
-        "fromValue": 104.01,
-        "toDate": "2026-12-04",
-        "toValue": 104.9,
-        "pctChange": 0.856,
-        "delta": 0.89,
-        "deltaBp": 89,
-        "spanDays": 7,
+        "fromDate": "2026-12-02",
+        "fromValue": 104.84,
+        "toDate": "2026-12-07",
+        "toValue": 104.656,
+        "pctChange": -0.176,
+        "delta": -0.184,
+        "deltaBp": -18.4,
+        "spanDays": 5,
         "windowDays": 5
       },
       "window20d": {
-        "fromDate": "2026-11-13",
-        "fromValue": 103.41,
-        "toDate": "2026-12-04",
-        "toValue": 104.9,
-        "pctChange": 1.441,
-        "delta": 1.49,
-        "deltaBp": 149,
-        "spanDays": 21,
+        "fromDate": "2026-11-17",
+        "fromValue": 103.49,
+        "toDate": "2026-12-07",
+        "toValue": 104.656,
+        "pctChange": 1.127,
+        "delta": 1.166,
+        "deltaBp": 116.6,
+        "spanDays": 20,
         "windowDays": 20
       }
     },
@@ -80,25 +80,25 @@
       }
     },
     "vix": {
-      "level": 21.67,
-      "asOf": "2026-12-04",
-      "change5dDelta": -2.14,
+      "level": 22.72,
+      "asOf": "2026-12-07",
+      "change5dDelta": 4.34,
       "window5d": {
-        "fromDate": "2026-11-27",
-        "fromValue": 23.81,
-        "toDate": "2026-12-04",
-        "toValue": 21.67,
-        "pctChange": -8.988,
-        "delta": -2.14,
-        "deltaBp": -214,
-        "spanDays": 7,
+        "fromDate": "2026-12-02",
+        "fromValue": 18.38,
+        "toDate": "2026-12-07",
+        "toValue": 22.72,
+        "pctChange": 23.613,
+        "delta": 4.34,
+        "deltaBp": 434,
+        "spanDays": 5,
         "windowDays": 5
       }
     },
     "dgs10": {
       "levelPct": 5.08,
       "asOf": "2026-12-03",
-      "lagDays": 1,
+      "lagDays": 4,
       "cacheStatus": "PUBLIC_REFRESHED",
       "change5dBp": 14,
       "change20dBp": -7,
@@ -128,7 +128,7 @@
     "hyOas": {
       "levelPct": 3.48,
       "asOf": "2026-12-03",
-      "lagDays": 1,
+      "lagDays": 4,
       "cacheStatus": "PUBLIC_REFRESHED",
       "change5dBp": -20,
       "change20dBp": 25,
@@ -156,9 +156,9 @@
       }
     },
     "gold": {
-      "level": 3783.3,
-      "asOf": "2026-12-04",
-      "change5dPct": 3.948
+      "level": 3788.5,
+      "asOf": "2026-12-07",
+      "change5dPct": 2.962
     }
   },
   "rules": [

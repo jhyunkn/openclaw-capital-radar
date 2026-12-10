@@ -1,8 +1,8 @@
 {
   "artifact": "anticipatory-entry-state",
   "version": 1,
-  "generatedAt": "2026-12-10T13:43:46.340Z",
-  "asOf": "2026-12-09",
+  "generatedAt": "2026-12-10T19:16:09.608Z",
+  "asOf": "2026-12-10",
   "permission": "PROBE_AVAILABLE",
   "policy": "Anticipatory entries are capped PROBE decisions. They never authorize ADD/BUY, never bypass confirmation, and risk at most 0.25% of portfolio value per candidate.",
   "methodology": {
@@ -20,51 +20,51 @@
     ]
   },
   "summary": {
-    "candidates": 39,
-    "eligible": 7,
-    "blocked": 32,
-    "historicalEvents": 1122,
+    "candidates": 45,
+    "eligible": 12,
+    "blocked": 33,
+    "historicalEvents": 1124,
     "calibrationEvents": 703,
-    "validationEvents": 419,
+    "validationEvents": 421,
     "validationStart": "2025-03"
   },
   "candidates": [
     {
-      "symbol": "VTRS",
+      "symbol": "TRV",
       "state": "PROBE_ELIGIBLE",
       "confidence": "MEDIUM",
       "cohort": "top5:medium",
-      "asOf": "2026-12-09",
+      "asOf": "2026-12-10",
       "entry": {
-        "low": 20.03,
-        "high": 20.27,
-        "referencePrice": 20.19,
+        "low": 390.45,
+        "high": 394.21,
+        "referencePrice": 392.96,
         "method": "current price ± realized-volatility buffer"
       },
       "invalidation": {
-        "price": 18.85,
-        "riskPct": 6.65,
+        "price": 376.14,
+        "riskPct": 4.28,
         "method": "lower of 50-day mean less 1% or five-day volatility stop"
       },
       "target": {
-        "price": 22.41,
-        "rewardPct": 10.99,
+        "price": 427.44,
+        "rewardPct": 8.77,
         "method": "higher of 20-day high or 1.5x expected 21-day volatility"
       },
-      "rewardRisk": 1.65,
+      "rewardRisk": 2.05,
       "calibration": {
-        "n": 125,
-        "pPositive21": 0.6063,
-        "pTargetBeforeStop": 0.2756,
+        "n": 126,
+        "pPositive21": 0.6094,
+        "pTargetBeforeStop": 0.2734,
         "returns5dPct": {
-          "p10": -3.66,
-          "median": 1.62,
-          "p90": 8.15
+          "p10": -3.62,
+          "median": 1.5,
+          "p90": 8.08
         },
         "returns21dPct": {
           "p10": -10.71,
-          "median": 2.31,
-          "p90": 14.67
+          "median": 2.56,
+          "p90": 14.61
         }
       },
       "validation": {
@@ -84,14 +84,170 @@
       },
       "projectedPath": {
         "oneWeekPct": {
-          "p10": -3.66,
-          "median": 1.62,
-          "p90": 8.15
+          "p10": -3.62,
+          "median": 1.5,
+          "p90": 8.08
         },
         "oneMonthPct": {
           "p10": -10.71,
-          "median": 2.31,
-          "p90": 14.67
+          "median": 2.56,
+          "p90": 14.61
+        }
+      },
+      "sizing": {
+        "action": "PROBE",
+        "maxPortfolioRiskPct": 0.25,
+        "maxPositionPct": 1,
+        "noAddWithoutConfirmation": true
+      },
+      "blockers": [],
+      "evidence": [
+        "outputs/cache/momentum/price-history.json",
+        "outputs/momentum/momentum-state.json",
+        "outputs/momentum/momentum-gate.json"
+      ]
+    },
+    {
+      "symbol": "VTRS",
+      "state": "PROBE_ELIGIBLE",
+      "confidence": "MEDIUM",
+      "cohort": "top5:medium",
+      "asOf": "2026-12-10",
+      "entry": {
+        "low": 19.31,
+        "high": 19.57,
+        "referencePrice": 19.48,
+        "method": "current price ± realized-volatility buffer"
+      },
+      "invalidation": {
+        "price": 18.34,
+        "riskPct": 5.87,
+        "method": "lower of 50-day mean less 1% or five-day volatility stop"
+      },
+      "target": {
+        "price": 21.82,
+        "rewardPct": 12.02,
+        "method": "higher of 20-day high or 1.5x expected 21-day volatility"
+      },
+      "rewardRisk": 2.05,
+      "calibration": {
+        "n": 126,
+        "pPositive21": 0.6094,
+        "pTargetBeforeStop": 0.2734,
+        "returns5dPct": {
+          "p10": -3.62,
+          "median": 1.5,
+          "p90": 8.08
+        },
+        "returns21dPct": {
+          "p10": -10.71,
+          "median": 2.56,
+          "p90": 14.61
+        }
+      },
+      "validation": {
+        "n": 77,
+        "pPositive21": 0.5316,
+        "pTargetBeforeStop": 0.2278,
+        "returns5dPct": {
+          "p10": -8.38,
+          "median": 0.8,
+          "p90": 6.64
+        },
+        "returns21dPct": {
+          "p10": -11.4,
+          "median": 0.9,
+          "p90": 21.13
+        }
+      },
+      "projectedPath": {
+        "oneWeekPct": {
+          "p10": -3.62,
+          "median": 1.5,
+          "p90": 8.08
+        },
+        "oneMonthPct": {
+          "p10": -10.71,
+          "median": 2.56,
+          "p90": 14.61
+        }
+      },
+      "sizing": {
+        "action": "PROBE",
+        "maxPortfolioRiskPct": 0.25,
+        "maxPositionPct": 1,
+        "noAddWithoutConfirmation": true
+      },
+      "blockers": [],
+      "evidence": [
+        "outputs/cache/momentum/price-history.json",
+        "outputs/momentum/momentum-state.json",
+        "outputs/momentum/momentum-gate.json"
+      ]
+    },
+    {
+      "symbol": "HAS",
+      "state": "PROBE_ELIGIBLE",
+      "confidence": "MEDIUM",
+      "cohort": "top5:medium",
+      "asOf": "2026-12-10",
+      "entry": {
+        "low": 117,
+        "high": 118.63,
+        "referencePrice": 118.08,
+        "method": "current price ± realized-volatility buffer"
+      },
+      "invalidation": {
+        "price": 109.23,
+        "riskPct": 7.5,
+        "method": "lower of 50-day mean less 1% or five-day volatility stop"
+      },
+      "target": {
+        "price": 133.05,
+        "rewardPct": 12.67,
+        "method": "higher of 20-day high or 1.5x expected 21-day volatility"
+      },
+      "rewardRisk": 1.69,
+      "calibration": {
+        "n": 126,
+        "pPositive21": 0.6094,
+        "pTargetBeforeStop": 0.2734,
+        "returns5dPct": {
+          "p10": -3.62,
+          "median": 1.5,
+          "p90": 8.08
+        },
+        "returns21dPct": {
+          "p10": -10.71,
+          "median": 2.56,
+          "p90": 14.61
+        }
+      },
+      "validation": {
+        "n": 77,
+        "pPositive21": 0.5316,
+        "pTargetBeforeStop": 0.2278,
+        "returns5dPct": {
+          "p10": -8.38,
+          "median": 0.8,
+          "p90": 6.64
+        },
+        "returns21dPct": {
+          "p10": -11.4,
+          "median": 0.9,
+          "p90": 21.13
+        }
+      },
+      "projectedPath": {
+        "oneWeekPct": {
+          "p10": -3.62,
+          "median": 1.5,
+          "p90": 8.08
+        },
+        "oneMonthPct": {
+          "p10": -10.71,
+          "median": 2.56,
+          "p90": 14.61
         }
       },
       "sizing": {
@@ -112,115 +268,37 @@
       "state": "PROBE_ELIGIBLE",
       "confidence": "MEDIUM",
       "cohort": "top5:medium",
-      "asOf": "2026-12-09",
+      "asOf": "2026-12-10",
       "entry": {
-        "low": 170.18,
-        "high": 172.56,
-        "referencePrice": 171.77,
+        "low": 164.36,
+        "high": 166.88,
+        "referencePrice": 166.04,
         "method": "current price ± realized-volatility buffer"
       },
       "invalidation": {
-        "price": 158.53,
-        "riskPct": 7.71,
+        "price": 154.77,
+        "riskPct": 6.79,
         "method": "lower of 50-day mean less 1% or five-day volatility stop"
       },
       "target": {
-        "price": 193.6,
-        "rewardPct": 12.71,
-        "method": "higher of 20-day high or 1.5x expected 21-day volatility"
-      },
-      "rewardRisk": 1.65,
-      "calibration": {
-        "n": 125,
-        "pPositive21": 0.6063,
-        "pTargetBeforeStop": 0.2756,
-        "returns5dPct": {
-          "p10": -3.66,
-          "median": 1.62,
-          "p90": 8.15
-        },
-        "returns21dPct": {
-          "p10": -10.71,
-          "median": 2.31,
-          "p90": 14.67
-        }
-      },
-      "validation": {
-        "n": 77,
-        "pPositive21": 0.5316,
-        "pTargetBeforeStop": 0.2278,
-        "returns5dPct": {
-          "p10": -8.38,
-          "median": 0.8,
-          "p90": 6.64
-        },
-        "returns21dPct": {
-          "p10": -11.4,
-          "median": 0.9,
-          "p90": 21.13
-        }
-      },
-      "projectedPath": {
-        "oneWeekPct": {
-          "p10": -3.66,
-          "median": 1.62,
-          "p90": 8.15
-        },
-        "oneMonthPct": {
-          "p10": -10.71,
-          "median": 2.31,
-          "p90": 14.67
-        }
-      },
-      "sizing": {
-        "action": "PROBE",
-        "maxPortfolioRiskPct": 0.25,
-        "maxPositionPct": 1,
-        "noAddWithoutConfirmation": true
-      },
-      "blockers": [],
-      "evidence": [
-        "outputs/cache/momentum/price-history.json",
-        "outputs/momentum/momentum-state.json",
-        "outputs/momentum/momentum-gate.json"
-      ]
-    },
-    {
-      "symbol": "SWK",
-      "state": "PROBE_ELIGIBLE",
-      "confidence": "MEDIUM",
-      "cohort": "top5:medium",
-      "asOf": "2026-12-09",
-      "entry": {
-        "low": 105.99,
-        "high": 107.47,
-        "referencePrice": 106.98,
-        "method": "current price ± realized-volatility buffer"
-      },
-      "invalidation": {
-        "price": 100.36,
-        "riskPct": 6.19,
-        "method": "lower of 50-day mean less 1% or five-day volatility stop"
-      },
-      "target": {
-        "price": 120.54,
-        "rewardPct": 12.68,
+        "price": 189.13,
+        "rewardPct": 13.91,
         "method": "higher of 20-day high or 1.5x expected 21-day volatility"
       },
       "rewardRisk": 2.05,
       "calibration": {
-        "n": 125,
-        "pPositive21": 0.6063,
-        "pTargetBeforeStop": 0.2756,
+        "n": 126,
+        "pPositive21": 0.6094,
+        "pTargetBeforeStop": 0.2734,
         "returns5dPct": {
-          "p10": -3.66,
-          "median": 1.62,
-          "p90": 8.15
+          "p10": -3.62,
+          "median": 1.5,
+          "p90": 8.08
         },
         "returns21dPct": {
           "p10": -10.71,
-          "median": 2.31,
-          "p90": 14.67
+          "median": 2.56,
+          "p90": 14.61
         }
       },
       "validation": {
@@ -240,14 +318,14 @@
       },
       "projectedPath": {
         "oneWeekPct": {
-          "p10": -3.66,
-          "median": 1.62,
-          "p90": 8.15
+          "p10": -3.62,
+          "median": 1.5,
+          "p90": 8.08
         },
         "oneMonthPct": {
           "p10": -10.71,
-          "median": 2.31,
-          "p90": 14.67
+          "median": 2.56,
+          "p90": 14.61
         }
       },
       "sizing": {
@@ -268,193 +346,37 @@
       "state": "PROBE_ELIGIBLE",
       "confidence": "MEDIUM",
       "cohort": "top5:medium",
-      "asOf": "2026-12-09",
+      "asOf": "2026-12-10",
       "entry": {
-        "low": 170.3,
-        "high": 172.2,
-        "referencePrice": 171.57,
+        "low": 167.89,
+        "high": 169.8,
+        "referencePrice": 169.16,
         "method": "current price ± realized-volatility buffer"
       },
       "invalidation": {
-        "price": 161.42,
-        "riskPct": 5.92,
+        "price": 160.62,
+        "riskPct": 5.05,
         "method": "lower of 50-day mean less 1% or five-day volatility stop"
       },
       "target": {
-        "price": 189,
-        "rewardPct": 10.16,
-        "method": "higher of 20-day high or 1.5x expected 21-day volatility"
-      },
-      "rewardRisk": 1.72,
-      "calibration": {
-        "n": 125,
-        "pPositive21": 0.6063,
-        "pTargetBeforeStop": 0.2756,
-        "returns5dPct": {
-          "p10": -3.66,
-          "median": 1.62,
-          "p90": 8.15
-        },
-        "returns21dPct": {
-          "p10": -10.71,
-          "median": 2.31,
-          "p90": 14.67
-        }
-      },
-      "validation": {
-        "n": 77,
-        "pPositive21": 0.5316,
-        "pTargetBeforeStop": 0.2278,
-        "returns5dPct": {
-          "p10": -8.38,
-          "median": 0.8,
-          "p90": 6.64
-        },
-        "returns21dPct": {
-          "p10": -11.4,
-          "median": 0.9,
-          "p90": 21.13
-        }
-      },
-      "projectedPath": {
-        "oneWeekPct": {
-          "p10": -3.66,
-          "median": 1.62,
-          "p90": 8.15
-        },
-        "oneMonthPct": {
-          "p10": -10.71,
-          "median": 2.31,
-          "p90": 14.67
-        }
-      },
-      "sizing": {
-        "action": "PROBE",
-        "maxPortfolioRiskPct": 0.25,
-        "maxPositionPct": 1,
-        "noAddWithoutConfirmation": true
-      },
-      "blockers": [],
-      "evidence": [
-        "outputs/cache/momentum/price-history.json",
-        "outputs/momentum/momentum-state.json",
-        "outputs/momentum/momentum-gate.json"
-      ]
-    },
-    {
-      "symbol": "BDX",
-      "state": "PROBE_ELIGIBLE",
-      "confidence": "MEDIUM",
-      "cohort": "top5:medium",
-      "asOf": "2026-12-09",
-      "entry": {
-        "low": 210.22,
-        "high": 212.16,
-        "referencePrice": 211.51,
-        "method": "current price ± realized-volatility buffer"
-      },
-      "invalidation": {
-        "price": 200.67,
-        "riskPct": 5.12,
-        "method": "lower of 50-day mean less 1% or five-day volatility stop"
-      },
-      "target": {
-        "price": 229.26,
-        "rewardPct": 8.39,
-        "method": "higher of 20-day high or 1.5x expected 21-day volatility"
-      },
-      "rewardRisk": 1.64,
-      "calibration": {
-        "n": 125,
-        "pPositive21": 0.6063,
-        "pTargetBeforeStop": 0.2756,
-        "returns5dPct": {
-          "p10": -3.66,
-          "median": 1.62,
-          "p90": 8.15
-        },
-        "returns21dPct": {
-          "p10": -10.71,
-          "median": 2.31,
-          "p90": 14.67
-        }
-      },
-      "validation": {
-        "n": 77,
-        "pPositive21": 0.5316,
-        "pTargetBeforeStop": 0.2278,
-        "returns5dPct": {
-          "p10": -8.38,
-          "median": 0.8,
-          "p90": 6.64
-        },
-        "returns21dPct": {
-          "p10": -11.4,
-          "median": 0.9,
-          "p90": 21.13
-        }
-      },
-      "projectedPath": {
-        "oneWeekPct": {
-          "p10": -3.66,
-          "median": 1.62,
-          "p90": 8.15
-        },
-        "oneMonthPct": {
-          "p10": -10.71,
-          "median": 2.31,
-          "p90": 14.67
-        }
-      },
-      "sizing": {
-        "action": "PROBE",
-        "maxPortfolioRiskPct": 0.25,
-        "maxPositionPct": 1,
-        "noAddWithoutConfirmation": true
-      },
-      "blockers": [],
-      "evidence": [
-        "outputs/cache/momentum/price-history.json",
-        "outputs/momentum/momentum-state.json",
-        "outputs/momentum/momentum-gate.json"
-      ]
-    },
-    {
-      "symbol": "CRL",
-      "state": "PROBE_ELIGIBLE",
-      "confidence": "MEDIUM",
-      "cohort": "top5:medium",
-      "asOf": "2026-12-09",
-      "entry": {
-        "low": 336.58,
-        "high": 343.72,
-        "referencePrice": 341.34,
-        "method": "current price ± realized-volatility buffer"
-      },
-      "invalidation": {
-        "price": 309.42,
-        "riskPct": 9.35,
-        "method": "lower of 50-day mean less 1% or five-day volatility stop"
-      },
-      "target": {
-        "price": 406.77,
-        "rewardPct": 19.17,
+        "price": 186.67,
+        "rewardPct": 10.35,
         "method": "higher of 20-day high or 1.5x expected 21-day volatility"
       },
       "rewardRisk": 2.05,
       "calibration": {
-        "n": 125,
-        "pPositive21": 0.6063,
-        "pTargetBeforeStop": 0.2756,
+        "n": 126,
+        "pPositive21": 0.6094,
+        "pTargetBeforeStop": 0.2734,
         "returns5dPct": {
-          "p10": -3.66,
-          "median": 1.62,
-          "p90": 8.15
+          "p10": -3.62,
+          "median": 1.5,
+          "p90": 8.08
         },
         "returns21dPct": {
           "p10": -10.71,
-          "median": 2.31,
-          "p90": 14.67
+          "median": 2.56,
+          "p90": 14.61
         }
       },
       "validation": {
@@ -474,14 +396,14 @@
       },
       "projectedPath": {
         "oneWeekPct": {
-          "p10": -3.66,
-          "median": 1.62,
-          "p90": 8.15
+          "p10": -3.62,
+          "median": 1.5,
+          "p90": 8.08
         },
         "oneMonthPct": {
           "p10": -10.71,
-          "median": 2.31,
-          "p90": 14.67
+          "median": 2.56,
+          "p90": 14.61
         }
       },
       "sizing": {
@@ -498,41 +420,41 @@
       ]
     },
     {
-      "symbol": "WAB",
+      "symbol": "AMGN",
       "state": "PROBE_ELIGIBLE",
       "confidence": "MEDIUM",
       "cohort": "top5:medium",
-      "asOf": "2026-12-09",
+      "asOf": "2026-12-10",
       "entry": {
-        "low": 290,
-        "high": 294.8,
-        "referencePrice": 293.2,
+        "low": 465.77,
+        "high": 472.86,
+        "referencePrice": 470.5,
         "method": "current price ± realized-volatility buffer"
       },
       "invalidation": {
-        "price": 271.7,
-        "riskPct": 7.33,
+        "price": 438.79,
+        "riskPct": 6.74,
         "method": "lower of 50-day mean less 1% or five-day volatility stop"
       },
       "target": {
-        "price": 337.25,
-        "rewardPct": 15.03,
+        "price": 535.48,
+        "rewardPct": 13.81,
         "method": "higher of 20-day high or 1.5x expected 21-day volatility"
       },
       "rewardRisk": 2.05,
       "calibration": {
-        "n": 125,
-        "pPositive21": 0.6063,
-        "pTargetBeforeStop": 0.2756,
+        "n": 126,
+        "pPositive21": 0.6094,
+        "pTargetBeforeStop": 0.2734,
         "returns5dPct": {
-          "p10": -3.66,
-          "median": 1.62,
-          "p90": 8.15
+          "p10": -3.62,
+          "median": 1.5,
+          "p90": 8.08
         },
         "returns21dPct": {
           "p10": -10.71,
-          "median": 2.31,
-          "p90": 14.67
+          "median": 2.56,
+          "p90": 14.61
         }
       },
       "validation": {
@@ -552,14 +474,170 @@
       },
       "projectedPath": {
         "oneWeekPct": {
-          "p10": -3.66,
-          "median": 1.62,
-          "p90": 8.15
+          "p10": -3.62,
+          "median": 1.5,
+          "p90": 8.08
         },
         "oneMonthPct": {
           "p10": -10.71,
-          "median": 2.31,
-          "p90": 14.67
+          "median": 2.56,
+          "p90": 14.61
+        }
+      },
+      "sizing": {
+        "action": "PROBE",
+        "maxPortfolioRiskPct": 0.25,
+        "maxPositionPct": 1,
+        "noAddWithoutConfirmation": true
+      },
+      "blockers": [],
+      "evidence": [
+        "outputs/cache/momentum/price-history.json",
+        "outputs/momentum/momentum-state.json",
+        "outputs/momentum/momentum-gate.json"
+      ]
+    },
+    {
+      "symbol": "CPAY",
+      "state": "PROBE_ELIGIBLE",
+      "confidence": "MEDIUM",
+      "cohort": "top5:medium",
+      "asOf": "2026-12-10",
+      "entry": {
+        "low": 445.2,
+        "high": 451.23,
+        "referencePrice": 449.22,
+        "method": "current price ± realized-volatility buffer"
+      },
+      "invalidation": {
+        "price": 422.22,
+        "riskPct": 6.01,
+        "method": "lower of 50-day mean less 1% or five-day volatility stop"
+      },
+      "target": {
+        "price": 504.55,
+        "rewardPct": 12.32,
+        "method": "higher of 20-day high or 1.5x expected 21-day volatility"
+      },
+      "rewardRisk": 2.05,
+      "calibration": {
+        "n": 126,
+        "pPositive21": 0.6094,
+        "pTargetBeforeStop": 0.2734,
+        "returns5dPct": {
+          "p10": -3.62,
+          "median": 1.5,
+          "p90": 8.08
+        },
+        "returns21dPct": {
+          "p10": -10.71,
+          "median": 2.56,
+          "p90": 14.61
+        }
+      },
+      "validation": {
+        "n": 77,
+        "pPositive21": 0.5316,
+        "pTargetBeforeStop": 0.2278,
+        "returns5dPct": {
+          "p10": -8.38,
+          "median": 0.8,
+          "p90": 6.64
+        },
+        "returns21dPct": {
+          "p10": -11.4,
+          "median": 0.9,
+          "p90": 21.13
+        }
+      },
+      "projectedPath": {
+        "oneWeekPct": {
+          "p10": -3.62,
+          "median": 1.5,
+          "p90": 8.08
+        },
+        "oneMonthPct": {
+          "p10": -10.71,
+          "median": 2.56,
+          "p90": 14.61
+        }
+      },
+      "sizing": {
+        "action": "PROBE",
+        "maxPortfolioRiskPct": 0.25,
+        "maxPositionPct": 1,
+        "noAddWithoutConfirmation": true
+      },
+      "blockers": [],
+      "evidence": [
+        "outputs/cache/momentum/price-history.json",
+        "outputs/momentum/momentum-state.json",
+        "outputs/momentum/momentum-gate.json"
+      ]
+    },
+    {
+      "symbol": "HST",
+      "state": "PROBE_ELIGIBLE",
+      "confidence": "MEDIUM",
+      "cohort": "top5:medium",
+      "asOf": "2026-12-10",
+      "entry": {
+        "low": 25.03,
+        "high": 25.29,
+        "referencePrice": 25.2,
+        "method": "current price ± realized-volatility buffer"
+      },
+      "invalidation": {
+        "price": 24.03,
+        "riskPct": 4.65,
+        "method": "lower of 50-day mean less 1% or five-day volatility stop"
+      },
+      "target": {
+        "price": 27.61,
+        "rewardPct": 9.53,
+        "method": "higher of 20-day high or 1.5x expected 21-day volatility"
+      },
+      "rewardRisk": 2.05,
+      "calibration": {
+        "n": 126,
+        "pPositive21": 0.6094,
+        "pTargetBeforeStop": 0.2734,
+        "returns5dPct": {
+          "p10": -3.62,
+          "median": 1.5,
+          "p90": 8.08
+        },
+        "returns21dPct": {
+          "p10": -10.71,
+          "median": 2.56,
+          "p90": 14.61
+        }
+      },
+      "validation": {
+        "n": 77,
+        "pPositive21": 0.5316,
+        "pTargetBeforeStop": 0.2278,
+        "returns5dPct": {
+          "p10": -8.38,
+          "median": 0.8,
+          "p90": 6.64
+        },
+        "returns21dPct": {
+          "p10": -11.4,
+          "median": 0.9,
+          "p90": 21.13
+        }
+      },
+      "projectedPath": {
+        "oneWeekPct": {
+          "p10": -3.62,
+          "median": 1.5,
+          "p90": 8.08
+        },
+        "oneMonthPct": {
+          "p10": -10.71,
+          "median": 2.56,
+          "p90": 14.61
         }
       },
       "sizing": {
@@ -577,79 +655,76 @@
     },
     {
       "symbol": "KO",
-      "state": "BLOCKED",
-      "confidence": "LOW",
-      "cohort": "top10:shallow",
-      "asOf": "2026-12-09",
+      "state": "PROBE_ELIGIBLE",
+      "confidence": "MEDIUM",
+      "cohort": "top5:medium",
+      "asOf": "2026-12-10",
       "entry": {
-        "low": 95.56,
-        "high": 96.34,
-        "referencePrice": 96.08,
+        "low": 94.33,
+        "high": 95.12,
+        "referencePrice": 94.86,
         "method": "current price ± realized-volatility buffer"
       },
       "invalidation": {
-        "price": 92.24,
+        "price": 91.07,
         "riskPct": 4,
         "method": "lower of 50-day mean less 1% or five-day volatility stop"
       },
       "target": {
-        "price": 103.26,
-        "rewardPct": 7.47,
+        "price": 102.09,
+        "rewardPct": 7.63,
         "method": "higher of 20-day high or 1.5x expected 21-day volatility"
       },
-      "rewardRisk": 1.87,
+      "rewardRisk": 1.91,
       "calibration": {
-        "n": 244,
-        "pPositive21": 0.4797,
-        "pTargetBeforeStop": 0.1789,
+        "n": 126,
+        "pPositive21": 0.6094,
+        "pTargetBeforeStop": 0.2734,
         "returns5dPct": {
-          "p10": -3.78,
-          "median": 0.23,
-          "p90": 4.45
+          "p10": -3.62,
+          "median": 1.5,
+          "p90": 8.08
         },
         "returns21dPct": {
-          "p10": -10.04,
-          "median": -0.33,
-          "p90": 9.82
+          "p10": -10.71,
+          "median": 2.56,
+          "p90": 14.61
         }
       },
       "validation": {
-        "n": 143,
-        "pPositive21": 0.5172,
-        "pTargetBeforeStop": 0.1655,
+        "n": 77,
+        "pPositive21": 0.5316,
+        "pTargetBeforeStop": 0.2278,
         "returns5dPct": {
-          "p10": -4.31,
-          "median": 0.07,
-          "p90": 4.39
+          "p10": -8.38,
+          "median": 0.8,
+          "p90": 6.64
         },
         "returns21dPct": {
-          "p10": -8.5,
-          "median": 0.52,
-          "p90": 9.18
+          "p10": -11.4,
+          "median": 0.9,
+          "p90": 21.13
         }
       },
       "projectedPath": {
         "oneWeekPct": {
-          "p10": -3.78,
-          "median": 0.23,
-          "p90": 4.45
+          "p10": -3.62,
+          "median": 1.5,
+          "p90": 8.08
         },
         "oneMonthPct": {
-          "p10": -10.04,
-          "median": -0.33,
-          "p90": 9.82
+          "p10": -10.71,
+          "median": 2.56,
+          "p90": 14.61
         }
       },
       "sizing": {
-        "action": "WATCH",
+        "action": "PROBE",
         "maxPortfolioRiskPct": 0.25,
         "maxPositionPct": 1,
         "noAddWithoutConfirmation": true
       },
-      "blockers": [
-        "calibrated 21d probability 48% < 55%",
-        "validation 21d hit rate 51.7% < 52%"
-      ],
+      "blockers": [],
       "evidence": [
         "outputs/cache/momentum/price-history.json",
         "outputs/momentum/momentum-state.json",
@@ -657,80 +732,77 @@
       ]
     },
     {
-      "symbol": "MCK",
-      "state": "BLOCKED",
-      "confidence": "LOW",
-      "cohort": "top10:shallow",
-      "asOf": "2026-12-09",
+      "symbol": "ABNB",
+      "state": "PROBE_ELIGIBLE",
+      "confidence": "MEDIUM",
+      "cohort": "top5:medium",
+      "asOf": "2026-12-10",
       "entry": {
-        "low": 1065.77,
-        "high": 1077.23,
-        "referencePrice": 1073.41,
+        "low": 181.68,
+        "high": 184.72,
+        "referencePrice": 183.71,
         "method": "current price ± realized-volatility buffer"
       },
       "invalidation": {
-        "price": 1008.48,
-        "riskPct": 6.05,
+        "price": 170.11,
+        "riskPct": 7.4,
         "method": "lower of 50-day mean less 1% or five-day volatility stop"
       },
       "target": {
-        "price": 1178.4,
-        "rewardPct": 9.78,
+        "price": 211.58,
+        "rewardPct": 15.17,
         "method": "higher of 20-day high or 1.5x expected 21-day volatility"
       },
-      "rewardRisk": 1.62,
+      "rewardRisk": 2.05,
       "calibration": {
-        "n": 244,
-        "pPositive21": 0.4797,
-        "pTargetBeforeStop": 0.1789,
+        "n": 126,
+        "pPositive21": 0.6094,
+        "pTargetBeforeStop": 0.2734,
         "returns5dPct": {
-          "p10": -3.78,
-          "median": 0.23,
-          "p90": 4.45
+          "p10": -3.62,
+          "median": 1.5,
+          "p90": 8.08
         },
         "returns21dPct": {
-          "p10": -10.04,
-          "median": -0.33,
-          "p90": 9.82
+          "p10": -10.71,
+          "median": 2.56,
+          "p90": 14.61
         }
       },
       "validation": {
-        "n": 143,
-        "pPositive21": 0.5172,
-        "pTargetBeforeStop": 0.1655,
+        "n": 77,
+        "pPositive21": 0.5316,
+        "pTargetBeforeStop": 0.2278,
         "returns5dPct": {
-          "p10": -4.31,
-          "median": 0.07,
-          "p90": 4.39
+          "p10": -8.38,
+          "median": 0.8,
+          "p90": 6.64
         },
         "returns21dPct": {
-          "p10": -8.5,
-          "median": 0.52,
-          "p90": 9.18
+          "p10": -11.4,
+          "median": 0.9,
+          "p90": 21.13
         }
       },
       "projectedPath": {
         "oneWeekPct": {
-          "p10": -3.78,
-          "median": 0.23,
-          "p90": 4.45
+          "p10": -3.62,
+          "median": 1.5,
+          "p90": 8.08
         },
         "oneMonthPct": {
-          "p10": -10.04,
-          "median": -0.33,
-          "p90": 9.82
+          "p10": -10.71,
+          "median": 2.56,
+          "p90": 14.61
         }
       },
       "sizing": {
-        "action": "WATCH",
+        "action": "PROBE",
         "maxPortfolioRiskPct": 0.25,
         "maxPositionPct": 1,
         "noAddWithoutConfirmation": true
       },
-      "blockers": [
-        "calibrated 21d probability 48% < 55%",
-        "validation 21d hit rate 51.7% < 52%"
-      ],
+      "blockers": [],
       "evidence": [
         "outputs/cache/momentum/price-history.json",
         "outputs/momentum/momentum-state.json",
@@ -738,162 +810,77 @@
       ]
     },
     {
-      "symbol": "TRGP",
-      "state": "BLOCKED",
-      "confidence": "LOW",
-      "cohort": "top10:shallow",
-      "asOf": "2026-12-09",
+      "symbol": "LLY",
+      "state": "PROBE_ELIGIBLE",
+      "confidence": "MEDIUM",
+      "cohort": "top5:medium",
+      "asOf": "2026-12-10",
       "entry": {
-        "low": 309.49,
-        "high": 314.14,
-        "referencePrice": 312.59,
+        "low": 1356.4,
+        "high": 1373.21,
+        "referencePrice": 1367.61,
         "method": "current price ± realized-volatility buffer"
       },
       "invalidation": {
-        "price": 288.53,
-        "riskPct": 7.7,
+        "price": 1292.41,
+        "riskPct": 5.5,
         "method": "lower of 50-day mean less 1% or five-day volatility stop"
       },
       "target": {
-        "price": 355.17,
-        "rewardPct": 13.62,
+        "price": 1521.71,
+        "rewardPct": 11.27,
         "method": "higher of 20-day high or 1.5x expected 21-day volatility"
       },
-      "rewardRisk": 1.77,
+      "rewardRisk": 2.05,
       "calibration": {
-        "n": 244,
-        "pPositive21": 0.4797,
-        "pTargetBeforeStop": 0.1789,
+        "n": 126,
+        "pPositive21": 0.6094,
+        "pTargetBeforeStop": 0.2734,
         "returns5dPct": {
-          "p10": -3.78,
-          "median": 0.23,
-          "p90": 4.45
+          "p10": -3.62,
+          "median": 1.5,
+          "p90": 8.08
         },
         "returns21dPct": {
-          "p10": -10.04,
-          "median": -0.33,
-          "p90": 9.82
+          "p10": -10.71,
+          "median": 2.56,
+          "p90": 14.61
         }
       },
       "validation": {
-        "n": 143,
-        "pPositive21": 0.5172,
-        "pTargetBeforeStop": 0.1655,
+        "n": 77,
+        "pPositive21": 0.5316,
+        "pTargetBeforeStop": 0.2278,
         "returns5dPct": {
-          "p10": -4.31,
-          "median": 0.07,
-          "p90": 4.39
+          "p10": -8.38,
+          "median": 0.8,
+          "p90": 6.64
         },
         "returns21dPct": {
-          "p10": -8.5,
-          "median": 0.52,
-          "p90": 9.18
+          "p10": -11.4,
+          "median": 0.9,
+          "p90": 21.13
         }
       },
       "projectedPath": {
         "oneWeekPct": {
-          "p10": -3.78,
-          "median": 0.23,
-          "p90": 4.45
+          "p10": -3.62,
+          "median": 1.5,
+          "p90": 8.08
         },
         "oneMonthPct": {
-          "p10": -10.04,
-          "median": -0.33,
-          "p90": 9.82
+          "p10": -10.71,
+          "median": 2.56,
+          "p90": 14.61
         }
       },
       "sizing": {
-        "action": "WATCH",
+        "action": "PROBE",
         "maxPortfolioRiskPct": 0.25,
         "maxPositionPct": 1,
         "noAddWithoutConfirmation": true
       },
-      "blockers": [
-        "calibrated 21d probability 48% < 55%",
-        "validation 21d hit rate 51.7% < 52%"
-      ],
-      "evidence": [
-        "outputs/cache/momentum/price-history.json",
-        "outputs/momentum/momentum-state.json",
-        "outputs/momentum/momentum-gate.json"
-      ]
-    },
-    {
-      "symbol": "MAR",
-      "state": "BLOCKED",
-      "confidence": "LOW",
-      "cohort": "top10:shallow",
-      "asOf": "2026-12-09",
-      "entry": {
-        "low": 423.8,
-        "high": 427.6,
-        "referencePrice": 426.33,
-        "method": "current price ± realized-volatility buffer"
-      },
-      "invalidation": {
-        "price": 397.47,
-        "riskPct": 6.77,
-        "method": "lower of 50-day mean less 1% or five-day volatility stop"
-      },
-      "target": {
-        "price": 461.15,
-        "rewardPct": 8.17,
-        "method": "higher of 20-day high or 1.5x expected 21-day volatility"
-      },
-      "rewardRisk": 1.21,
-      "calibration": {
-        "n": 244,
-        "pPositive21": 0.4797,
-        "pTargetBeforeStop": 0.1789,
-        "returns5dPct": {
-          "p10": -3.78,
-          "median": 0.23,
-          "p90": 4.45
-        },
-        "returns21dPct": {
-          "p10": -10.04,
-          "median": -0.33,
-          "p90": 9.82
-        }
-      },
-      "validation": {
-        "n": 143,
-        "pPositive21": 0.5172,
-        "pTargetBeforeStop": 0.1655,
-        "returns5dPct": {
-          "p10": -4.31,
-          "median": 0.07,
-          "p90": 4.39
-        },
-        "returns21dPct": {
-          "p10": -8.5,
-          "median": 0.52,
-          "p90": 9.18
-        }
-      },
-      "projectedPath": {
-        "oneWeekPct": {
-          "p10": -3.78,
-          "median": 0.23,
-          "p90": 4.45
-        },
-        "oneMonthPct": {
-          "p10": -10.04,
-          "median": -0.33,
-          "p90": 9.82
-        }
-      },
-      "sizing": {
-        "action": "WATCH",
-        "maxPortfolioRiskPct": 0.25,
-        "maxPositionPct": 1,
-        "noAddWithoutConfirmation": true
-      },
-      "blockers": [
-        "calibrated 21d probability 48% < 55%",
-        "validation 21d hit rate 51.7% < 52%",
-        "reward/risk 1.21 < 1.25"
-      ],
+      "blockers": [],
       "evidence": [
         "outputs/cache/momentum/price-history.json",
         "outputs/momentum/momentum-state.json",
@@ -902,487 +889,76 @@
     },
     {
       "symbol": "GWW",
-      "state": "BLOCKED",
-      "confidence": "LOW",
-      "cohort": "top10:shallow",
-      "asOf": "2026-12-09",
+      "state": "PROBE_ELIGIBLE",
+      "confidence": "MEDIUM",
+      "cohort": "top5:medium",
+      "asOf": "2026-12-10",
       "entry": {
-        "low": 1450.47,
-        "high": 1468.12,
-        "referencePrice": 1462.24,
+        "low": 1416.93,
+        "high": 1434.82,
+        "referencePrice": 1428.86,
         "method": "current price ± realized-volatility buffer"
       },
       "invalidation": {
-        "price": 1371.37,
-        "riskPct": 6.21,
-        "method": "lower of 50-day mean less 1% or five-day volatility stop"
-      },
-      "target": {
-        "price": 1624,
-        "rewardPct": 11.06,
-        "method": "higher of 20-day high or 1.5x expected 21-day volatility"
-      },
-      "rewardRisk": 1.78,
-      "calibration": {
-        "n": 244,
-        "pPositive21": 0.4797,
-        "pTargetBeforeStop": 0.1789,
-        "returns5dPct": {
-          "p10": -3.78,
-          "median": 0.23,
-          "p90": 4.45
-        },
-        "returns21dPct": {
-          "p10": -10.04,
-          "median": -0.33,
-          "p90": 9.82
-        }
-      },
-      "validation": {
-        "n": 143,
-        "pPositive21": 0.5172,
-        "pTargetBeforeStop": 0.1655,
-        "returns5dPct": {
-          "p10": -4.31,
-          "median": 0.07,
-          "p90": 4.39
-        },
-        "returns21dPct": {
-          "p10": -8.5,
-          "median": 0.52,
-          "p90": 9.18
-        }
-      },
-      "projectedPath": {
-        "oneWeekPct": {
-          "p10": -3.78,
-          "median": 0.23,
-          "p90": 4.45
-        },
-        "oneMonthPct": {
-          "p10": -10.04,
-          "median": -0.33,
-          "p90": 9.82
-        }
-      },
-      "sizing": {
-        "action": "WATCH",
-        "maxPortfolioRiskPct": 0.25,
-        "maxPositionPct": 1,
-        "noAddWithoutConfirmation": true
-      },
-      "blockers": [
-        "calibrated 21d probability 48% < 55%",
-        "validation 21d hit rate 51.7% < 52%"
-      ],
-      "evidence": [
-        "outputs/cache/momentum/price-history.json",
-        "outputs/momentum/momentum-state.json",
-        "outputs/momentum/momentum-gate.json"
-      ]
-    },
-    {
-      "symbol": "MAS",
-      "state": "BLOCKED",
-      "confidence": "LOW",
-      "cohort": "top10:shallow",
-      "asOf": "2026-12-09",
-      "entry": {
-        "low": 84.81,
-        "high": 85.64,
-        "referencePrice": 85.36,
-        "method": "current price ± realized-volatility buffer"
-      },
-      "invalidation": {
-        "price": 78.3,
-        "riskPct": 8.27,
-        "method": "lower of 50-day mean less 1% or five-day volatility stop"
-      },
-      "target": {
-        "price": 92.95,
-        "rewardPct": 8.89,
-        "method": "higher of 20-day high or 1.5x expected 21-day volatility"
-      },
-      "rewardRisk": 1.08,
-      "calibration": {
-        "n": 244,
-        "pPositive21": 0.4797,
-        "pTargetBeforeStop": 0.1789,
-        "returns5dPct": {
-          "p10": -3.78,
-          "median": 0.23,
-          "p90": 4.45
-        },
-        "returns21dPct": {
-          "p10": -10.04,
-          "median": -0.33,
-          "p90": 9.82
-        }
-      },
-      "validation": {
-        "n": 143,
-        "pPositive21": 0.5172,
-        "pTargetBeforeStop": 0.1655,
-        "returns5dPct": {
-          "p10": -4.31,
-          "median": 0.07,
-          "p90": 4.39
-        },
-        "returns21dPct": {
-          "p10": -8.5,
-          "median": 0.52,
-          "p90": 9.18
-        }
-      },
-      "projectedPath": {
-        "oneWeekPct": {
-          "p10": -3.78,
-          "median": 0.23,
-          "p90": 4.45
-        },
-        "oneMonthPct": {
-          "p10": -10.04,
-          "median": -0.33,
-          "p90": 9.82
-        }
-      },
-      "sizing": {
-        "action": "WATCH",
-        "maxPortfolioRiskPct": 0.25,
-        "maxPositionPct": 1,
-        "noAddWithoutConfirmation": true
-      },
-      "blockers": [
-        "calibrated 21d probability 48% < 55%",
-        "validation 21d hit rate 51.7% < 52%",
-        "reward/risk 1.08 < 1.25"
-      ],
-      "evidence": [
-        "outputs/cache/momentum/price-history.json",
-        "outputs/momentum/momentum-state.json",
-        "outputs/momentum/momentum-gate.json"
-      ]
-    },
-    {
-      "symbol": "RCL",
-      "state": "BLOCKED",
-      "confidence": "LOW",
-      "cohort": "top10:shallow",
-      "asOf": "2026-12-09",
-      "entry": {
-        "low": 331.82,
-        "high": 338.58,
-        "referencePrice": 336.33,
-        "method": "current price ± realized-volatility buffer"
-      },
-      "invalidation": {
-        "price": 301.8,
-        "riskPct": 10.27,
-        "method": "lower of 50-day mean less 1% or five-day volatility stop"
-      },
-      "target": {
-        "price": 398.31,
-        "rewardPct": 18.43,
-        "method": "higher of 20-day high or 1.5x expected 21-day volatility"
-      },
-      "rewardRisk": 1.79,
-      "calibration": {
-        "n": 244,
-        "pPositive21": 0.4797,
-        "pTargetBeforeStop": 0.1789,
-        "returns5dPct": {
-          "p10": -3.78,
-          "median": 0.23,
-          "p90": 4.45
-        },
-        "returns21dPct": {
-          "p10": -10.04,
-          "median": -0.33,
-          "p90": 9.82
-        }
-      },
-      "validation": {
-        "n": 143,
-        "pPositive21": 0.5172,
-        "pTargetBeforeStop": 0.1655,
-        "returns5dPct": {
-          "p10": -4.31,
-          "median": 0.07,
-          "p90": 4.39
-        },
-        "returns21dPct": {
-          "p10": -8.5,
-          "median": 0.52,
-          "p90": 9.18
-        }
-      },
-      "projectedPath": {
-        "oneWeekPct": {
-          "p10": -3.78,
-          "median": 0.23,
-          "p90": 4.45
-        },
-        "oneMonthPct": {
-          "p10": -10.04,
-          "median": -0.33,
-          "p90": 9.82
-        }
-      },
-      "sizing": {
-        "action": "WATCH",
-        "maxPortfolioRiskPct": 0.25,
-        "maxPositionPct": 1,
-        "noAddWithoutConfirmation": true
-      },
-      "blockers": [
-        "calibrated 21d probability 48% < 55%",
-        "validation 21d hit rate 51.7% < 52%",
-        "invalidation risk 10.3% > 10%"
-      ],
-      "evidence": [
-        "outputs/cache/momentum/price-history.json",
-        "outputs/momentum/momentum-state.json",
-        "outputs/momentum/momentum-gate.json"
-      ]
-    },
-    {
-      "symbol": "WELL",
-      "state": "BLOCKED",
-      "confidence": "LOW",
-      "cohort": "top10:shallow",
-      "asOf": "2026-12-09",
-      "entry": {
-        "low": 250.97,
-        "high": 253.13,
-        "referencePrice": 252.41,
-        "method": "current price ± realized-volatility buffer"
-      },
-      "invalidation": {
-        "price": 236.38,
-        "riskPct": 6.35,
-        "method": "lower of 50-day mean less 1% or five-day volatility stop"
-      },
-      "target": {
-        "price": 272.27,
-        "rewardPct": 7.87,
-        "method": "higher of 20-day high or 1.5x expected 21-day volatility"
-      },
-      "rewardRisk": 1.24,
-      "calibration": {
-        "n": 244,
-        "pPositive21": 0.4797,
-        "pTargetBeforeStop": 0.1789,
-        "returns5dPct": {
-          "p10": -3.78,
-          "median": 0.23,
-          "p90": 4.45
-        },
-        "returns21dPct": {
-          "p10": -10.04,
-          "median": -0.33,
-          "p90": 9.82
-        }
-      },
-      "validation": {
-        "n": 143,
-        "pPositive21": 0.5172,
-        "pTargetBeforeStop": 0.1655,
-        "returns5dPct": {
-          "p10": -4.31,
-          "median": 0.07,
-          "p90": 4.39
-        },
-        "returns21dPct": {
-          "p10": -8.5,
-          "median": 0.52,
-          "p90": 9.18
-        }
-      },
-      "projectedPath": {
-        "oneWeekPct": {
-          "p10": -3.78,
-          "median": 0.23,
-          "p90": 4.45
-        },
-        "oneMonthPct": {
-          "p10": -10.04,
-          "median": -0.33,
-          "p90": 9.82
-        }
-      },
-      "sizing": {
-        "action": "WATCH",
-        "maxPortfolioRiskPct": 0.25,
-        "maxPositionPct": 1,
-        "noAddWithoutConfirmation": true
-      },
-      "blockers": [
-        "calibrated 21d probability 48% < 55%",
-        "validation 21d hit rate 51.7% < 52%",
-        "reward/risk 1.24 < 1.25"
-      ],
-      "evidence": [
-        "outputs/cache/momentum/price-history.json",
-        "outputs/momentum/momentum-state.json",
-        "outputs/momentum/momentum-gate.json"
-      ]
-    },
-    {
-      "symbol": "MTD",
-      "state": "BLOCKED",
-      "confidence": "LOW",
-      "cohort": "top10:shallow",
-      "asOf": "2026-12-09",
-      "entry": {
-        "low": 1700.66,
-        "high": 1718.72,
-        "referencePrice": 1712.7,
-        "method": "current price ± realized-volatility buffer"
-      },
-      "invalidation": {
-        "price": 1631.95,
-        "riskPct": 4.71,
-        "method": "lower of 50-day mean less 1% or five-day volatility stop"
-      },
-      "target": {
-        "price": 1878.18,
-        "rewardPct": 9.66,
-        "method": "higher of 20-day high or 1.5x expected 21-day volatility"
-      },
-      "rewardRisk": 2.05,
-      "calibration": {
-        "n": 244,
-        "pPositive21": 0.4797,
-        "pTargetBeforeStop": 0.1789,
-        "returns5dPct": {
-          "p10": -3.78,
-          "median": 0.23,
-          "p90": 4.45
-        },
-        "returns21dPct": {
-          "p10": -10.04,
-          "median": -0.33,
-          "p90": 9.82
-        }
-      },
-      "validation": {
-        "n": 143,
-        "pPositive21": 0.5172,
-        "pTargetBeforeStop": 0.1655,
-        "returns5dPct": {
-          "p10": -4.31,
-          "median": 0.07,
-          "p90": 4.39
-        },
-        "returns21dPct": {
-          "p10": -8.5,
-          "median": 0.52,
-          "p90": 9.18
-        }
-      },
-      "projectedPath": {
-        "oneWeekPct": {
-          "p10": -3.78,
-          "median": 0.23,
-          "p90": 4.45
-        },
-        "oneMonthPct": {
-          "p10": -10.04,
-          "median": -0.33,
-          "p90": 9.82
-        }
-      },
-      "sizing": {
-        "action": "WATCH",
-        "maxPortfolioRiskPct": 0.25,
-        "maxPositionPct": 1,
-        "noAddWithoutConfirmation": true
-      },
-      "blockers": [
-        "calibrated 21d probability 48% < 55%",
-        "validation 21d hit rate 51.7% < 52%"
-      ],
-      "evidence": [
-        "outputs/cache/momentum/price-history.json",
-        "outputs/momentum/momentum-state.json",
-        "outputs/momentum/momentum-gate.json"
-      ]
-    },
-    {
-      "symbol": "SJM",
-      "state": "BLOCKED",
-      "confidence": "LOW",
-      "cohort": "top10:shallow",
-      "asOf": "2026-12-09",
-      "entry": {
-        "low": 131.33,
-        "high": 132.99,
-        "referencePrice": 132.44,
-        "method": "current price ± realized-volatility buffer"
-      },
-      "invalidation": {
-        "price": 125.02,
+        "price": 1348.86,
         "riskPct": 5.6,
         "method": "lower of 50-day mean less 1% or five-day volatility stop"
       },
       "target": {
-        "price": 147.64,
-        "rewardPct": 11.48,
+        "price": 1592.81,
+        "rewardPct": 11.47,
         "method": "higher of 20-day high or 1.5x expected 21-day volatility"
       },
       "rewardRisk": 2.05,
       "calibration": {
-        "n": 244,
-        "pPositive21": 0.4797,
-        "pTargetBeforeStop": 0.1789,
+        "n": 126,
+        "pPositive21": 0.6094,
+        "pTargetBeforeStop": 0.2734,
         "returns5dPct": {
-          "p10": -3.78,
-          "median": 0.23,
-          "p90": 4.45
+          "p10": -3.62,
+          "median": 1.5,
+          "p90": 8.08
         },
         "returns21dPct": {
-          "p10": -10.04,
-          "median": -0.33,
-          "p90": 9.82
+          "p10": -10.71,
+          "median": 2.56,
+          "p90": 14.61
         }
       },
       "validation": {
-        "n": 143,
-        "pPositive21": 0.5172,
-        "pTargetBeforeStop": 0.1655,
+        "n": 77,
+        "pPositive21": 0.5316,
+        "pTargetBeforeStop": 0.2278,
         "returns5dPct": {
-          "p10": -4.31,
-          "median": 0.07,
-          "p90": 4.39
+          "p10": -8.38,
+          "median": 0.8,
+          "p90": 6.64
         },
         "returns21dPct": {
-          "p10": -8.5,
-          "median": 0.52,
-          "p90": 9.18
+          "p10": -11.4,
+          "median": 0.9,
+          "p90": 21.13
         }
       },
       "projectedPath": {
         "oneWeekPct": {
-          "p10": -3.78,
-          "median": 0.23,
-          "p90": 4.45
+          "p10": -3.62,
+          "median": 1.5,
+          "p90": 8.08
         },
         "oneMonthPct": {
-          "p10": -10.04,
-          "median": -0.33,
-          "p90": 9.82
+          "p10": -10.71,
+          "median": 2.56,
+          "p90": 14.61
         }
       },
       "sizing": {
-        "action": "WATCH",
+        "action": "PROBE",
         "maxPortfolioRiskPct": 0.25,
         "maxPositionPct": 1,
         "noAddWithoutConfirmation": true
       },
-      "blockers": [
-        "calibrated 21d probability 48% < 55%",
-        "validation 21d hit rate 51.7% < 52%"
-      ],
+      "blockers": [],
       "evidence": [
         "outputs/cache/momentum/price-history.json",
         "outputs/momentum/momentum-state.json",
@@ -1390,68 +966,68 @@
       ]
     },
     {
-      "symbol": "VLTO",
+      "symbol": "MSI",
       "state": "BLOCKED",
       "confidence": "LOW",
-      "cohort": "top10:shallow",
-      "asOf": "2026-12-09",
+      "cohort": "top5:medium",
+      "asOf": "2026-12-10",
       "entry": {
-        "low": 117.66,
-        "high": 118.64,
-        "referencePrice": 118.31,
+        "low": 541.07,
+        "high": 545.82,
+        "referencePrice": 544.24,
         "method": "current price ± realized-volatility buffer"
       },
       "invalidation": {
-        "price": 108.8,
-        "riskPct": 8.04,
+        "price": 497.36,
+        "riskPct": 8.61,
         "method": "lower of 50-day mean less 1% or five-day volatility stop"
       },
       "target": {
-        "price": 127.31,
-        "rewardPct": 7.61,
+        "price": 587.76,
+        "rewardPct": 8,
         "method": "higher of 20-day high or 1.5x expected 21-day volatility"
       },
-      "rewardRisk": 0.95,
+      "rewardRisk": 0.93,
       "calibration": {
-        "n": 244,
-        "pPositive21": 0.4797,
-        "pTargetBeforeStop": 0.1789,
+        "n": 126,
+        "pPositive21": 0.6094,
+        "pTargetBeforeStop": 0.2734,
         "returns5dPct": {
-          "p10": -3.78,
-          "median": 0.23,
-          "p90": 4.45
+          "p10": -3.62,
+          "median": 1.5,
+          "p90": 8.08
         },
         "returns21dPct": {
-          "p10": -10.04,
-          "median": -0.33,
-          "p90": 9.82
+          "p10": -10.71,
+          "median": 2.56,
+          "p90": 14.61
         }
       },
       "validation": {
-        "n": 143,
-        "pPositive21": 0.5172,
-        "pTargetBeforeStop": 0.1655,
+        "n": 77,
+        "pPositive21": 0.5316,
+        "pTargetBeforeStop": 0.2278,
         "returns5dPct": {
-          "p10": -4.31,
-          "median": 0.07,
-          "p90": 4.39
+          "p10": -8.38,
+          "median": 0.8,
+          "p90": 6.64
         },
         "returns21dPct": {
-          "p10": -8.5,
-          "median": 0.52,
-          "p90": 9.18
+          "p10": -11.4,
+          "median": 0.9,
+          "p90": 21.13
         }
       },
       "projectedPath": {
         "oneWeekPct": {
-          "p10": -3.78,
-          "median": 0.23,
-          "p90": 4.45
+          "p10": -3.62,
+          "median": 1.5,
+          "p90": 8.08
         },
         "oneMonthPct": {
-          "p10": -10.04,
-          "median": -0.33,
-          "p90": 9.82
+          "p10": -10.71,
+          "median": 2.56,
+          "p90": 14.61
         }
       },
       "sizing": {
@@ -1461,9 +1037,7 @@
         "noAddWithoutConfirmation": true
       },
       "blockers": [
-        "calibrated 21d probability 48% < 55%",
-        "validation 21d hit rate 51.7% < 52%",
-        "reward/risk 0.95 < 1.25"
+        "reward/risk 0.93 < 1.25"
       ],
       "evidence": [
         "outputs/cache/momentum/price-history.json",
@@ -1472,68 +1046,68 @@
       ]
     },
     {
-      "symbol": "GRMN",
+      "symbol": "HUM",
       "state": "BLOCKED",
       "confidence": "LOW",
-      "cohort": "top10:shallow",
-      "asOf": "2026-12-09",
+      "cohort": "top5:medium",
+      "asOf": "2026-12-10",
       "entry": {
-        "low": 284.12,
-        "high": 287.96,
-        "referencePrice": 286.68,
+        "low": 425.58,
+        "high": 438.35,
+        "referencePrice": 434.09,
         "method": "current price ± realized-volatility buffer"
       },
       "invalidation": {
-        "price": 269.49,
-        "riskPct": 6,
+        "price": 377,
+        "riskPct": 13.15,
         "method": "lower of 50-day mean less 1% or five-day volatility stop"
       },
       "target": {
-        "price": 321.91,
-        "rewardPct": 12.29,
+        "price": 551.09,
+        "rewardPct": 26.95,
         "method": "higher of 20-day high or 1.5x expected 21-day volatility"
       },
       "rewardRisk": 2.05,
       "calibration": {
-        "n": 244,
-        "pPositive21": 0.4797,
-        "pTargetBeforeStop": 0.1789,
+        "n": 126,
+        "pPositive21": 0.6094,
+        "pTargetBeforeStop": 0.2734,
         "returns5dPct": {
-          "p10": -3.78,
-          "median": 0.23,
-          "p90": 4.45
+          "p10": -3.62,
+          "median": 1.5,
+          "p90": 8.08
         },
         "returns21dPct": {
-          "p10": -10.04,
-          "median": -0.33,
-          "p90": 9.82
+          "p10": -10.71,
+          "median": 2.56,
+          "p90": 14.61
         }
       },
       "validation": {
-        "n": 143,
-        "pPositive21": 0.5172,
-        "pTargetBeforeStop": 0.1655,
+        "n": 77,
+        "pPositive21": 0.5316,
+        "pTargetBeforeStop": 0.2278,
         "returns5dPct": {
-          "p10": -4.31,
-          "median": 0.07,
-          "p90": 4.39
+          "p10": -8.38,
+          "median": 0.8,
+          "p90": 6.64
         },
         "returns21dPct": {
-          "p10": -8.5,
-          "median": 0.52,
-          "p90": 9.18
+          "p10": -11.4,
+          "median": 0.9,
+          "p90": 21.13
         }
       },
       "projectedPath": {
         "oneWeekPct": {
-          "p10": -3.78,
-          "median": 0.23,
-          "p90": 4.45
+          "p10": -3.62,
+          "median": 1.5,
+          "p90": 8.08
         },
         "oneMonthPct": {
-          "p10": -10.04,
-          "median": -0.33,
-          "p90": 9.82
+          "p10": -10.71,
+          "median": 2.56,
+          "p90": 14.61
         }
       },
       "sizing": {
@@ -1543,8 +1117,7 @@
         "noAddWithoutConfirmation": true
       },
       "blockers": [
-        "calibrated 21d probability 48% < 55%",
-        "validation 21d hit rate 51.7% < 52%"
+        "invalidation risk 13.2% > 10%"
       ],
       "evidence": [
         "outputs/cache/momentum/price-history.json",
@@ -1553,355 +1126,31 @@
       ]
     },
     {
-      "symbol": "MO",
-      "state": "BLOCKED",
-      "confidence": "LOW",
-      "cohort": "top10:shallow",
-      "asOf": "2026-12-09",
-      "entry": {
-        "low": 78.02,
-        "high": 78.83,
-        "referencePrice": 78.56,
-        "method": "current price ± realized-volatility buffer"
-      },
-      "invalidation": {
-        "price": 74.09,
-        "riskPct": 5.69,
-        "method": "lower of 50-day mean less 1% or five-day volatility stop"
-      },
-      "target": {
-        "price": 85.98,
-        "rewardPct": 9.44,
-        "method": "higher of 20-day high or 1.5x expected 21-day volatility"
-      },
-      "rewardRisk": 1.66,
-      "calibration": {
-        "n": 244,
-        "pPositive21": 0.4797,
-        "pTargetBeforeStop": 0.1789,
-        "returns5dPct": {
-          "p10": -3.78,
-          "median": 0.23,
-          "p90": 4.45
-        },
-        "returns21dPct": {
-          "p10": -10.04,
-          "median": -0.33,
-          "p90": 9.82
-        }
-      },
-      "validation": {
-        "n": 143,
-        "pPositive21": 0.5172,
-        "pTargetBeforeStop": 0.1655,
-        "returns5dPct": {
-          "p10": -4.31,
-          "median": 0.07,
-          "p90": 4.39
-        },
-        "returns21dPct": {
-          "p10": -8.5,
-          "median": 0.52,
-          "p90": 9.18
-        }
-      },
-      "projectedPath": {
-        "oneWeekPct": {
-          "p10": -3.78,
-          "median": 0.23,
-          "p90": 4.45
-        },
-        "oneMonthPct": {
-          "p10": -10.04,
-          "median": -0.33,
-          "p90": 9.82
-        }
-      },
-      "sizing": {
-        "action": "WATCH",
-        "maxPortfolioRiskPct": 0.25,
-        "maxPositionPct": 1,
-        "noAddWithoutConfirmation": true
-      },
-      "blockers": [
-        "calibrated 21d probability 48% < 55%",
-        "validation 21d hit rate 51.7% < 52%"
-      ],
-      "evidence": [
-        "outputs/cache/momentum/price-history.json",
-        "outputs/momentum/momentum-state.json",
-        "outputs/momentum/momentum-gate.json"
-      ]
-    },
-    {
-      "symbol": "SBUX",
-      "state": "BLOCKED",
-      "confidence": "LOW",
-      "cohort": "top10:shallow",
-      "asOf": "2026-12-09",
-      "entry": {
-        "low": 107.22,
-        "high": 108.51,
-        "referencePrice": 108.08,
-        "method": "current price ± realized-volatility buffer"
-      },
-      "invalidation": {
-        "price": 101.59,
-        "riskPct": 6,
-        "method": "lower of 50-day mean less 1% or five-day volatility stop"
-      },
-      "target": {
-        "price": 119.87,
-        "rewardPct": 10.91,
-        "method": "higher of 20-day high or 1.5x expected 21-day volatility"
-      },
-      "rewardRisk": 1.82,
-      "calibration": {
-        "n": 244,
-        "pPositive21": 0.4797,
-        "pTargetBeforeStop": 0.1789,
-        "returns5dPct": {
-          "p10": -3.78,
-          "median": 0.23,
-          "p90": 4.45
-        },
-        "returns21dPct": {
-          "p10": -10.04,
-          "median": -0.33,
-          "p90": 9.82
-        }
-      },
-      "validation": {
-        "n": 143,
-        "pPositive21": 0.5172,
-        "pTargetBeforeStop": 0.1655,
-        "returns5dPct": {
-          "p10": -4.31,
-          "median": 0.07,
-          "p90": 4.39
-        },
-        "returns21dPct": {
-          "p10": -8.5,
-          "median": 0.52,
-          "p90": 9.18
-        }
-      },
-      "projectedPath": {
-        "oneWeekPct": {
-          "p10": -3.78,
-          "median": 0.23,
-          "p90": 4.45
-        },
-        "oneMonthPct": {
-          "p10": -10.04,
-          "median": -0.33,
-          "p90": 9.82
-        }
-      },
-      "sizing": {
-        "action": "WATCH",
-        "maxPortfolioRiskPct": 0.25,
-        "maxPositionPct": 1,
-        "noAddWithoutConfirmation": true
-      },
-      "blockers": [
-        "calibrated 21d probability 48% < 55%",
-        "validation 21d hit rate 51.7% < 52%"
-      ],
-      "evidence": [
-        "outputs/cache/momentum/price-history.json",
-        "outputs/momentum/momentum-state.json",
-        "outputs/momentum/momentum-gate.json"
-      ]
-    },
-    {
-      "symbol": "BALL",
-      "state": "BLOCKED",
-      "confidence": "LOW",
-      "cohort": "top10:shallow",
-      "asOf": "2026-12-09",
-      "entry": {
-        "low": 65.15,
-        "high": 65.73,
-        "referencePrice": 65.54,
-        "method": "current price ± realized-volatility buffer"
-      },
-      "invalidation": {
-        "price": 62.92,
-        "riskPct": 4,
-        "method": "lower of 50-day mean less 1% or five-day volatility stop"
-      },
-      "target": {
-        "price": 70.9,
-        "rewardPct": 8.17,
-        "method": "higher of 20-day high or 1.5x expected 21-day volatility"
-      },
-      "rewardRisk": 2.04,
-      "calibration": {
-        "n": 244,
-        "pPositive21": 0.4797,
-        "pTargetBeforeStop": 0.1789,
-        "returns5dPct": {
-          "p10": -3.78,
-          "median": 0.23,
-          "p90": 4.45
-        },
-        "returns21dPct": {
-          "p10": -10.04,
-          "median": -0.33,
-          "p90": 9.82
-        }
-      },
-      "validation": {
-        "n": 143,
-        "pPositive21": 0.5172,
-        "pTargetBeforeStop": 0.1655,
-        "returns5dPct": {
-          "p10": -4.31,
-          "median": 0.07,
-          "p90": 4.39
-        },
-        "returns21dPct": {
-          "p10": -8.5,
-          "median": 0.52,
-          "p90": 9.18
-        }
-      },
-      "projectedPath": {
-        "oneWeekPct": {
-          "p10": -3.78,
-          "median": 0.23,
-          "p90": 4.45
-        },
-        "oneMonthPct": {
-          "p10": -10.04,
-          "median": -0.33,
-          "p90": 9.82
-        }
-      },
-      "sizing": {
-        "action": "WATCH",
-        "maxPortfolioRiskPct": 0.25,
-        "maxPositionPct": 1,
-        "noAddWithoutConfirmation": true
-      },
-      "blockers": [
-        "calibrated 21d probability 48% < 55%",
-        "validation 21d hit rate 51.7% < 52%"
-      ],
-      "evidence": [
-        "outputs/cache/momentum/price-history.json",
-        "outputs/momentum/momentum-state.json",
-        "outputs/momentum/momentum-gate.json"
-      ]
-    },
-    {
-      "symbol": "HLT",
-      "state": "BLOCKED",
-      "confidence": "LOW",
-      "cohort": "top10:shallow",
-      "asOf": "2026-12-09",
-      "entry": {
-        "low": 369.76,
-        "high": 373.08,
-        "referencePrice": 371.97,
-        "method": "current price ± realized-volatility buffer"
-      },
-      "invalidation": {
-        "price": 351.61,
-        "riskPct": 5.47,
-        "method": "lower of 50-day mean less 1% or five-day volatility stop"
-      },
-      "target": {
-        "price": 402.4,
-        "rewardPct": 8.18,
-        "method": "higher of 20-day high or 1.5x expected 21-day volatility"
-      },
-      "rewardRisk": 1.49,
-      "calibration": {
-        "n": 244,
-        "pPositive21": 0.4797,
-        "pTargetBeforeStop": 0.1789,
-        "returns5dPct": {
-          "p10": -3.78,
-          "median": 0.23,
-          "p90": 4.45
-        },
-        "returns21dPct": {
-          "p10": -10.04,
-          "median": -0.33,
-          "p90": 9.82
-        }
-      },
-      "validation": {
-        "n": 143,
-        "pPositive21": 0.5172,
-        "pTargetBeforeStop": 0.1655,
-        "returns5dPct": {
-          "p10": -4.31,
-          "median": 0.07,
-          "p90": 4.39
-        },
-        "returns21dPct": {
-          "p10": -8.5,
-          "median": 0.52,
-          "p90": 9.18
-        }
-      },
-      "projectedPath": {
-        "oneWeekPct": {
-          "p10": -3.78,
-          "median": 0.23,
-          "p90": 4.45
-        },
-        "oneMonthPct": {
-          "p10": -10.04,
-          "median": -0.33,
-          "p90": 9.82
-        }
-      },
-      "sizing": {
-        "action": "WATCH",
-        "maxPortfolioRiskPct": 0.25,
-        "maxPositionPct": 1,
-        "noAddWithoutConfirmation": true
-      },
-      "blockers": [
-        "calibrated 21d probability 48% < 55%",
-        "validation 21d hit rate 51.7% < 52%"
-      ],
-      "evidence": [
-        "outputs/cache/momentum/price-history.json",
-        "outputs/momentum/momentum-state.json",
-        "outputs/momentum/momentum-gate.json"
-      ]
-    },
-    {
-      "symbol": "TRV",
+      "symbol": "LH",
       "state": "BLOCKED",
       "confidence": "LOW",
       "cohort": "top5:shallow",
-      "asOf": "2026-12-09",
+      "asOf": "2026-12-10",
       "entry": {
-        "low": 404.07,
-        "high": 407.21,
-        "referencePrice": 406.16,
+        "low": 373.88,
+        "high": 377.27,
+        "referencePrice": 376.14,
         "method": "current price ± realized-volatility buffer"
       },
       "invalidation": {
-        "price": 388.07,
-        "riskPct": 4.45,
+        "price": 346.99,
+        "riskPct": 7.75,
         "method": "lower of 50-day mean less 1% or five-day volatility stop"
       },
       "target": {
-        "price": 434.94,
-        "rewardPct": 7.09,
+        "price": 407.22,
+        "rewardPct": 8.26,
         "method": "higher of 20-day high or 1.5x expected 21-day volatility"
       },
-      "rewardRisk": 1.59,
+      "rewardRisk": 1.07,
       "calibration": {
         "n": 195,
-        "pPositive21": 0.5228,
+        "pPositive21": 0.5279,
         "pTargetBeforeStop": 0.2284,
         "returns5dPct": {
           "p10": -3.74,
@@ -1910,7 +1159,7 @@
         },
         "returns21dPct": {
           "p10": -9.77,
-          "median": 0.38,
+          "median": 0.66,
           "p90": 11.05
         }
       },
@@ -1937,88 +1186,7 @@
         },
         "oneMonthPct": {
           "p10": -9.77,
-          "median": 0.38,
-          "p90": 11.05
-        }
-      },
-      "sizing": {
-        "action": "WATCH",
-        "maxPortfolioRiskPct": 0.25,
-        "maxPositionPct": 1,
-        "noAddWithoutConfirmation": true
-      },
-      "blockers": [
-        "calibrated 21d probability 52.3% < 55%",
-        "validation 21d hit rate 51.6% < 52%"
-      ],
-      "evidence": [
-        "outputs/cache/momentum/price-history.json",
-        "outputs/momentum/momentum-state.json",
-        "outputs/momentum/momentum-gate.json"
-      ]
-    },
-    {
-      "symbol": "HAS",
-      "state": "BLOCKED",
-      "confidence": "LOW",
-      "cohort": "top5:shallow",
-      "asOf": "2026-12-09",
-      "entry": {
-        "low": 119.08,
-        "high": 120.76,
-        "referencePrice": 120.2,
-        "method": "current price ± realized-volatility buffer"
-      },
-      "invalidation": {
-        "price": 108.61,
-        "riskPct": 9.64,
-        "method": "lower of 50-day mean less 1% or five-day volatility stop"
-      },
-      "target": {
-        "price": 135.54,
-        "rewardPct": 12.76,
-        "method": "higher of 20-day high or 1.5x expected 21-day volatility"
-      },
-      "rewardRisk": 1.32,
-      "calibration": {
-        "n": 195,
-        "pPositive21": 0.5228,
-        "pTargetBeforeStop": 0.2284,
-        "returns5dPct": {
-          "p10": -3.74,
-          "median": 0.31,
-          "p90": 4.77
-        },
-        "returns21dPct": {
-          "p10": -9.77,
-          "median": 0.38,
-          "p90": 11.05
-        }
-      },
-      "validation": {
-        "n": 91,
-        "pPositive21": 0.5161,
-        "pTargetBeforeStop": 0.1935,
-        "returns5dPct": {
-          "p10": -4.64,
           "median": 0.66,
-          "p90": 5.5
-        },
-        "returns21dPct": {
-          "p10": -7.64,
-          "median": 0.32,
-          "p90": 13.64
-        }
-      },
-      "projectedPath": {
-        "oneWeekPct": {
-          "p10": -3.74,
-          "median": 0.31,
-          "p90": 4.77
-        },
-        "oneMonthPct": {
-          "p10": -9.77,
-          "median": 0.38,
           "p90": 11.05
         }
       },
@@ -2029,8 +1197,9 @@
         "noAddWithoutConfirmation": true
       },
       "blockers": [
-        "calibrated 21d probability 52.3% < 55%",
-        "validation 21d hit rate 51.6% < 52%"
+        "calibrated 21d probability 52.8% < 55%",
+        "validation 21d hit rate 51.6% < 52%",
+        "reward/risk 1.07 < 1.25"
       ],
       "evidence": [
         "outputs/cache/momentum/price-history.json",
@@ -2043,27 +1212,27 @@
       "state": "BLOCKED",
       "confidence": "LOW",
       "cohort": "top5:shallow",
-      "asOf": "2026-12-09",
+      "asOf": "2026-12-10",
       "entry": {
-        "low": 268.35,
-        "high": 270.69,
-        "referencePrice": 269.91,
+        "low": 263.8,
+        "high": 266.25,
+        "referencePrice": 265.43,
         "method": "current price ± realized-volatility buffer"
       },
       "invalidation": {
-        "price": 247.55,
-        "riskPct": 8.28,
+        "price": 248.21,
+        "riskPct": 6.49,
         "method": "lower of 50-day mean less 1% or five-day volatility stop"
       },
       "target": {
-        "price": 291.35,
-        "rewardPct": 7.94,
+        "price": 287.89,
+        "rewardPct": 8.46,
         "method": "higher of 20-day high or 1.5x expected 21-day volatility"
       },
-      "rewardRisk": 0.96,
+      "rewardRisk": 1.3,
       "calibration": {
         "n": 195,
-        "pPositive21": 0.5228,
+        "pPositive21": 0.5279,
         "pTargetBeforeStop": 0.2284,
         "returns5dPct": {
           "p10": -3.74,
@@ -2072,7 +1241,7 @@
         },
         "returns21dPct": {
           "p10": -9.77,
-          "median": 0.38,
+          "median": 0.66,
           "p90": 11.05
         }
       },
@@ -2099,89 +1268,7 @@
         },
         "oneMonthPct": {
           "p10": -9.77,
-          "median": 0.38,
-          "p90": 11.05
-        }
-      },
-      "sizing": {
-        "action": "WATCH",
-        "maxPortfolioRiskPct": 0.25,
-        "maxPositionPct": 1,
-        "noAddWithoutConfirmation": true
-      },
-      "blockers": [
-        "calibrated 21d probability 52.3% < 55%",
-        "validation 21d hit rate 51.6% < 52%",
-        "reward/risk 0.96 < 1.25"
-      ],
-      "evidence": [
-        "outputs/cache/momentum/price-history.json",
-        "outputs/momentum/momentum-state.json",
-        "outputs/momentum/momentum-gate.json"
-      ]
-    },
-    {
-      "symbol": "MSI",
-      "state": "BLOCKED",
-      "confidence": "LOW",
-      "cohort": "top5:shallow",
-      "asOf": "2026-12-09",
-      "entry": {
-        "low": 547.3,
-        "high": 552.11,
-        "referencePrice": 550.51,
-        "method": "current price ± realized-volatility buffer"
-      },
-      "invalidation": {
-        "price": 495.42,
-        "riskPct": 10.01,
-        "method": "lower of 50-day mean less 1% or five-day volatility stop"
-      },
-      "target": {
-        "price": 594.61,
-        "rewardPct": 8.01,
-        "method": "higher of 20-day high or 1.5x expected 21-day volatility"
-      },
-      "rewardRisk": 0.8,
-      "calibration": {
-        "n": 195,
-        "pPositive21": 0.5228,
-        "pTargetBeforeStop": 0.2284,
-        "returns5dPct": {
-          "p10": -3.74,
-          "median": 0.31,
-          "p90": 4.77
-        },
-        "returns21dPct": {
-          "p10": -9.77,
-          "median": 0.38,
-          "p90": 11.05
-        }
-      },
-      "validation": {
-        "n": 91,
-        "pPositive21": 0.5161,
-        "pTargetBeforeStop": 0.1935,
-        "returns5dPct": {
-          "p10": -4.64,
           "median": 0.66,
-          "p90": 5.5
-        },
-        "returns21dPct": {
-          "p10": -7.64,
-          "median": 0.32,
-          "p90": 13.64
-        }
-      },
-      "projectedPath": {
-        "oneWeekPct": {
-          "p10": -3.74,
-          "median": 0.31,
-          "p90": 4.77
-        },
-        "oneMonthPct": {
-          "p10": -9.77,
-          "median": 0.38,
           "p90": 11.05
         }
       },
@@ -2192,90 +1279,7 @@
         "noAddWithoutConfirmation": true
       },
       "blockers": [
-        "calibrated 21d probability 52.3% < 55%",
-        "validation 21d hit rate 51.6% < 52%",
-        "reward/risk 0.8 < 1.25",
-        "invalidation risk 10% > 10%"
-      ],
-      "evidence": [
-        "outputs/cache/momentum/price-history.json",
-        "outputs/momentum/momentum-state.json",
-        "outputs/momentum/momentum-gate.json"
-      ]
-    },
-    {
-      "symbol": "AMGN",
-      "state": "BLOCKED",
-      "confidence": "LOW",
-      "cohort": "top5:shallow",
-      "asOf": "2026-12-09",
-      "entry": {
-        "low": 477.28,
-        "high": 484.24,
-        "referencePrice": 481.92,
-        "method": "current price ± realized-volatility buffer"
-      },
-      "invalidation": {
-        "price": 442.47,
-        "riskPct": 8.19,
-        "method": "lower of 50-day mean less 1% or five-day volatility stop"
-      },
-      "target": {
-        "price": 545.76,
-        "rewardPct": 13.25,
-        "method": "higher of 20-day high or 1.5x expected 21-day volatility"
-      },
-      "rewardRisk": 1.62,
-      "calibration": {
-        "n": 195,
-        "pPositive21": 0.5228,
-        "pTargetBeforeStop": 0.2284,
-        "returns5dPct": {
-          "p10": -3.74,
-          "median": 0.31,
-          "p90": 4.77
-        },
-        "returns21dPct": {
-          "p10": -9.77,
-          "median": 0.38,
-          "p90": 11.05
-        }
-      },
-      "validation": {
-        "n": 91,
-        "pPositive21": 0.5161,
-        "pTargetBeforeStop": 0.1935,
-        "returns5dPct": {
-          "p10": -4.64,
-          "median": 0.66,
-          "p90": 5.5
-        },
-        "returns21dPct": {
-          "p10": -7.64,
-          "median": 0.32,
-          "p90": 13.64
-        }
-      },
-      "projectedPath": {
-        "oneWeekPct": {
-          "p10": -3.74,
-          "median": 0.31,
-          "p90": 4.77
-        },
-        "oneMonthPct": {
-          "p10": -9.77,
-          "median": 0.38,
-          "p90": 11.05
-        }
-      },
-      "sizing": {
-        "action": "WATCH",
-        "maxPortfolioRiskPct": 0.25,
-        "maxPositionPct": 1,
-        "noAddWithoutConfirmation": true
-      },
-      "blockers": [
-        "calibrated 21d probability 52.3% < 55%",
+        "calibrated 21d probability 52.8% < 55%",
         "validation 21d hit rate 51.6% < 52%"
       ],
       "evidence": [
@@ -2285,31 +1289,31 @@
       ]
     },
     {
-      "symbol": "CPAY",
+      "symbol": "V",
       "state": "BLOCKED",
       "confidence": "LOW",
       "cohort": "top5:shallow",
-      "asOf": "2026-12-09",
+      "asOf": "2026-12-10",
       "entry": {
-        "low": 457.01,
-        "high": 462.89,
-        "referencePrice": 460.93,
+        "low": 426.2,
+        "high": 430.99,
+        "referencePrice": 429.39,
         "method": "current price ± realized-volatility buffer"
       },
       "invalidation": {
-        "price": 422.99,
-        "riskPct": 8.23,
+        "price": 405.86,
+        "riskPct": 5.48,
         "method": "lower of 50-day mean less 1% or five-day volatility stop"
       },
       "target": {
-        "price": 514.84,
-        "rewardPct": 11.7,
+        "price": 473.27,
+        "rewardPct": 10.22,
         "method": "higher of 20-day high or 1.5x expected 21-day volatility"
       },
-      "rewardRisk": 1.42,
+      "rewardRisk": 1.86,
       "calibration": {
         "n": 195,
-        "pPositive21": 0.5228,
+        "pPositive21": 0.5279,
         "pTargetBeforeStop": 0.2284,
         "returns5dPct": {
           "p10": -3.74,
@@ -2318,7 +1322,7 @@
         },
         "returns21dPct": {
           "p10": -9.77,
-          "median": 0.38,
+          "median": 0.66,
           "p90": 11.05
         }
       },
@@ -2345,7 +1349,7 @@
         },
         "oneMonthPct": {
           "p10": -9.77,
-          "median": 0.38,
+          "median": 0.66,
           "p90": 11.05
         }
       },
@@ -2356,7 +1360,7 @@
         "noAddWithoutConfirmation": true
       },
       "blockers": [
-        "calibrated 21d probability 52.3% < 55%",
+        "calibrated 21d probability 52.8% < 55%",
         "validation 21d hit rate 51.6% < 52%"
       ],
       "evidence": [
@@ -2366,31 +1370,112 @@
       ]
     },
     {
-      "symbol": "NDSN",
+      "symbol": "MCK",
       "state": "BLOCKED",
       "confidence": "LOW",
       "cohort": "top5:shallow",
-      "asOf": "2026-12-09",
+      "asOf": "2026-12-10",
       "entry": {
-        "low": 328.48,
-        "high": 332.97,
-        "referencePrice": 331.47,
+        "low": 1064.76,
+        "high": 1076.2,
+        "referencePrice": 1072.38,
         "method": "current price ± realized-volatility buffer"
       },
       "invalidation": {
-        "price": 311.38,
-        "riskPct": 6.06,
+        "price": 1012.83,
+        "riskPct": 5.55,
         "method": "lower of 50-day mean less 1% or five-day volatility stop"
       },
       "target": {
-        "price": 372.64,
-        "rewardPct": 12.42,
+        "price": 1177.22,
+        "rewardPct": 9.78,
+        "method": "higher of 20-day high or 1.5x expected 21-day volatility"
+      },
+      "rewardRisk": 1.76,
+      "calibration": {
+        "n": 195,
+        "pPositive21": 0.5279,
+        "pTargetBeforeStop": 0.2284,
+        "returns5dPct": {
+          "p10": -3.74,
+          "median": 0.31,
+          "p90": 4.77
+        },
+        "returns21dPct": {
+          "p10": -9.77,
+          "median": 0.66,
+          "p90": 11.05
+        }
+      },
+      "validation": {
+        "n": 91,
+        "pPositive21": 0.5161,
+        "pTargetBeforeStop": 0.1935,
+        "returns5dPct": {
+          "p10": -4.64,
+          "median": 0.66,
+          "p90": 5.5
+        },
+        "returns21dPct": {
+          "p10": -7.64,
+          "median": 0.32,
+          "p90": 13.64
+        }
+      },
+      "projectedPath": {
+        "oneWeekPct": {
+          "p10": -3.74,
+          "median": 0.31,
+          "p90": 4.77
+        },
+        "oneMonthPct": {
+          "p10": -9.77,
+          "median": 0.66,
+          "p90": 11.05
+        }
+      },
+      "sizing": {
+        "action": "WATCH",
+        "maxPortfolioRiskPct": 0.25,
+        "maxPositionPct": 1,
+        "noAddWithoutConfirmation": true
+      },
+      "blockers": [
+        "calibrated 21d probability 52.8% < 55%",
+        "validation 21d hit rate 51.6% < 52%"
+      ],
+      "evidence": [
+        "outputs/cache/momentum/price-history.json",
+        "outputs/momentum/momentum-state.json",
+        "outputs/momentum/momentum-gate.json"
+      ]
+    },
+    {
+      "symbol": "TRGP",
+      "state": "BLOCKED",
+      "confidence": "LOW",
+      "cohort": "top5:shallow",
+      "asOf": "2026-12-10",
+      "entry": {
+        "low": 304.16,
+        "high": 308.54,
+        "referencePrice": 307.08,
+        "method": "current price ± realized-volatility buffer"
+      },
+      "invalidation": {
+        "price": 287.5,
+        "riskPct": 6.38,
+        "method": "lower of 50-day mean less 1% or five-day volatility stop"
+      },
+      "target": {
+        "price": 347.22,
+        "rewardPct": 13.07,
         "method": "higher of 20-day high or 1.5x expected 21-day volatility"
       },
       "rewardRisk": 2.05,
       "calibration": {
         "n": 195,
-        "pPositive21": 0.5228,
+        "pPositive21": 0.5279,
         "pTargetBeforeStop": 0.2284,
         "returns5dPct": {
           "p10": -3.74,
@@ -2399,7 +1484,7 @@
         },
         "returns21dPct": {
           "p10": -9.77,
-          "median": 0.38,
+          "median": 0.66,
           "p90": 11.05
         }
       },
@@ -2426,7 +1511,7 @@
         },
         "oneMonthPct": {
           "p10": -9.77,
-          "median": 0.38,
+          "median": 0.66,
           "p90": 11.05
         }
       },
@@ -2437,7 +1522,7 @@
         "noAddWithoutConfirmation": true
       },
       "blockers": [
-        "calibrated 21d probability 52.3% < 55%",
+        "calibrated 21d probability 52.8% < 55%",
         "validation 21d hit rate 51.6% < 52%"
       ],
       "evidence": [
@@ -2447,31 +1532,31 @@
       ]
     },
     {
-      "symbol": "HST",
+      "symbol": "MAR",
       "state": "BLOCKED",
       "confidence": "LOW",
       "cohort": "top5:shallow",
-      "asOf": "2026-12-09",
+      "asOf": "2026-12-10",
       "entry": {
-        "low": 25.49,
-        "high": 25.75,
-        "referencePrice": 25.66,
+        "low": 418.16,
+        "high": 422.02,
+        "referencePrice": 420.73,
         "method": "current price ± realized-volatility buffer"
       },
       "invalidation": {
-        "price": 24.38,
-        "riskPct": 4.99,
+        "price": 398.77,
+        "riskPct": 5.22,
         "method": "lower of 50-day mean less 1% or five-day volatility stop"
       },
       "target": {
-        "price": 28.02,
-        "rewardPct": 9.18,
+        "price": 456.06,
+        "rewardPct": 8.4,
         "method": "higher of 20-day high or 1.5x expected 21-day volatility"
       },
-      "rewardRisk": 1.84,
+      "rewardRisk": 1.61,
       "calibration": {
         "n": 195,
-        "pPositive21": 0.5228,
+        "pPositive21": 0.5279,
         "pTargetBeforeStop": 0.2284,
         "returns5dPct": {
           "p10": -3.74,
@@ -2480,7 +1565,7 @@
         },
         "returns21dPct": {
           "p10": -9.77,
-          "median": 0.38,
+          "median": 0.66,
           "p90": 11.05
         }
       },
@@ -2507,7 +1592,7 @@
         },
         "oneMonthPct": {
           "p10": -9.77,
-          "median": 0.38,
+          "median": 0.66,
           "p90": 11.05
         }
       },
@@ -2518,7 +1603,7 @@
         "noAddWithoutConfirmation": true
       },
       "blockers": [
-        "calibrated 21d probability 52.3% < 55%",
+        "calibrated 21d probability 52.8% < 55%",
         "validation 21d hit rate 51.6% < 52%"
       ],
       "evidence": [
@@ -2528,31 +1613,31 @@
       ]
     },
     {
-      "symbol": "LLY",
+      "symbol": "WELL",
       "state": "BLOCKED",
       "confidence": "LOW",
       "cohort": "top5:shallow",
-      "asOf": "2026-12-09",
+      "asOf": "2026-12-10",
       "entry": {
-        "low": 1396.99,
-        "high": 1413.04,
-        "referencePrice": 1407.69,
+        "low": 250.96,
+        "high": 253.12,
+        "referencePrice": 252.4,
         "method": "current price ± realized-volatility buffer"
       },
       "invalidation": {
-        "price": 1310.2,
-        "riskPct": 6.93,
+        "price": 236.83,
+        "riskPct": 6.17,
         "method": "lower of 50-day mean less 1% or five-day volatility stop"
       },
       "target": {
-        "price": 1554.74,
-        "rewardPct": 10.45,
+        "price": 272.24,
+        "rewardPct": 7.86,
         "method": "higher of 20-day high or 1.5x expected 21-day volatility"
       },
-      "rewardRisk": 1.51,
+      "rewardRisk": 1.27,
       "calibration": {
         "n": 195,
-        "pPositive21": 0.5228,
+        "pPositive21": 0.5279,
         "pTargetBeforeStop": 0.2284,
         "returns5dPct": {
           "p10": -3.74,
@@ -2561,7 +1646,7 @@
         },
         "returns21dPct": {
           "p10": -9.77,
-          "median": 0.38,
+          "median": 0.66,
           "p90": 11.05
         }
       },
@@ -2588,7 +1673,7 @@
         },
         "oneMonthPct": {
           "p10": -9.77,
-          "median": 0.38,
+          "median": 0.66,
           "p90": 11.05
         }
       },
@@ -2599,7 +1684,7 @@
         "noAddWithoutConfirmation": true
       },
       "blockers": [
-        "calibrated 21d probability 52.3% < 55%",
+        "calibrated 21d probability 52.8% < 55%",
         "validation 21d hit rate 51.6% < 52%"
       ],
       "evidence": [
@@ -2613,27 +1698,27 @@
       "state": "BLOCKED",
       "confidence": "LOW",
       "cohort": "top5:shallow",
-      "asOf": "2026-12-09",
+      "asOf": "2026-12-10",
       "entry": {
-        "low": 230.7,
-        "high": 232.42,
-        "referencePrice": 231.85,
+        "low": 227.28,
+        "high": 229.05,
+        "referencePrice": 228.46,
         "method": "current price ± realized-volatility buffer"
       },
       "invalidation": {
-        "price": 216.6,
-        "riskPct": 6.58,
+        "price": 217.15,
+        "riskPct": 4.95,
         "method": "lower of 50-day mean less 1% or five-day volatility stop"
       },
       "target": {
-        "price": 247.61,
-        "rewardPct": 6.8,
+        "price": 244.75,
+        "rewardPct": 7.13,
         "method": "higher of 20-day high or 1.5x expected 21-day volatility"
       },
-      "rewardRisk": 1.03,
+      "rewardRisk": 1.44,
       "calibration": {
         "n": 195,
-        "pPositive21": 0.5228,
+        "pPositive21": 0.5279,
         "pTargetBeforeStop": 0.2284,
         "returns5dPct": {
           "p10": -3.74,
@@ -2642,7 +1727,7 @@
         },
         "returns21dPct": {
           "p10": -9.77,
-          "median": 0.38,
+          "median": 0.66,
           "p90": 11.05
         }
       },
@@ -2669,7 +1754,7 @@
         },
         "oneMonthPct": {
           "p10": -9.77,
-          "median": 0.38,
+          "median": 0.66,
           "p90": 11.05
         }
       },
@@ -2680,9 +1765,8 @@
         "noAddWithoutConfirmation": true
       },
       "blockers": [
-        "calibrated 21d probability 52.3% < 55%",
-        "validation 21d hit rate 51.6% < 52%",
-        "reward/risk 1.03 < 1.25"
+        "calibrated 21d probability 52.8% < 55%",
+        "validation 21d hit rate 51.6% < 52%"
       ],
       "evidence": [
         "outputs/cache/momentum/price-history.json",
@@ -2691,68 +1775,68 @@
       ]
     },
     {
-      "symbol": "TMO",
+      "symbol": "ABBV",
       "state": "BLOCKED",
       "confidence": "LOW",
-      "cohort": "top10:medium",
-      "asOf": "2026-12-09",
+      "cohort": "top10:shallow",
+      "asOf": "2026-12-10",
       "entry": {
-        "low": 690.42,
-        "high": 699.39,
-        "referencePrice": 696.4,
+        "low": 289.89,
+        "high": 292.92,
+        "referencePrice": 291.91,
         "method": "current price ± realized-volatility buffer"
       },
       "invalidation": {
-        "price": 656.29,
-        "riskPct": 5.76,
+        "price": 278.39,
+        "riskPct": 4.63,
         "method": "lower of 50-day mean less 1% or five-day volatility stop"
       },
       "target": {
-        "price": 778.61,
-        "rewardPct": 11.8,
+        "price": 319.62,
+        "rewardPct": 9.49,
         "method": "higher of 20-day high or 1.5x expected 21-day volatility"
       },
       "rewardRisk": 2.05,
       "calibration": {
-        "n": 139,
-        "pPositive21": 0.5532,
-        "pTargetBeforeStop": 0.1844,
+        "n": 245,
+        "pPositive21": 0.4777,
+        "pTargetBeforeStop": 0.1781,
         "returns5dPct": {
-          "p10": -4.64,
-          "median": 0.46,
-          "p90": 6.17
+          "p10": -3.77,
+          "median": 0.23,
+          "p90": 4.44
         },
         "returns21dPct": {
-          "p10": -8.9,
-          "median": 1.42,
-          "p90": 14.18
+          "p10": -10.01,
+          "median": -0.33,
+          "p90": 9.82
         }
       },
       "validation": {
-        "n": 108,
-        "pPositive21": 0.4727,
-        "pTargetBeforeStop": 0.1455,
+        "n": 144,
+        "pPositive21": 0.5137,
+        "pTargetBeforeStop": 0.1644,
         "returns5dPct": {
-          "p10": -7.89,
-          "median": -0.31,
-          "p90": 4.54
+          "p10": -4.57,
+          "median": 0.05,
+          "p90": 4.37
         },
         "returns21dPct": {
-          "p10": -9.63,
-          "median": -0.28,
-          "p90": 9.43
+          "p10": -8.46,
+          "median": 0.43,
+          "p90": 9.15
         }
       },
       "projectedPath": {
         "oneWeekPct": {
-          "p10": -4.64,
-          "median": 0.46,
-          "p90": 6.17
+          "p10": -3.77,
+          "median": 0.23,
+          "p90": 4.44
         },
         "oneMonthPct": {
-          "p10": -8.9,
-          "median": 1.42,
-          "p90": 14.18
+          "p10": -10.01,
+          "median": -0.33,
+          "p90": 9.82
         }
       },
       "sizing": {
@@ -2762,8 +1846,8 @@
         "noAddWithoutConfirmation": true
       },
       "blockers": [
-        "validation 21d hit rate 47.3% < 52%",
-        "validation median 21d return -0.28% is not positive"
+        "calibrated 21d probability 47.8% < 55%",
+        "validation 21d hit rate 51.4% < 52%"
       ],
       "evidence": [
         "outputs/cache/momentum/price-history.json",
@@ -2772,68 +1856,68 @@
       ]
     },
     {
-      "symbol": "BBY",
+      "symbol": "MO",
       "state": "BLOCKED",
       "confidence": "LOW",
-      "cohort": "top10:medium",
-      "asOf": "2026-12-09",
+      "cohort": "top10:shallow",
+      "asOf": "2026-12-10",
       "entry": {
-        "low": 99.97,
-        "high": 101.4,
-        "referencePrice": 100.92,
+        "low": 77.02,
+        "high": 77.82,
+        "referencePrice": 77.55,
         "method": "current price ± realized-volatility buffer"
       },
       "invalidation": {
-        "price": 94.54,
-        "riskPct": 6.33,
+        "price": 73.97,
+        "riskPct": 4.62,
         "method": "lower of 50-day mean less 1% or five-day volatility stop"
       },
       "target": {
-        "price": 114,
-        "rewardPct": 12.96,
+        "price": 84.9,
+        "rewardPct": 9.47,
         "method": "higher of 20-day high or 1.5x expected 21-day volatility"
       },
       "rewardRisk": 2.05,
       "calibration": {
-        "n": 139,
-        "pPositive21": 0.5532,
-        "pTargetBeforeStop": 0.1844,
+        "n": 245,
+        "pPositive21": 0.4777,
+        "pTargetBeforeStop": 0.1781,
         "returns5dPct": {
-          "p10": -4.64,
-          "median": 0.46,
-          "p90": 6.17
+          "p10": -3.77,
+          "median": 0.23,
+          "p90": 4.44
         },
         "returns21dPct": {
-          "p10": -8.9,
-          "median": 1.42,
-          "p90": 14.18
+          "p10": -10.01,
+          "median": -0.33,
+          "p90": 9.82
         }
       },
       "validation": {
-        "n": 108,
-        "pPositive21": 0.4727,
-        "pTargetBeforeStop": 0.1455,
+        "n": 144,
+        "pPositive21": 0.5137,
+        "pTargetBeforeStop": 0.1644,
         "returns5dPct": {
-          "p10": -7.89,
-          "median": -0.31,
-          "p90": 4.54
+          "p10": -4.57,
+          "median": 0.05,
+          "p90": 4.37
         },
         "returns21dPct": {
-          "p10": -9.63,
-          "median": -0.28,
-          "p90": 9.43
+          "p10": -8.46,
+          "median": 0.43,
+          "p90": 9.15
         }
       },
       "projectedPath": {
         "oneWeekPct": {
-          "p10": -4.64,
-          "median": 0.46,
-          "p90": 6.17
+          "p10": -3.77,
+          "median": 0.23,
+          "p90": 4.44
         },
         "oneMonthPct": {
-          "p10": -8.9,
-          "median": 1.42,
-          "p90": 14.18
+          "p10": -10.01,
+          "median": -0.33,
+          "p90": 9.82
         }
       },
       "sizing": {
@@ -2843,8 +1927,8 @@
         "noAddWithoutConfirmation": true
       },
       "blockers": [
-        "validation 21d hit rate 47.3% < 52%",
-        "validation median 21d return -0.28% is not positive"
+        "calibrated 21d probability 47.8% < 55%",
+        "validation 21d hit rate 51.4% < 52%"
       ],
       "evidence": [
         "outputs/cache/momentum/price-history.json",
@@ -2853,68 +1937,68 @@
       ]
     },
     {
-      "symbol": "JNJ",
+      "symbol": "MA",
       "state": "BLOCKED",
       "confidence": "LOW",
-      "cohort": "top10:medium",
-      "asOf": "2026-12-09",
+      "cohort": "top10:shallow",
+      "asOf": "2026-12-10",
       "entry": {
-        "low": 264.79,
-        "high": 267.48,
-        "referencePrice": 266.58,
+        "low": 657.6,
+        "high": 664.5,
+        "referencePrice": 662.2,
         "method": "current price ± realized-volatility buffer"
       },
       "invalidation": {
-        "price": 254.56,
-        "riskPct": 4.51,
+        "price": 626.36,
+        "riskPct": 5.41,
         "method": "lower of 50-day mean less 1% or five-day volatility stop"
       },
       "target": {
-        "price": 291.22,
-        "rewardPct": 9.24,
+        "price": 725.39,
+        "rewardPct": 9.54,
         "method": "higher of 20-day high or 1.5x expected 21-day volatility"
       },
-      "rewardRisk": 2.05,
+      "rewardRisk": 1.76,
       "calibration": {
-        "n": 139,
-        "pPositive21": 0.5532,
-        "pTargetBeforeStop": 0.1844,
+        "n": 245,
+        "pPositive21": 0.4777,
+        "pTargetBeforeStop": 0.1781,
         "returns5dPct": {
-          "p10": -4.64,
-          "median": 0.46,
-          "p90": 6.17
+          "p10": -3.77,
+          "median": 0.23,
+          "p90": 4.44
         },
         "returns21dPct": {
-          "p10": -8.9,
-          "median": 1.42,
-          "p90": 14.18
+          "p10": -10.01,
+          "median": -0.33,
+          "p90": 9.82
         }
       },
       "validation": {
-        "n": 108,
-        "pPositive21": 0.4727,
-        "pTargetBeforeStop": 0.1455,
+        "n": 144,
+        "pPositive21": 0.5137,
+        "pTargetBeforeStop": 0.1644,
         "returns5dPct": {
-          "p10": -7.89,
-          "median": -0.31,
-          "p90": 4.54
+          "p10": -4.57,
+          "median": 0.05,
+          "p90": 4.37
         },
         "returns21dPct": {
-          "p10": -9.63,
-          "median": -0.28,
-          "p90": 9.43
+          "p10": -8.46,
+          "median": 0.43,
+          "p90": 9.15
         }
       },
       "projectedPath": {
         "oneWeekPct": {
-          "p10": -4.64,
-          "median": 0.46,
-          "p90": 6.17
+          "p10": -3.77,
+          "median": 0.23,
+          "p90": 4.44
         },
         "oneMonthPct": {
-          "p10": -8.9,
-          "median": 1.42,
-          "p90": 14.18
+          "p10": -10.01,
+          "median": -0.33,
+          "p90": 9.82
         }
       },
       "sizing": {
@@ -2924,8 +2008,660 @@
         "noAddWithoutConfirmation": true
       },
       "blockers": [
-        "validation 21d hit rate 47.3% < 52%",
-        "validation median 21d return -0.28% is not positive"
+        "calibrated 21d probability 47.8% < 55%",
+        "validation 21d hit rate 51.4% < 52%"
+      ],
+      "evidence": [
+        "outputs/cache/momentum/price-history.json",
+        "outputs/momentum/momentum-state.json",
+        "outputs/momentum/momentum-gate.json"
+      ]
+    },
+    {
+      "symbol": "HLT",
+      "state": "BLOCKED",
+      "confidence": "LOW",
+      "cohort": "top10:shallow",
+      "asOf": "2026-12-10",
+      "entry": {
+        "low": 363.91,
+        "high": 367.28,
+        "referencePrice": 366.15,
+        "method": "current price ± realized-volatility buffer"
+      },
+      "invalidation": {
+        "price": 351.08,
+        "riskPct": 4.12,
+        "method": "lower of 50-day mean less 1% or five-day volatility stop"
+      },
+      "target": {
+        "price": 397.05,
+        "rewardPct": 8.44,
+        "method": "higher of 20-day high or 1.5x expected 21-day volatility"
+      },
+      "rewardRisk": 2.05,
+      "calibration": {
+        "n": 245,
+        "pPositive21": 0.4777,
+        "pTargetBeforeStop": 0.1781,
+        "returns5dPct": {
+          "p10": -3.77,
+          "median": 0.23,
+          "p90": 4.44
+        },
+        "returns21dPct": {
+          "p10": -10.01,
+          "median": -0.33,
+          "p90": 9.82
+        }
+      },
+      "validation": {
+        "n": 144,
+        "pPositive21": 0.5137,
+        "pTargetBeforeStop": 0.1644,
+        "returns5dPct": {
+          "p10": -4.57,
+          "median": 0.05,
+          "p90": 4.37
+        },
+        "returns21dPct": {
+          "p10": -8.46,
+          "median": 0.43,
+          "p90": 9.15
+        }
+      },
+      "projectedPath": {
+        "oneWeekPct": {
+          "p10": -3.77,
+          "median": 0.23,
+          "p90": 4.44
+        },
+        "oneMonthPct": {
+          "p10": -10.01,
+          "median": -0.33,
+          "p90": 9.82
+        }
+      },
+      "sizing": {
+        "action": "WATCH",
+        "maxPortfolioRiskPct": 0.25,
+        "maxPositionPct": 1,
+        "noAddWithoutConfirmation": true
+      },
+      "blockers": [
+        "calibrated 21d probability 47.8% < 55%",
+        "validation 21d hit rate 51.4% < 52%"
+      ],
+      "evidence": [
+        "outputs/cache/momentum/price-history.json",
+        "outputs/momentum/momentum-state.json",
+        "outputs/momentum/momentum-gate.json"
+      ]
+    },
+    {
+      "symbol": "PG",
+      "state": "BLOCKED",
+      "confidence": "LOW",
+      "cohort": "top10:shallow",
+      "asOf": "2026-12-10",
+      "entry": {
+        "low": 173.35,
+        "high": 174.55,
+        "referencePrice": 174.15,
+        "method": "current price ± realized-volatility buffer"
+      },
+      "invalidation": {
+        "price": 161.95,
+        "riskPct": 7.01,
+        "method": "lower of 50-day mean less 1% or five-day volatility stop"
+      },
+      "target": {
+        "price": 185.09,
+        "rewardPct": 6.28,
+        "method": "higher of 20-day high or 1.5x expected 21-day volatility"
+      },
+      "rewardRisk": 0.9,
+      "calibration": {
+        "n": 245,
+        "pPositive21": 0.4777,
+        "pTargetBeforeStop": 0.1781,
+        "returns5dPct": {
+          "p10": -3.77,
+          "median": 0.23,
+          "p90": 4.44
+        },
+        "returns21dPct": {
+          "p10": -10.01,
+          "median": -0.33,
+          "p90": 9.82
+        }
+      },
+      "validation": {
+        "n": 144,
+        "pPositive21": 0.5137,
+        "pTargetBeforeStop": 0.1644,
+        "returns5dPct": {
+          "p10": -4.57,
+          "median": 0.05,
+          "p90": 4.37
+        },
+        "returns21dPct": {
+          "p10": -8.46,
+          "median": 0.43,
+          "p90": 9.15
+        }
+      },
+      "projectedPath": {
+        "oneWeekPct": {
+          "p10": -3.77,
+          "median": 0.23,
+          "p90": 4.44
+        },
+        "oneMonthPct": {
+          "p10": -10.01,
+          "median": -0.33,
+          "p90": 9.82
+        }
+      },
+      "sizing": {
+        "action": "WATCH",
+        "maxPortfolioRiskPct": 0.25,
+        "maxPositionPct": 1,
+        "noAddWithoutConfirmation": true
+      },
+      "blockers": [
+        "calibrated 21d probability 47.8% < 55%",
+        "validation 21d hit rate 51.4% < 52%",
+        "reward/risk 0.9 < 1.25"
+      ],
+      "evidence": [
+        "outputs/cache/momentum/price-history.json",
+        "outputs/momentum/momentum-state.json",
+        "outputs/momentum/momentum-gate.json"
+      ]
+    },
+    {
+      "symbol": "RCL",
+      "state": "BLOCKED",
+      "confidence": "LOW",
+      "cohort": "top10:shallow",
+      "asOf": "2026-12-10",
+      "entry": {
+        "low": 322.81,
+        "high": 329.52,
+        "referencePrice": 327.28,
+        "method": "current price ± realized-volatility buffer"
+      },
+      "invalidation": {
+        "price": 297.29,
+        "riskPct": 9.16,
+        "method": "lower of 50-day mean less 1% or five-day volatility stop"
+      },
+      "target": {
+        "price": 388.75,
+        "rewardPct": 18.78,
+        "method": "higher of 20-day high or 1.5x expected 21-day volatility"
+      },
+      "rewardRisk": 2.05,
+      "calibration": {
+        "n": 245,
+        "pPositive21": 0.4777,
+        "pTargetBeforeStop": 0.1781,
+        "returns5dPct": {
+          "p10": -3.77,
+          "median": 0.23,
+          "p90": 4.44
+        },
+        "returns21dPct": {
+          "p10": -10.01,
+          "median": -0.33,
+          "p90": 9.82
+        }
+      },
+      "validation": {
+        "n": 144,
+        "pPositive21": 0.5137,
+        "pTargetBeforeStop": 0.1644,
+        "returns5dPct": {
+          "p10": -4.57,
+          "median": 0.05,
+          "p90": 4.37
+        },
+        "returns21dPct": {
+          "p10": -8.46,
+          "median": 0.43,
+          "p90": 9.15
+        }
+      },
+      "projectedPath": {
+        "oneWeekPct": {
+          "p10": -3.77,
+          "median": 0.23,
+          "p90": 4.44
+        },
+        "oneMonthPct": {
+          "p10": -10.01,
+          "median": -0.33,
+          "p90": 9.82
+        }
+      },
+      "sizing": {
+        "action": "WATCH",
+        "maxPortfolioRiskPct": 0.25,
+        "maxPositionPct": 1,
+        "noAddWithoutConfirmation": true
+      },
+      "blockers": [
+        "calibrated 21d probability 47.8% < 55%",
+        "validation 21d hit rate 51.4% < 52%"
+      ],
+      "evidence": [
+        "outputs/cache/momentum/price-history.json",
+        "outputs/momentum/momentum-state.json",
+        "outputs/momentum/momentum-gate.json"
+      ]
+    },
+    {
+      "symbol": "ED",
+      "state": "BLOCKED",
+      "confidence": "LOW",
+      "cohort": "top10:shallow",
+      "asOf": "2026-12-10",
+      "entry": {
+        "low": 118.24,
+        "high": 119.08,
+        "referencePrice": 118.8,
+        "method": "current price ± realized-volatility buffer"
+      },
+      "invalidation": {
+        "price": 113.65,
+        "riskPct": 4.34,
+        "method": "lower of 50-day mean less 1% or five-day volatility stop"
+      },
+      "target": {
+        "price": 126.49,
+        "rewardPct": 6.47,
+        "method": "higher of 20-day high or 1.5x expected 21-day volatility"
+      },
+      "rewardRisk": 1.49,
+      "calibration": {
+        "n": 245,
+        "pPositive21": 0.4777,
+        "pTargetBeforeStop": 0.1781,
+        "returns5dPct": {
+          "p10": -3.77,
+          "median": 0.23,
+          "p90": 4.44
+        },
+        "returns21dPct": {
+          "p10": -10.01,
+          "median": -0.33,
+          "p90": 9.82
+        }
+      },
+      "validation": {
+        "n": 144,
+        "pPositive21": 0.5137,
+        "pTargetBeforeStop": 0.1644,
+        "returns5dPct": {
+          "p10": -4.57,
+          "median": 0.05,
+          "p90": 4.37
+        },
+        "returns21dPct": {
+          "p10": -8.46,
+          "median": 0.43,
+          "p90": 9.15
+        }
+      },
+      "projectedPath": {
+        "oneWeekPct": {
+          "p10": -3.77,
+          "median": 0.23,
+          "p90": 4.44
+        },
+        "oneMonthPct": {
+          "p10": -10.01,
+          "median": -0.33,
+          "p90": 9.82
+        }
+      },
+      "sizing": {
+        "action": "WATCH",
+        "maxPortfolioRiskPct": 0.25,
+        "maxPositionPct": 1,
+        "noAddWithoutConfirmation": true
+      },
+      "blockers": [
+        "calibrated 21d probability 47.8% < 55%",
+        "validation 21d hit rate 51.4% < 52%"
+      ],
+      "evidence": [
+        "outputs/cache/momentum/price-history.json",
+        "outputs/momentum/momentum-state.json",
+        "outputs/momentum/momentum-gate.json"
+      ]
+    },
+    {
+      "symbol": "NDAQ",
+      "state": "BLOCKED",
+      "confidence": "LOW",
+      "cohort": "top10:shallow",
+      "asOf": "2026-12-10",
+      "entry": {
+        "low": 112.07,
+        "high": 113.44,
+        "referencePrice": 112.98,
+        "method": "current price ± realized-volatility buffer"
+      },
+      "invalidation": {
+        "price": 102.32,
+        "riskPct": 9.44,
+        "method": "lower of 50-day mean less 1% or five-day volatility stop"
+      },
+      "target": {
+        "price": 125.51,
+        "rewardPct": 11.09,
+        "method": "higher of 20-day high or 1.5x expected 21-day volatility"
+      },
+      "rewardRisk": 1.17,
+      "calibration": {
+        "n": 245,
+        "pPositive21": 0.4777,
+        "pTargetBeforeStop": 0.1781,
+        "returns5dPct": {
+          "p10": -3.77,
+          "median": 0.23,
+          "p90": 4.44
+        },
+        "returns21dPct": {
+          "p10": -10.01,
+          "median": -0.33,
+          "p90": 9.82
+        }
+      },
+      "validation": {
+        "n": 144,
+        "pPositive21": 0.5137,
+        "pTargetBeforeStop": 0.1644,
+        "returns5dPct": {
+          "p10": -4.57,
+          "median": 0.05,
+          "p90": 4.37
+        },
+        "returns21dPct": {
+          "p10": -8.46,
+          "median": 0.43,
+          "p90": 9.15
+        }
+      },
+      "projectedPath": {
+        "oneWeekPct": {
+          "p10": -3.77,
+          "median": 0.23,
+          "p90": 4.44
+        },
+        "oneMonthPct": {
+          "p10": -10.01,
+          "median": -0.33,
+          "p90": 9.82
+        }
+      },
+      "sizing": {
+        "action": "WATCH",
+        "maxPortfolioRiskPct": 0.25,
+        "maxPositionPct": 1,
+        "noAddWithoutConfirmation": true
+      },
+      "blockers": [
+        "calibrated 21d probability 47.8% < 55%",
+        "validation 21d hit rate 51.4% < 52%",
+        "reward/risk 1.17 < 1.25"
+      ],
+      "evidence": [
+        "outputs/cache/momentum/price-history.json",
+        "outputs/momentum/momentum-state.json",
+        "outputs/momentum/momentum-gate.json"
+      ]
+    },
+    {
+      "symbol": "PSA",
+      "state": "BLOCKED",
+      "confidence": "LOW",
+      "cohort": "top10:shallow",
+      "asOf": "2026-12-10",
+      "entry": {
+        "low": 330.62,
+        "high": 333.1,
+        "referencePrice": 332.27,
+        "method": "current price ± realized-volatility buffer"
+      },
+      "invalidation": {
+        "price": 314.81,
+        "riskPct": 5.25,
+        "method": "lower of 50-day mean less 1% or five-day volatility stop"
+      },
+      "target": {
+        "price": 354.99,
+        "rewardPct": 6.84,
+        "method": "higher of 20-day high or 1.5x expected 21-day volatility"
+      },
+      "rewardRisk": 1.3,
+      "calibration": {
+        "n": 245,
+        "pPositive21": 0.4777,
+        "pTargetBeforeStop": 0.1781,
+        "returns5dPct": {
+          "p10": -3.77,
+          "median": 0.23,
+          "p90": 4.44
+        },
+        "returns21dPct": {
+          "p10": -10.01,
+          "median": -0.33,
+          "p90": 9.82
+        }
+      },
+      "validation": {
+        "n": 144,
+        "pPositive21": 0.5137,
+        "pTargetBeforeStop": 0.1644,
+        "returns5dPct": {
+          "p10": -4.57,
+          "median": 0.05,
+          "p90": 4.37
+        },
+        "returns21dPct": {
+          "p10": -8.46,
+          "median": 0.43,
+          "p90": 9.15
+        }
+      },
+      "projectedPath": {
+        "oneWeekPct": {
+          "p10": -3.77,
+          "median": 0.23,
+          "p90": 4.44
+        },
+        "oneMonthPct": {
+          "p10": -10.01,
+          "median": -0.33,
+          "p90": 9.82
+        }
+      },
+      "sizing": {
+        "action": "WATCH",
+        "maxPortfolioRiskPct": 0.25,
+        "maxPositionPct": 1,
+        "noAddWithoutConfirmation": true
+      },
+      "blockers": [
+        "calibrated 21d probability 47.8% < 55%",
+        "validation 21d hit rate 51.4% < 52%"
+      ],
+      "evidence": [
+        "outputs/cache/momentum/price-history.json",
+        "outputs/momentum/momentum-state.json",
+        "outputs/momentum/momentum-gate.json"
+      ]
+    },
+    {
+      "symbol": "EW",
+      "state": "BLOCKED",
+      "confidence": "LOW",
+      "cohort": "top10:shallow",
+      "asOf": "2026-12-10",
+      "entry": {
+        "low": 104.63,
+        "high": 105.64,
+        "referencePrice": 105.31,
+        "method": "current price ± realized-volatility buffer"
+      },
+      "invalidation": {
+        "price": 96.09,
+        "riskPct": 8.75,
+        "method": "lower of 50-day mean less 1% or five-day volatility stop"
+      },
+      "target": {
+        "price": 114.59,
+        "rewardPct": 8.81,
+        "method": "higher of 20-day high or 1.5x expected 21-day volatility"
+      },
+      "rewardRisk": 1.01,
+      "calibration": {
+        "n": 245,
+        "pPositive21": 0.4777,
+        "pTargetBeforeStop": 0.1781,
+        "returns5dPct": {
+          "p10": -3.77,
+          "median": 0.23,
+          "p90": 4.44
+        },
+        "returns21dPct": {
+          "p10": -10.01,
+          "median": -0.33,
+          "p90": 9.82
+        }
+      },
+      "validation": {
+        "n": 144,
+        "pPositive21": 0.5137,
+        "pTargetBeforeStop": 0.1644,
+        "returns5dPct": {
+          "p10": -4.57,
+          "median": 0.05,
+          "p90": 4.37
+        },
+        "returns21dPct": {
+          "p10": -8.46,
+          "median": 0.43,
+          "p90": 9.15
+        }
+      },
+      "projectedPath": {
+        "oneWeekPct": {
+          "p10": -3.77,
+          "median": 0.23,
+          "p90": 4.44
+        },
+        "oneMonthPct": {
+          "p10": -10.01,
+          "median": -0.33,
+          "p90": 9.82
+        }
+      },
+      "sizing": {
+        "action": "WATCH",
+        "maxPortfolioRiskPct": 0.25,
+        "maxPositionPct": 1,
+        "noAddWithoutConfirmation": true
+      },
+      "blockers": [
+        "calibrated 21d probability 47.8% < 55%",
+        "validation 21d hit rate 51.4% < 52%",
+        "reward/risk 1.01 < 1.25"
+      ],
+      "evidence": [
+        "outputs/cache/momentum/price-history.json",
+        "outputs/momentum/momentum-state.json",
+        "outputs/momentum/momentum-gate.json"
+      ]
+    },
+    {
+      "symbol": "BDX",
+      "state": "BLOCKED",
+      "confidence": "LOW",
+      "cohort": "top10:medium",
+      "asOf": "2026-12-10",
+      "entry": {
+        "low": 202.88,
+        "high": 205.06,
+        "referencePrice": 204.34,
+        "method": "current price ± realized-volatility buffer"
+      },
+      "invalidation": {
+        "price": 194.61,
+        "riskPct": 4.76,
+        "method": "lower of 50-day mean less 1% or five-day volatility stop"
+      },
+      "target": {
+        "price": 224.27,
+        "rewardPct": 9.76,
+        "method": "higher of 20-day high or 1.5x expected 21-day volatility"
+      },
+      "rewardRisk": 2.05,
+      "calibration": {
+        "n": 137,
+        "pPositive21": 0.5468,
+        "pTargetBeforeStop": 0.1799,
+        "returns5dPct": {
+          "p10": -4.79,
+          "median": 0.52,
+          "p90": 6.2
+        },
+        "returns21dPct": {
+          "p10": -8.94,
+          "median": 1.42,
+          "p90": 14.36
+        }
+      },
+      "validation": {
+        "n": 109,
+        "pPositive21": 0.4685,
+        "pTargetBeforeStop": 0.1441,
+        "returns5dPct": {
+          "p10": -7.74,
+          "median": -0.32,
+          "p90": 4.5
+        },
+        "returns21dPct": {
+          "p10": -9.62,
+          "median": -0.31,
+          "p90": 9.27
+        }
+      },
+      "projectedPath": {
+        "oneWeekPct": {
+          "p10": -4.79,
+          "median": 0.52,
+          "p90": 6.2
+        },
+        "oneMonthPct": {
+          "p10": -8.94,
+          "median": 1.42,
+          "p90": 14.36
+        }
+      },
+      "sizing": {
+        "action": "WATCH",
+        "maxPortfolioRiskPct": 0.25,
+        "maxPositionPct": 1,
+        "noAddWithoutConfirmation": true
+      },
+      "blockers": [
+        "calibrated 21d probability 54.7% < 55%",
+        "validation 21d hit rate 46.9% < 52%",
+        "validation median 21d return -0.31% is not positive"
       ],
       "evidence": [
         "outputs/cache/momentum/price-history.json",
@@ -2938,64 +2674,64 @@
       "state": "BLOCKED",
       "confidence": "LOW",
       "cohort": "top10:medium",
-      "asOf": "2026-12-09",
+      "asOf": "2026-12-10",
       "entry": {
-        "low": 311.87,
-        "high": 313.89,
-        "referencePrice": 313.22,
+        "low": 305.41,
+        "high": 307.6,
+        "referencePrice": 306.87,
         "method": "current price ± realized-volatility buffer"
       },
       "invalidation": {
-        "price": 294.81,
-        "riskPct": 5.88,
+        "price": 294.6,
+        "riskPct": 4,
         "method": "lower of 50-day mean less 1% or five-day volatility stop"
       },
       "target": {
-        "price": 331.76,
-        "rewardPct": 5.92,
+        "price": 327.18,
+        "rewardPct": 6.62,
         "method": "higher of 20-day high or 1.5x expected 21-day volatility"
       },
-      "rewardRisk": 1.01,
+      "rewardRisk": 1.65,
       "calibration": {
-        "n": 139,
-        "pPositive21": 0.5532,
-        "pTargetBeforeStop": 0.1844,
+        "n": 137,
+        "pPositive21": 0.5468,
+        "pTargetBeforeStop": 0.1799,
         "returns5dPct": {
-          "p10": -4.64,
-          "median": 0.46,
-          "p90": 6.17
+          "p10": -4.79,
+          "median": 0.52,
+          "p90": 6.2
         },
         "returns21dPct": {
-          "p10": -8.9,
+          "p10": -8.94,
           "median": 1.42,
-          "p90": 14.18
+          "p90": 14.36
         }
       },
       "validation": {
-        "n": 108,
-        "pPositive21": 0.4727,
-        "pTargetBeforeStop": 0.1455,
+        "n": 109,
+        "pPositive21": 0.4685,
+        "pTargetBeforeStop": 0.1441,
         "returns5dPct": {
-          "p10": -7.89,
-          "median": -0.31,
-          "p90": 4.54
+          "p10": -7.74,
+          "median": -0.32,
+          "p90": 4.5
         },
         "returns21dPct": {
-          "p10": -9.63,
-          "median": -0.28,
-          "p90": 9.43
+          "p10": -9.62,
+          "median": -0.31,
+          "p90": 9.27
         }
       },
       "projectedPath": {
         "oneWeekPct": {
-          "p10": -4.64,
-          "median": 0.46,
-          "p90": 6.17
+          "p10": -4.79,
+          "median": 0.52,
+          "p90": 6.2
         },
         "oneMonthPct": {
-          "p10": -8.9,
+          "p10": -8.94,
           "median": 1.42,
-          "p90": 14.18
+          "p90": 14.36
         }
       },
       "sizing": {
@@ -3005,9 +2741,9 @@
         "noAddWithoutConfirmation": true
       },
       "blockers": [
-        "validation 21d hit rate 47.3% < 52%",
-        "validation median 21d return -0.28% is not positive",
-        "reward/risk 1.01 < 1.25"
+        "calibrated 21d probability 54.7% < 55%",
+        "validation 21d hit rate 46.9% < 52%",
+        "validation median 21d return -0.31% is not positive"
       ],
       "evidence": [
         "outputs/cache/momentum/price-history.json",
@@ -3016,68 +2752,68 @@
       ]
     },
     {
-      "symbol": "DE",
+      "symbol": "BBY",
       "state": "BLOCKED",
       "confidence": "LOW",
       "cohort": "top10:medium",
-      "asOf": "2026-12-09",
+      "asOf": "2026-12-10",
       "entry": {
-        "low": 656.41,
-        "high": 667.61,
-        "referencePrice": 663.88,
+        "low": 98.91,
+        "high": 100.32,
+        "referencePrice": 99.85,
         "method": "current price ± realized-volatility buffer"
       },
       "invalidation": {
-        "price": 613.79,
-        "riskPct": 7.55,
+        "price": 93.57,
+        "riskPct": 6.29,
         "method": "lower of 50-day mean less 1% or five-day volatility stop"
       },
       "target": {
-        "price": 766.54,
-        "rewardPct": 15.46,
+        "price": 112.72,
+        "rewardPct": 12.89,
         "method": "higher of 20-day high or 1.5x expected 21-day volatility"
       },
       "rewardRisk": 2.05,
       "calibration": {
-        "n": 139,
-        "pPositive21": 0.5532,
-        "pTargetBeforeStop": 0.1844,
+        "n": 137,
+        "pPositive21": 0.5468,
+        "pTargetBeforeStop": 0.1799,
         "returns5dPct": {
-          "p10": -4.64,
-          "median": 0.46,
-          "p90": 6.17
+          "p10": -4.79,
+          "median": 0.52,
+          "p90": 6.2
         },
         "returns21dPct": {
-          "p10": -8.9,
+          "p10": -8.94,
           "median": 1.42,
-          "p90": 14.18
+          "p90": 14.36
         }
       },
       "validation": {
-        "n": 108,
-        "pPositive21": 0.4727,
-        "pTargetBeforeStop": 0.1455,
+        "n": 109,
+        "pPositive21": 0.4685,
+        "pTargetBeforeStop": 0.1441,
         "returns5dPct": {
-          "p10": -7.89,
-          "median": -0.31,
-          "p90": 4.54
+          "p10": -7.74,
+          "median": -0.32,
+          "p90": 4.5
         },
         "returns21dPct": {
-          "p10": -9.63,
-          "median": -0.28,
-          "p90": 9.43
+          "p10": -9.62,
+          "median": -0.31,
+          "p90": 9.27
         }
       },
       "projectedPath": {
         "oneWeekPct": {
-          "p10": -4.64,
-          "median": 0.46,
-          "p90": 6.17
+          "p10": -4.79,
+          "median": 0.52,
+          "p90": 6.2
         },
         "oneMonthPct": {
-          "p10": -8.9,
+          "p10": -8.94,
           "median": 1.42,
-          "p90": 14.18
+          "p90": 14.36
         }
       },
       "sizing": {
@@ -3087,8 +2823,175 @@
         "noAddWithoutConfirmation": true
       },
       "blockers": [
-        "validation 21d hit rate 47.3% < 52%",
-        "validation median 21d return -0.28% is not positive"
+        "calibrated 21d probability 54.7% < 55%",
+        "validation 21d hit rate 46.9% < 52%",
+        "validation median 21d return -0.31% is not positive"
+      ],
+      "evidence": [
+        "outputs/cache/momentum/price-history.json",
+        "outputs/momentum/momentum-state.json",
+        "outputs/momentum/momentum-gate.json"
+      ]
+    },
+    {
+      "symbol": "SJM",
+      "state": "BLOCKED",
+      "confidence": "LOW",
+      "cohort": "top10:medium",
+      "asOf": "2026-12-10",
+      "entry": {
+        "low": 129.88,
+        "high": 131.54,
+        "referencePrice": 130.99,
+        "method": "current price ± realized-volatility buffer"
+      },
+      "invalidation": {
+        "price": 123.58,
+        "riskPct": 5.65,
+        "method": "lower of 50-day mean less 1% or five-day volatility stop"
+      },
+      "target": {
+        "price": 146.16,
+        "rewardPct": 11.59,
+        "method": "higher of 20-day high or 1.5x expected 21-day volatility"
+      },
+      "rewardRisk": 2.05,
+      "calibration": {
+        "n": 137,
+        "pPositive21": 0.5468,
+        "pTargetBeforeStop": 0.1799,
+        "returns5dPct": {
+          "p10": -4.79,
+          "median": 0.52,
+          "p90": 6.2
+        },
+        "returns21dPct": {
+          "p10": -8.94,
+          "median": 1.42,
+          "p90": 14.36
+        }
+      },
+      "validation": {
+        "n": 109,
+        "pPositive21": 0.4685,
+        "pTargetBeforeStop": 0.1441,
+        "returns5dPct": {
+          "p10": -7.74,
+          "median": -0.32,
+          "p90": 4.5
+        },
+        "returns21dPct": {
+          "p10": -9.62,
+          "median": -0.31,
+          "p90": 9.27
+        }
+      },
+      "projectedPath": {
+        "oneWeekPct": {
+          "p10": -4.79,
+          "median": 0.52,
+          "p90": 6.2
+        },
+        "oneMonthPct": {
+          "p10": -8.94,
+          "median": 1.42,
+          "p90": 14.36
+        }
+      },
+      "sizing": {
+        "action": "WATCH",
+        "maxPortfolioRiskPct": 0.25,
+        "maxPositionPct": 1,
+        "noAddWithoutConfirmation": true
+      },
+      "blockers": [
+        "calibrated 21d probability 54.7% < 55%",
+        "validation 21d hit rate 46.9% < 52%",
+        "validation median 21d return -0.31% is not positive"
+      ],
+      "evidence": [
+        "outputs/cache/momentum/price-history.json",
+        "outputs/momentum/momentum-state.json",
+        "outputs/momentum/momentum-gate.json"
+      ]
+    },
+    {
+      "symbol": "CBOE",
+      "state": "BLOCKED",
+      "confidence": "LOW",
+      "cohort": "top10:medium",
+      "asOf": "2026-12-10",
+      "entry": {
+        "low": 372.98,
+        "high": 377.89,
+        "referencePrice": 376.25,
+        "method": "current price ± realized-volatility buffer"
+      },
+      "invalidation": {
+        "price": 334.35,
+        "riskPct": 11.14,
+        "method": "lower of 50-day mean less 1% or five-day volatility stop"
+      },
+      "target": {
+        "price": 421.27,
+        "rewardPct": 11.96,
+        "method": "higher of 20-day high or 1.5x expected 21-day volatility"
+      },
+      "rewardRisk": 1.07,
+      "calibration": {
+        "n": 137,
+        "pPositive21": 0.5468,
+        "pTargetBeforeStop": 0.1799,
+        "returns5dPct": {
+          "p10": -4.79,
+          "median": 0.52,
+          "p90": 6.2
+        },
+        "returns21dPct": {
+          "p10": -8.94,
+          "median": 1.42,
+          "p90": 14.36
+        }
+      },
+      "validation": {
+        "n": 109,
+        "pPositive21": 0.4685,
+        "pTargetBeforeStop": 0.1441,
+        "returns5dPct": {
+          "p10": -7.74,
+          "median": -0.32,
+          "p90": 4.5
+        },
+        "returns21dPct": {
+          "p10": -9.62,
+          "median": -0.31,
+          "p90": 9.27
+        }
+      },
+      "projectedPath": {
+        "oneWeekPct": {
+          "p10": -4.79,
+          "median": 0.52,
+          "p90": 6.2
+        },
+        "oneMonthPct": {
+          "p10": -8.94,
+          "median": 1.42,
+          "p90": 14.36
+        }
+      },
+      "sizing": {
+        "action": "WATCH",
+        "maxPortfolioRiskPct": 0.25,
+        "maxPositionPct": 1,
+        "noAddWithoutConfirmation": true
+      },
+      "blockers": [
+        "calibrated 21d probability 54.7% < 55%",
+        "validation 21d hit rate 46.9% < 52%",
+        "validation median 21d return -0.31% is not positive",
+        "reward/risk 1.07 < 1.25",
+        "invalidation risk 11.1% > 10%"
       ],
       "evidence": [
         "outputs/cache/momentum/price-history.json",
@@ -3101,64 +3004,64 @@
       "state": "BLOCKED",
       "confidence": "LOW",
       "cohort": "top10:medium",
-      "asOf": "2026-12-09",
+      "asOf": "2026-12-10",
       "entry": {
-        "low": 410.58,
-        "high": 413.9,
-        "referencePrice": 412.79,
+        "low": 400.51,
+        "high": 404.09,
+        "referencePrice": 402.89,
         "method": "current price ± realized-volatility buffer"
       },
       "invalidation": {
-        "price": 396.28,
+        "price": 386.78,
         "riskPct": 4,
         "method": "lower of 50-day mean less 1% or five-day volatility stop"
       },
       "target": {
-        "price": 443.21,
-        "rewardPct": 7.37,
+        "price": 435.74,
+        "rewardPct": 8.15,
         "method": "higher of 20-day high or 1.5x expected 21-day volatility"
       },
-      "rewardRisk": 1.84,
+      "rewardRisk": 2.04,
       "calibration": {
-        "n": 139,
-        "pPositive21": 0.5532,
-        "pTargetBeforeStop": 0.1844,
+        "n": 137,
+        "pPositive21": 0.5468,
+        "pTargetBeforeStop": 0.1799,
         "returns5dPct": {
-          "p10": -4.64,
-          "median": 0.46,
-          "p90": 6.17
+          "p10": -4.79,
+          "median": 0.52,
+          "p90": 6.2
         },
         "returns21dPct": {
-          "p10": -8.9,
+          "p10": -8.94,
           "median": 1.42,
-          "p90": 14.18
+          "p90": 14.36
         }
       },
       "validation": {
-        "n": 108,
-        "pPositive21": 0.4727,
-        "pTargetBeforeStop": 0.1455,
+        "n": 109,
+        "pPositive21": 0.4685,
+        "pTargetBeforeStop": 0.1441,
         "returns5dPct": {
-          "p10": -7.89,
-          "median": -0.31,
-          "p90": 4.54
+          "p10": -7.74,
+          "median": -0.32,
+          "p90": 4.5
         },
         "returns21dPct": {
-          "p10": -9.63,
-          "median": -0.28,
-          "p90": 9.43
+          "p10": -9.62,
+          "median": -0.31,
+          "p90": 9.27
         }
       },
       "projectedPath": {
         "oneWeekPct": {
-          "p10": -4.64,
-          "median": 0.46,
-          "p90": 6.17
+          "p10": -4.79,
+          "median": 0.52,
+          "p90": 6.2
         },
         "oneMonthPct": {
-          "p10": -8.9,
+          "p10": -8.94,
           "median": 1.42,
-          "p90": 14.18
+          "p90": 14.36
         }
       },
       "sizing": {
@@ -3168,8 +3071,583 @@
         "noAddWithoutConfirmation": true
       },
       "blockers": [
-        "validation 21d hit rate 47.3% < 52%",
-        "validation median 21d return -0.28% is not positive"
+        "calibrated 21d probability 54.7% < 55%",
+        "validation 21d hit rate 46.9% < 52%",
+        "validation median 21d return -0.31% is not positive"
+      ],
+      "evidence": [
+        "outputs/cache/momentum/price-history.json",
+        "outputs/momentum/momentum-state.json",
+        "outputs/momentum/momentum-gate.json"
+      ]
+    },
+    {
+      "symbol": "CAH",
+      "state": "BLOCKED",
+      "confidence": "LOW",
+      "cohort": "top10:medium",
+      "asOf": "2026-12-10",
+      "entry": {
+        "low": 264.4,
+        "high": 267.79,
+        "referencePrice": 266.66,
+        "method": "current price ± realized-volatility buffer"
+      },
+      "invalidation": {
+        "price": 251.47,
+        "riskPct": 5.7,
+        "method": "lower of 50-day mean less 1% or five-day volatility stop"
+      },
+      "target": {
+        "price": 297.8,
+        "rewardPct": 11.68,
+        "method": "higher of 20-day high or 1.5x expected 21-day volatility"
+      },
+      "rewardRisk": 2.05,
+      "calibration": {
+        "n": 137,
+        "pPositive21": 0.5468,
+        "pTargetBeforeStop": 0.1799,
+        "returns5dPct": {
+          "p10": -4.79,
+          "median": 0.52,
+          "p90": 6.2
+        },
+        "returns21dPct": {
+          "p10": -8.94,
+          "median": 1.42,
+          "p90": 14.36
+        }
+      },
+      "validation": {
+        "n": 109,
+        "pPositive21": 0.4685,
+        "pTargetBeforeStop": 0.1441,
+        "returns5dPct": {
+          "p10": -7.74,
+          "median": -0.32,
+          "p90": 4.5
+        },
+        "returns21dPct": {
+          "p10": -9.62,
+          "median": -0.31,
+          "p90": 9.27
+        }
+      },
+      "projectedPath": {
+        "oneWeekPct": {
+          "p10": -4.79,
+          "median": 0.52,
+          "p90": 6.2
+        },
+        "oneMonthPct": {
+          "p10": -8.94,
+          "median": 1.42,
+          "p90": 14.36
+        }
+      },
+      "sizing": {
+        "action": "WATCH",
+        "maxPortfolioRiskPct": 0.25,
+        "maxPositionPct": 1,
+        "noAddWithoutConfirmation": true
+      },
+      "blockers": [
+        "calibrated 21d probability 54.7% < 55%",
+        "validation 21d hit rate 46.9% < 52%",
+        "validation median 21d return -0.31% is not positive"
+      ],
+      "evidence": [
+        "outputs/cache/momentum/price-history.json",
+        "outputs/momentum/momentum-state.json",
+        "outputs/momentum/momentum-gate.json"
+      ]
+    },
+    {
+      "symbol": "MTD",
+      "state": "BLOCKED",
+      "confidence": "LOW",
+      "cohort": "top10:medium",
+      "asOf": "2026-12-10",
+      "entry": {
+        "low": 1660.82,
+        "high": 1679.53,
+        "referencePrice": 1673.29,
+        "method": "current price ± realized-volatility buffer"
+      },
+      "invalidation": {
+        "price": 1589.64,
+        "riskPct": 5,
+        "method": "lower of 50-day mean less 1% or five-day volatility stop"
+      },
+      "target": {
+        "price": 1844.73,
+        "rewardPct": 10.25,
+        "method": "higher of 20-day high or 1.5x expected 21-day volatility"
+      },
+      "rewardRisk": 2.05,
+      "calibration": {
+        "n": 137,
+        "pPositive21": 0.5468,
+        "pTargetBeforeStop": 0.1799,
+        "returns5dPct": {
+          "p10": -4.79,
+          "median": 0.52,
+          "p90": 6.2
+        },
+        "returns21dPct": {
+          "p10": -8.94,
+          "median": 1.42,
+          "p90": 14.36
+        }
+      },
+      "validation": {
+        "n": 109,
+        "pPositive21": 0.4685,
+        "pTargetBeforeStop": 0.1441,
+        "returns5dPct": {
+          "p10": -7.74,
+          "median": -0.32,
+          "p90": 4.5
+        },
+        "returns21dPct": {
+          "p10": -9.62,
+          "median": -0.31,
+          "p90": 9.27
+        }
+      },
+      "projectedPath": {
+        "oneWeekPct": {
+          "p10": -4.79,
+          "median": 0.52,
+          "p90": 6.2
+        },
+        "oneMonthPct": {
+          "p10": -8.94,
+          "median": 1.42,
+          "p90": 14.36
+        }
+      },
+      "sizing": {
+        "action": "WATCH",
+        "maxPortfolioRiskPct": 0.25,
+        "maxPositionPct": 1,
+        "noAddWithoutConfirmation": true
+      },
+      "blockers": [
+        "calibrated 21d probability 54.7% < 55%",
+        "validation 21d hit rate 46.9% < 52%",
+        "validation median 21d return -0.31% is not positive"
+      ],
+      "evidence": [
+        "outputs/cache/momentum/price-history.json",
+        "outputs/momentum/momentum-state.json",
+        "outputs/momentum/momentum-gate.json"
+      ]
+    },
+    {
+      "symbol": "VLTO",
+      "state": "BLOCKED",
+      "confidence": "LOW",
+      "cohort": "top10:medium",
+      "asOf": "2026-12-10",
+      "entry": {
+        "low": 114.76,
+        "high": 115.82,
+        "referencePrice": 115.47,
+        "method": "current price ± realized-volatility buffer"
+      },
+      "invalidation": {
+        "price": 109.21,
+        "riskPct": 5.42,
+        "method": "lower of 50-day mean less 1% or five-day volatility stop"
+      },
+      "target": {
+        "price": 125.2,
+        "rewardPct": 8.43,
+        "method": "higher of 20-day high or 1.5x expected 21-day volatility"
+      },
+      "rewardRisk": 1.56,
+      "calibration": {
+        "n": 137,
+        "pPositive21": 0.5468,
+        "pTargetBeforeStop": 0.1799,
+        "returns5dPct": {
+          "p10": -4.79,
+          "median": 0.52,
+          "p90": 6.2
+        },
+        "returns21dPct": {
+          "p10": -8.94,
+          "median": 1.42,
+          "p90": 14.36
+        }
+      },
+      "validation": {
+        "n": 109,
+        "pPositive21": 0.4685,
+        "pTargetBeforeStop": 0.1441,
+        "returns5dPct": {
+          "p10": -7.74,
+          "median": -0.32,
+          "p90": 4.5
+        },
+        "returns21dPct": {
+          "p10": -9.62,
+          "median": -0.31,
+          "p90": 9.27
+        }
+      },
+      "projectedPath": {
+        "oneWeekPct": {
+          "p10": -4.79,
+          "median": 0.52,
+          "p90": 6.2
+        },
+        "oneMonthPct": {
+          "p10": -8.94,
+          "median": 1.42,
+          "p90": 14.36
+        }
+      },
+      "sizing": {
+        "action": "WATCH",
+        "maxPortfolioRiskPct": 0.25,
+        "maxPositionPct": 1,
+        "noAddWithoutConfirmation": true
+      },
+      "blockers": [
+        "calibrated 21d probability 54.7% < 55%",
+        "validation 21d hit rate 46.9% < 52%",
+        "validation median 21d return -0.31% is not positive"
+      ],
+      "evidence": [
+        "outputs/cache/momentum/price-history.json",
+        "outputs/momentum/momentum-state.json",
+        "outputs/momentum/momentum-gate.json"
+      ]
+    },
+    {
+      "symbol": "CHD",
+      "state": "BLOCKED",
+      "confidence": "LOW",
+      "cohort": "top10:medium",
+      "asOf": "2026-12-10",
+      "entry": {
+        "low": 110.2,
+        "high": 111.13,
+        "referencePrice": 110.82,
+        "method": "current price ± realized-volatility buffer"
+      },
+      "invalidation": {
+        "price": 106.23,
+        "riskPct": 4.14,
+        "method": "lower of 50-day mean less 1% or five-day volatility stop"
+      },
+      "target": {
+        "price": 119.39,
+        "rewardPct": 7.73,
+        "method": "higher of 20-day high or 1.5x expected 21-day volatility"
+      },
+      "rewardRisk": 1.87,
+      "calibration": {
+        "n": 137,
+        "pPositive21": 0.5468,
+        "pTargetBeforeStop": 0.1799,
+        "returns5dPct": {
+          "p10": -4.79,
+          "median": 0.52,
+          "p90": 6.2
+        },
+        "returns21dPct": {
+          "p10": -8.94,
+          "median": 1.42,
+          "p90": 14.36
+        }
+      },
+      "validation": {
+        "n": 109,
+        "pPositive21": 0.4685,
+        "pTargetBeforeStop": 0.1441,
+        "returns5dPct": {
+          "p10": -7.74,
+          "median": -0.32,
+          "p90": 4.5
+        },
+        "returns21dPct": {
+          "p10": -9.62,
+          "median": -0.31,
+          "p90": 9.27
+        }
+      },
+      "projectedPath": {
+        "oneWeekPct": {
+          "p10": -4.79,
+          "median": 0.52,
+          "p90": 6.2
+        },
+        "oneMonthPct": {
+          "p10": -8.94,
+          "median": 1.42,
+          "p90": 14.36
+        }
+      },
+      "sizing": {
+        "action": "WATCH",
+        "maxPortfolioRiskPct": 0.25,
+        "maxPositionPct": 1,
+        "noAddWithoutConfirmation": true
+      },
+      "blockers": [
+        "calibrated 21d probability 54.7% < 55%",
+        "validation 21d hit rate 46.9% < 52%",
+        "validation median 21d return -0.31% is not positive"
+      ],
+      "evidence": [
+        "outputs/cache/momentum/price-history.json",
+        "outputs/momentum/momentum-state.json",
+        "outputs/momentum/momentum-gate.json"
+      ]
+    },
+    {
+      "symbol": "BALL",
+      "state": "BLOCKED",
+      "confidence": "LOW",
+      "cohort": "top10:medium",
+      "asOf": "2026-12-10",
+      "entry": {
+        "low": 63.59,
+        "high": 64.19,
+        "referencePrice": 63.99,
+        "method": "current price ± realized-volatility buffer"
+      },
+      "invalidation": {
+        "price": 61.28,
+        "riskPct": 4.23,
+        "method": "lower of 50-day mean less 1% or five-day volatility stop"
+      },
+      "target": {
+        "price": 69.54,
+        "rewardPct": 8.67,
+        "method": "higher of 20-day high or 1.5x expected 21-day volatility"
+      },
+      "rewardRisk": 2.05,
+      "calibration": {
+        "n": 137,
+        "pPositive21": 0.5468,
+        "pTargetBeforeStop": 0.1799,
+        "returns5dPct": {
+          "p10": -4.79,
+          "median": 0.52,
+          "p90": 6.2
+        },
+        "returns21dPct": {
+          "p10": -8.94,
+          "median": 1.42,
+          "p90": 14.36
+        }
+      },
+      "validation": {
+        "n": 109,
+        "pPositive21": 0.4685,
+        "pTargetBeforeStop": 0.1441,
+        "returns5dPct": {
+          "p10": -7.74,
+          "median": -0.32,
+          "p90": 4.5
+        },
+        "returns21dPct": {
+          "p10": -9.62,
+          "median": -0.31,
+          "p90": 9.27
+        }
+      },
+      "projectedPath": {
+        "oneWeekPct": {
+          "p10": -4.79,
+          "median": 0.52,
+          "p90": 6.2
+        },
+        "oneMonthPct": {
+          "p10": -8.94,
+          "median": 1.42,
+          "p90": 14.36
+        }
+      },
+      "sizing": {
+        "action": "WATCH",
+        "maxPortfolioRiskPct": 0.25,
+        "maxPositionPct": 1,
+        "noAddWithoutConfirmation": true
+      },
+      "blockers": [
+        "calibrated 21d probability 54.7% < 55%",
+        "validation 21d hit rate 46.9% < 52%",
+        "validation median 21d return -0.31% is not positive"
+      ],
+      "evidence": [
+        "outputs/cache/momentum/price-history.json",
+        "outputs/momentum/momentum-state.json",
+        "outputs/momentum/momentum-gate.json"
+      ]
+    },
+    {
+      "symbol": "MAS",
+      "state": "BLOCKED",
+      "confidence": "LOW",
+      "cohort": "top10:medium",
+      "asOf": "2026-12-10",
+      "entry": {
+        "low": 82.57,
+        "high": 83.46,
+        "referencePrice": 83.16,
+        "method": "current price ± realized-volatility buffer"
+      },
+      "invalidation": {
+        "price": 78.62,
+        "riskPct": 5.46,
+        "method": "lower of 50-day mean less 1% or five-day volatility stop"
+      },
+      "target": {
+        "price": 91.28,
+        "rewardPct": 9.77,
+        "method": "higher of 20-day high or 1.5x expected 21-day volatility"
+      },
+      "rewardRisk": 1.79,
+      "calibration": {
+        "n": 137,
+        "pPositive21": 0.5468,
+        "pTargetBeforeStop": 0.1799,
+        "returns5dPct": {
+          "p10": -4.79,
+          "median": 0.52,
+          "p90": 6.2
+        },
+        "returns21dPct": {
+          "p10": -8.94,
+          "median": 1.42,
+          "p90": 14.36
+        }
+      },
+      "validation": {
+        "n": 109,
+        "pPositive21": 0.4685,
+        "pTargetBeforeStop": 0.1441,
+        "returns5dPct": {
+          "p10": -7.74,
+          "median": -0.32,
+          "p90": 4.5
+        },
+        "returns21dPct": {
+          "p10": -9.62,
+          "median": -0.31,
+          "p90": 9.27
+        }
+      },
+      "projectedPath": {
+        "oneWeekPct": {
+          "p10": -4.79,
+          "median": 0.52,
+          "p90": 6.2
+        },
+        "oneMonthPct": {
+          "p10": -8.94,
+          "median": 1.42,
+          "p90": 14.36
+        }
+      },
+      "sizing": {
+        "action": "WATCH",
+        "maxPortfolioRiskPct": 0.25,
+        "maxPositionPct": 1,
+        "noAddWithoutConfirmation": true
+      },
+      "blockers": [
+        "calibrated 21d probability 54.7% < 55%",
+        "validation 21d hit rate 46.9% < 52%",
+        "validation median 21d return -0.31% is not positive"
+      ],
+      "evidence": [
+        "outputs/cache/momentum/price-history.json",
+        "outputs/momentum/momentum-state.json",
+        "outputs/momentum/momentum-gate.json"
+      ]
+    },
+    {
+      "symbol": "VRSN",
+      "state": "BLOCKED",
+      "confidence": "LOW",
+      "cohort": "top10:medium",
+      "asOf": "2026-12-10",
+      "entry": {
+        "low": 320.23,
+        "high": 324.08,
+        "referencePrice": 322.8,
+        "method": "current price ± realized-volatility buffer"
+      },
+      "invalidation": {
+        "price": 305.56,
+        "riskPct": 5.34,
+        "method": "lower of 50-day mean less 1% or five-day volatility stop"
+      },
+      "target": {
+        "price": 358.12,
+        "rewardPct": 10.94,
+        "method": "higher of 20-day high or 1.5x expected 21-day volatility"
+      },
+      "rewardRisk": 2.05,
+      "calibration": {
+        "n": 137,
+        "pPositive21": 0.5468,
+        "pTargetBeforeStop": 0.1799,
+        "returns5dPct": {
+          "p10": -4.79,
+          "median": 0.52,
+          "p90": 6.2
+        },
+        "returns21dPct": {
+          "p10": -8.94,
+          "median": 1.42,
+          "p90": 14.36
+        }
+      },
+      "validation": {
+        "n": 109,
+        "pPositive21": 0.4685,
+        "pTargetBeforeStop": 0.1441,
+        "returns5dPct": {
+          "p10": -7.74,
+          "median": -0.32,
+          "p90": 4.5
+        },
+        "returns21dPct": {
+          "p10": -9.62,
+          "median": -0.31,
+          "p90": 9.27
+        }
+      },
+      "projectedPath": {
+        "oneWeekPct": {
+          "p10": -4.79,
+          "median": 0.52,
+          "p90": 6.2
+        },
+        "oneMonthPct": {
+          "p10": -8.94,
+          "median": 1.42,
+          "p90": 14.36
+        }
+      },
+      "sizing": {
+        "action": "WATCH",
+        "maxPortfolioRiskPct": 0.25,
+        "maxPositionPct": 1,
+        "noAddWithoutConfirmation": true
+      },
+      "blockers": [
+        "calibrated 21d probability 54.7% < 55%",
+        "validation 21d hit rate 46.9% < 52%",
+        "validation median 21d return -0.31% is not positive"
       ],
       "evidence": [
         "outputs/cache/momentum/price-history.json",
@@ -3179,8 +3657,8 @@
     }
   ],
   "ledgerScorecard": {
-    "total": 228,
-    "pending": 124,
+    "total": 240,
+    "pending": 136,
     "scored": 104,
     "positive21HitRate": 0.5481,
     "targetBeforeStopRate": 0.2308

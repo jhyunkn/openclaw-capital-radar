@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-11T14:01:26.450Z",
-  "sourceStateGeneratedAt": "2026-12-11T13:58:57.177Z",
+  "generatedAt": "2026-12-11T19:05:22.929Z",
+  "sourceStateGeneratedAt": "2026-12-11T18:59:11.733Z",
   "posture": "HOLD / WATCH",
   "freshnessPolicy": {
     "staleBlockedAfterMinutes": 1440,
@@ -8,6 +8,13 @@
     "cadence": "daily refresh / generate:live"
   },
   "actionNow": [
+    {
+      "ticker": "TSLT",
+      "state": "HARD_EXIT_REVIEW",
+      "permission": "NO ADD / REVIEW EXIT",
+      "price": 11.11,
+      "read": "At/below hard-exit review 18.25. Do not treat as bargain."
+    },
     {
       "ticker": "DOGE",
       "state": "HARD_EXIT_REVIEW",
@@ -19,15 +26,8 @@
       "ticker": "CONL",
       "state": "HARD_EXIT_REVIEW",
       "permission": "NO ADD / REVIEW EXIT",
-      "price": 1.4,
+      "price": 1.38,
       "read": "At/below hard-exit review 7.7. Do not treat as bargain."
-    },
-    {
-      "ticker": "TSLT",
-      "state": "HARD_EXIT_REVIEW",
-      "permission": "NO ADD / REVIEW EXIT",
-      "price": 10.86,
-      "read": "At/below hard-exit review 18.25. Do not treat as bargain."
     }
   ],
   "reviewSoon": [
@@ -35,23 +35,72 @@
       "ticker": "TQQQ",
       "state": "TRIM_WATCH_ACTIVE",
       "permission": "NO ADD / WATCH RISK",
-      "price": 44.55
+      "price": 46.47
     },
     {
       "ticker": "BMNR",
       "state": "THESIS_VERIFICATION_REQUIRED",
       "permission": "NO ADD",
-      "price": 11.65
+      "price": 11.32
     }
   ],
   "all": [
     {
-      "ticker": "DOGE",
-      "price": 0.05,
-      "asOf": "2026-12-11T13:58:51.000Z",
+      "ticker": "TSLT",
+      "price": 11.11,
+      "asOf": "2026-12-11T18:57:20.000Z",
       "freshness": {
         "status": "fresh_cycle",
-        "minutesOld": 2.6,
+        "minutesOld": 8,
+        "actionAllowed": true,
+        "note": "Within current refresh cycle."
+      },
+      "signal": "TRIM WATCH",
+      "computedSignal": "TRIM WATCH",
+      "levels": {
+        "entryLow": 20.5,
+        "entryHigh": 22,
+        "addBelow": 20.5,
+        "trimLow": 26,
+        "trimHigh": 28.5,
+        "stop": 19,
+        "hardExit": 18.25,
+        "target": 28,
+        "horizon": "days, not weeks",
+        "current": 11.11,
+        "basis": "fixed tactical levels"
+      },
+      "reaction": {
+        "state": "HARD_EXIT_REVIEW",
+        "permission": "NO ADD / REVIEW EXIT",
+        "priority": 1,
+        "read": "At/below hard-exit review 18.25. Do not treat as bargain."
+      },
+      "strategy": {
+        "posture": "Tactical leveraged TSLA product",
+        "holdUntil": "Hold only with explicit short-term TSLA thesis.",
+        "addWhen": "Add only if TSLA catalyst/support confirms and risk bucket stays small.",
+        "trimWhen": "Trim into sharp TSLA/TSLT rallies.",
+        "exitWhen": "Exit/reduce if TSLA thesis fails or product decay dominates.",
+        "invalidation": "No TSLA catalyst plus daily leverage decay.",
+        "review": "Daily while held."
+      },
+      "confirmation": [
+        "TSLA confirms support/reversal",
+        "levered decay risk budget remains small"
+      ],
+      "context": "TSLA 350.47 (0.75%).",
+      "weightPct": 0.24,
+      "healthScore": 42,
+      "source": "Yahoo Finance chart API (public/unofficial; 1m intraday when available)"
+    },
+    {
+      "ticker": "DOGE",
+      "price": 0.05,
+      "asOf": "2026-12-11T18:57:20.000Z",
+      "freshness": {
+        "status": "fresh_cycle",
+        "minutesOld": 8,
         "actionAllowed": true,
         "note": "Within current refresh cycle."
       },
@@ -91,17 +140,17 @@
         "portfolio fit"
       ],
       "context": null,
-      "weightPct": 1.31,
+      "weightPct": 1.3,
       "healthScore": 64,
       "source": "Yahoo Finance chart API (public/unofficial; 1m intraday when available)"
     },
     {
       "ticker": "CONL",
-      "price": 1.4,
-      "asOf": "2026-12-11T13:58:45.000Z",
+      "price": 1.38,
+      "asOf": "2026-12-11T18:56:40.000Z",
       "freshness": {
         "status": "fresh_cycle",
-        "minutesOld": 2.7,
+        "minutesOld": 8.7,
         "actionAllowed": true,
         "note": "Within current refresh cycle."
       },
@@ -117,7 +166,7 @@
         "hardExit": 7.7,
         "target": 10,
         "horizon": "2–5 trading days",
-        "current": 1.4,
+        "current": 1.38,
         "basis": "fixed tactical levels"
       },
       "reaction": {
@@ -140,82 +189,33 @@
         "BTC risk tone not breaking down",
         "CONL reclaims stop/entry level with volume"
       ],
-      "context": "COIN 99.54 (-7.31%), BTC 46590.31 (-0.61%).",
+      "context": "COIN 98.57 (-2.01%), BTC 46727.45 (-0.32%).",
       "weightPct": 0.08,
       "healthScore": 46,
       "source": "Yahoo Finance chart API (public/unofficial; 1m intraday when available)"
     },
     {
-      "ticker": "TSLT",
-      "price": 10.86,
-      "asOf": "2026-12-11T13:49:40.000Z",
-      "freshness": {
-        "status": "fresh_cycle",
-        "minutesOld": 11.8,
-        "actionAllowed": true,
-        "note": "Within current refresh cycle."
-      },
-      "signal": "TRIM WATCH",
-      "computedSignal": "TRIM WATCH",
-      "levels": {
-        "entryLow": 20.5,
-        "entryHigh": 22,
-        "addBelow": 20.5,
-        "trimLow": 26,
-        "trimHigh": 28.5,
-        "stop": 19,
-        "hardExit": 18.25,
-        "target": 28,
-        "horizon": "days, not weeks",
-        "current": 10.86,
-        "basis": "fixed tactical levels"
-      },
-      "reaction": {
-        "state": "HARD_EXIT_REVIEW",
-        "permission": "NO ADD / REVIEW EXIT",
-        "priority": 1,
-        "read": "At/below hard-exit review 18.25. Do not treat as bargain."
-      },
-      "strategy": {
-        "posture": "Tactical leveraged TSLA product",
-        "holdUntil": "Hold only with explicit short-term TSLA thesis.",
-        "addWhen": "Add only if TSLA catalyst/support confirms and risk bucket stays small.",
-        "trimWhen": "Trim into sharp TSLA/TSLT rallies.",
-        "exitWhen": "Exit/reduce if TSLA thesis fails or product decay dominates.",
-        "invalidation": "No TSLA catalyst plus daily leverage decay.",
-        "review": "Daily while held."
-      },
-      "confirmation": [
-        "TSLA confirms support/reversal",
-        "levered decay risk budget remains small"
-      ],
-      "context": "TSLA 346.12 (-0.83%).",
-      "weightPct": 0.24,
-      "healthScore": 42,
-      "source": "Yahoo Finance chart API (public/unofficial; 1m intraday when available)"
-    },
-    {
       "ticker": "TQQQ",
-      "price": 44.55,
-      "asOf": "2026-12-11T13:58:49.000Z",
+      "price": 46.47,
+      "asOf": "2026-12-11T18:57:23.000Z",
       "freshness": {
         "status": "fresh_cycle",
-        "minutesOld": 2.6,
+        "minutesOld": 8,
         "actionAllowed": true,
         "note": "Within current refresh cycle."
       },
       "signal": "TRIM WATCH",
       "computedSignal": "TRIM WATCH",
       "levels": {
-        "current": 44.55,
-        "entryLow": 40.99,
-        "entryHigh": 42.77,
-        "addBelow": 40.09,
-        "trimLow": 49.9,
-        "trimHigh": 53.46,
-        "stop": 38.31,
-        "hardExit": 36.53,
-        "target": 52.57,
+        "current": 46.47,
+        "entryLow": 42.75,
+        "entryHigh": 44.61,
+        "addBelow": 41.82,
+        "trimLow": 52.05,
+        "trimHigh": 55.76,
+        "stop": 39.96,
+        "hardExit": 38.11,
+        "target": 54.83,
         "horizon": "weeks to quarters",
         "basis": "core dynamic band from current price"
       },
@@ -240,32 +240,32 @@
         "portfolio fit"
       ],
       "context": null,
-      "weightPct": 1.31,
-      "healthScore": 42,
+      "weightPct": 1.36,
+      "healthScore": 46,
       "source": "Yahoo Finance chart API (public/unofficial; 1m intraday when available)"
     },
     {
       "ticker": "BMNR",
-      "price": 11.65,
-      "asOf": "2026-12-11T13:58:02.000Z",
+      "price": 11.32,
+      "asOf": "2026-12-11T18:57:21.000Z",
       "freshness": {
         "status": "fresh_cycle",
-        "minutesOld": 3.4,
+        "minutesOld": 8,
         "actionAllowed": true,
         "note": "Within current refresh cycle."
       },
       "signal": "INVESTIGATE",
       "computedSignal": "INVESTIGATE",
       "levels": {
-        "current": 11.65,
-        "entryLow": 10.25,
-        "entryHigh": 10.83,
+        "current": 11.32,
+        "entryLow": 9.96,
+        "entryHigh": 10.53,
         "addBelow": null,
-        "trimLow": 12.58,
-        "trimHigh": 13.4,
-        "stop": 10.49,
-        "hardExit": 9.9,
-        "target": 13.28,
+        "trimLow": 12.23,
+        "trimHigh": 13.02,
+        "stop": 10.19,
+        "hardExit": 9.62,
+        "target": 12.9,
         "horizon": "days to weeks",
         "basis": "spec dynamic band from current price"
       },
@@ -290,32 +290,32 @@
         "portfolio fit"
       ],
       "context": null,
-      "weightPct": 7.73,
-      "healthScore": 44,
+      "weightPct": 7.46,
+      "healthScore": 48,
       "source": "Yahoo Finance chart API (public/unofficial; 1m intraday when available)"
     },
     {
       "ticker": "AMZN",
-      "price": 250.69,
-      "asOf": "2026-12-11T13:58:48.000Z",
+      "price": 252.8,
+      "asOf": "2026-12-11T18:57:24.000Z",
       "freshness": {
         "status": "fresh_cycle",
-        "minutesOld": 2.6,
+        "minutesOld": 8,
         "actionAllowed": true,
         "note": "Within current refresh cycle."
       },
       "signal": "HOLD",
       "computedSignal": "HOLD",
       "levels": {
-        "current": 251,
-        "entryLow": 231,
-        "entryHigh": 241,
-        "addBelow": 226,
-        "trimLow": 281,
-        "trimHigh": 301,
-        "stop": 216,
-        "hardExit": 206,
-        "target": 296,
+        "current": 253,
+        "entryLow": 233,
+        "entryHigh": 243,
+        "addBelow": 228,
+        "trimLow": 283,
+        "trimHigh": 303,
+        "stop": 217,
+        "hardExit": 207,
+        "target": 298,
         "horizon": "weeks to quarters",
         "basis": "core dynamic band from current price"
       },
@@ -340,132 +340,32 @@
         "portfolio fit"
       ],
       "context": null,
-      "weightPct": 12.31,
-      "healthScore": 70,
-      "source": "Yahoo Finance chart API (public/unofficial; 1m intraday when available)"
-    },
-    {
-      "ticker": "NFLX",
-      "price": 59.47,
-      "asOf": "2026-12-11T13:58:48.000Z",
-      "freshness": {
-        "status": "fresh_cycle",
-        "minutesOld": 2.6,
-        "actionAllowed": true,
-        "note": "Within current refresh cycle."
-      },
-      "signal": "HOLD / WATCH",
-      "computedSignal": "HOLD / WATCH",
-      "levels": {
-        "current": 59.47,
-        "entryLow": 53.52,
-        "entryHigh": 55.9,
-        "addBelow": 51.74,
-        "trimLow": 65.42,
-        "trimHigh": 68.99,
-        "stop": 52.33,
-        "hardExit": 49.95,
-        "target": 68.39,
-        "horizon": "weeks",
-        "basis": "watch dynamic band from current price"
-      },
-      "reaction": {
-        "state": "HOLD_TRACK",
-        "permission": "HOLD / TRACK",
-        "priority": 3,
-        "read": "No immediate reaction trigger; keep tracking."
-      },
-      "strategy": {
-        "posture": "Hold/watch compounder",
-        "holdUntil": "Hold while subscriber/ads/margin story supports valuation.",
-        "addWhen": "Add after pullback or stronger ad-tier/pricing evidence.",
-        "trimWhen": "Trim if valuation expands faster than earnings.",
-        "exitWhen": "Exit review if growth narrative breaks for multiple quarters.",
-        "invalidation": "Ad-tier/pricing no longer offsets content/competition risk.",
-        "review": "Earnings / subs / ads."
-      },
-      "confirmation": [
-        "price zone",
-        "thesis confirmation",
-        "portfolio fit"
-      ],
-      "context": null,
-      "weightPct": 2.19,
-      "healthScore": 70,
-      "source": "Yahoo Finance chart API (public/unofficial; 1m intraday when available)"
-    },
-    {
-      "ticker": "AVGO",
-      "price": 327.1,
-      "asOf": "2026-12-11T13:58:52.000Z",
-      "freshness": {
-        "status": "fresh_cycle",
-        "minutesOld": 2.6,
-        "actionAllowed": true,
-        "note": "Within current refresh cycle."
-      },
-      "signal": "REVIEW",
-      "computedSignal": "REVIEW",
-      "levels": {
-        "current": 327,
-        "entryLow": 301,
-        "entryHigh": 314,
-        "addBelow": 294,
-        "trimLow": 366,
-        "trimHigh": 393,
-        "stop": 281,
-        "hardExit": 268,
-        "target": 386,
-        "horizon": "weeks to quarters",
-        "basis": "core dynamic band from current price"
-      },
-      "reaction": {
-        "state": "HOLD_TRACK",
-        "permission": "HOLD / TRACK",
-        "priority": 3,
-        "read": "No immediate reaction trigger; keep tracking."
-      },
-      "strategy": {
-        "posture": "Needs strategy",
-        "holdUntil": "Define thesis first.",
-        "addWhen": "Do not add until thesis is documented.",
-        "trimWhen": "Trim if risk exceeds conviction.",
-        "exitWhen": "Exit review if thesis cannot be verified.",
-        "invalidation": "Unknown.",
-        "review": "Review manually."
-      },
-      "confirmation": [
-        "price zone",
-        "thesis confirmation",
-        "portfolio fit"
-      ],
-      "context": null,
-      "weightPct": 1.45,
+      "weightPct": 12.33,
       "healthScore": 70,
       "source": "Yahoo Finance chart API (public/unofficial; 1m intraday when available)"
     },
     {
       "ticker": "META",
-      "price": 659.5,
-      "asOf": "2026-12-11T13:58:25.000Z",
+      "price": 684.54,
+      "asOf": "2026-12-11T18:57:22.000Z",
       "freshness": {
         "status": "fresh_cycle",
-        "minutesOld": 3,
+        "minutesOld": 8,
         "actionAllowed": true,
         "note": "Within current refresh cycle."
       },
       "signal": "HOLD",
       "computedSignal": "HOLD",
       "levels": {
-        "current": 660,
-        "entryLow": 607,
-        "entryHigh": 633,
-        "addBelow": 594,
-        "trimLow": 739,
-        "trimHigh": 791,
-        "stop": 567,
-        "hardExit": 541,
-        "target": 778,
+        "current": 685,
+        "entryLow": 630,
+        "entryHigh": 657,
+        "addBelow": 616,
+        "trimLow": 767,
+        "trimHigh": 821,
+        "stop": 589,
+        "hardExit": 561,
+        "target": 808,
         "horizon": "weeks to quarters",
         "basis": "core dynamic band from current price"
       },
@@ -490,32 +390,32 @@
         "portfolio fit"
       ],
       "context": null,
-      "weightPct": 8.1,
-      "healthScore": 70,
+      "weightPct": 8.35,
+      "healthScore": 75,
       "source": "Yahoo Finance chart API (public/unofficial; 1m intraday when available)"
     },
     {
       "ticker": "SPY",
-      "price": 703.48,
-      "asOf": "2026-12-11T13:58:25.000Z",
+      "price": 709.25,
+      "asOf": "2026-12-11T18:57:24.000Z",
       "freshness": {
         "status": "fresh_cycle",
-        "minutesOld": 3,
+        "minutesOld": 8,
         "actionAllowed": true,
         "note": "Within current refresh cycle."
       },
       "signal": "HOLD",
       "computedSignal": "HOLD",
       "levels": {
-        "current": 703,
-        "entryLow": 647,
-        "entryHigh": 675,
-        "addBelow": 633,
-        "trimLow": 788,
-        "trimHigh": 844,
-        "stop": 605,
-        "hardExit": 577,
-        "target": 830,
+        "current": 709,
+        "entryLow": 653,
+        "entryHigh": 681,
+        "addBelow": 638,
+        "trimLow": 794,
+        "trimHigh": 851,
+        "stop": 610,
+        "hardExit": 582,
+        "target": 837,
         "horizon": "weeks to quarters",
         "basis": "core dynamic band from current price"
       },
@@ -540,32 +440,132 @@
         "portfolio fit"
       ],
       "context": null,
-      "weightPct": 44.81,
+      "weightPct": 44.9,
       "healthScore": 78,
       "source": "Yahoo Finance chart API (public/unofficial; 1m intraday when available)"
     },
     {
-      "ticker": "UBER",
-      "price": 60,
-      "asOf": "2026-12-11T13:58:04.000Z",
+      "ticker": "MA",
+      "price": 663.48,
+      "asOf": "2026-12-11T18:57:23.000Z",
       "freshness": {
         "status": "fresh_cycle",
-        "minutesOld": 3.4,
+        "minutesOld": 8,
+        "actionAllowed": true,
+        "note": "Within current refresh cycle."
+      },
+      "signal": "HOLD",
+      "computedSignal": "HOLD",
+      "levels": {
+        "current": 663,
+        "entryLow": 610,
+        "entryHigh": 637,
+        "addBelow": 597,
+        "trimLow": 743,
+        "trimHigh": 796,
+        "stop": 571,
+        "hardExit": 544,
+        "target": 783,
+        "horizon": "weeks to quarters",
+        "basis": "core dynamic band from current price"
+      },
+      "reaction": {
+        "state": "HOLD_TRACK",
+        "permission": "HOLD / TRACK",
+        "priority": 3,
+        "read": "No immediate reaction trigger; keep tracking."
+      },
+      "strategy": {
+        "posture": "Quality compounder / diversifier",
+        "holdUntil": "Hold while payment volume and cross-border spend remain durable.",
+        "addWhen": "Add on quality-stock pullback without accelerating consumer stress.",
+        "trimWhen": "Trim if regulation/consumer stress weakens risk-reward.",
+        "exitWhen": "Exit review if network moat or volume growth deteriorates.",
+        "invalidation": "Network durability no longer supports premium valuation.",
+        "review": "Earnings / consumer data / regulation."
+      },
+      "confirmation": [
+        "price zone",
+        "thesis confirmation",
+        "portfolio fit"
+      ],
+      "context": null,
+      "weightPct": 3.9,
+      "healthScore": 78,
+      "source": "Yahoo Finance chart API (public/unofficial; 1m intraday when available)"
+    },
+    {
+      "ticker": "NFLX",
+      "price": 61.78,
+      "asOf": "2026-12-11T18:57:23.000Z",
+      "freshness": {
+        "status": "fresh_cycle",
+        "minutesOld": 8,
+        "actionAllowed": true,
+        "note": "Within current refresh cycle."
+      },
+      "signal": "HOLD / WATCH",
+      "computedSignal": "HOLD / WATCH",
+      "levels": {
+        "current": 61.78,
+        "entryLow": 55.6,
+        "entryHigh": 58.07,
+        "addBelow": 53.75,
+        "trimLow": 67.96,
+        "trimHigh": 71.66,
+        "stop": 54.37,
+        "hardExit": 51.9,
+        "target": 71.05,
+        "horizon": "weeks",
+        "basis": "watch dynamic band from current price"
+      },
+      "reaction": {
+        "state": "HOLD_TRACK",
+        "permission": "HOLD / TRACK",
+        "priority": 3,
+        "read": "No immediate reaction trigger; keep tracking."
+      },
+      "strategy": {
+        "posture": "Hold/watch compounder",
+        "holdUntil": "Hold while subscriber/ads/margin story supports valuation.",
+        "addWhen": "Add after pullback or stronger ad-tier/pricing evidence.",
+        "trimWhen": "Trim if valuation expands faster than earnings.",
+        "exitWhen": "Exit review if growth narrative breaks for multiple quarters.",
+        "invalidation": "Ad-tier/pricing no longer offsets content/competition risk.",
+        "review": "Earnings / subs / ads."
+      },
+      "confirmation": [
+        "price zone",
+        "thesis confirmation",
+        "portfolio fit"
+      ],
+      "context": null,
+      "weightPct": 2.26,
+      "healthScore": 70,
+      "source": "Yahoo Finance chart API (public/unofficial; 1m intraday when available)"
+    },
+    {
+      "ticker": "AVGO",
+      "price": 352.14,
+      "asOf": "2026-12-11T18:57:25.000Z",
+      "freshness": {
+        "status": "fresh_cycle",
+        "minutesOld": 8,
         "actionAllowed": true,
         "note": "Within current refresh cycle."
       },
       "signal": "REVIEW",
       "computedSignal": "REVIEW",
       "levels": {
-        "current": 60,
-        "entryLow": 55.2,
-        "entryHigh": 57.6,
-        "addBelow": 54,
-        "trimLow": 67.2,
-        "trimHigh": 72,
-        "stop": 51.6,
-        "hardExit": 49.2,
-        "target": 70.8,
+        "current": 352,
+        "entryLow": 324,
+        "entryHigh": 338,
+        "addBelow": 317,
+        "trimLow": 394,
+        "trimHigh": 423,
+        "stop": 303,
+        "hardExit": 289,
+        "target": 416,
         "horizon": "weeks to quarters",
         "basis": "core dynamic band from current price"
       },
@@ -590,17 +590,17 @@
         "portfolio fit"
       ],
       "context": null,
-      "weightPct": 2.65,
-      "healthScore": 60,
+      "weightPct": 1.55,
+      "healthScore": 70,
       "source": "Yahoo Finance chart API (public/unofficial; 1m intraday when available)"
     },
     {
       "ticker": "VRT",
-      "price": 171.76,
-      "asOf": "2026-12-11T13:57:49.000Z",
+      "price": 171.9,
+      "asOf": "2026-12-11T18:57:25.000Z",
       "freshness": {
         "status": "fresh_cycle",
-        "minutesOld": 3.6,
+        "minutesOld": 8,
         "actionAllowed": true,
         "note": "Within current refresh cycle."
       },
@@ -611,7 +611,7 @@
         "entryLow": 158,
         "entryHigh": 165,
         "addBelow": 155,
-        "trimLow": 192,
+        "trimLow": 193,
         "trimHigh": 206,
         "stop": 148,
         "hardExit": 141,
@@ -645,127 +645,27 @@
       "source": "Yahoo Finance chart API (public/unofficial; 1m intraday when available)"
     },
     {
-      "ticker": "VST",
-      "price": 135.6,
-      "asOf": "2026-12-11T13:53:57.000Z",
-      "freshness": {
-        "status": "fresh_cycle",
-        "minutesOld": 7.5,
-        "actionAllowed": true,
-        "note": "Within current refresh cycle."
-      },
-      "signal": "REVIEW",
-      "computedSignal": "REVIEW",
-      "levels": {
-        "current": 136,
-        "entryLow": 122,
-        "entryHigh": 127,
-        "addBelow": 118,
-        "trimLow": 149,
-        "trimHigh": 157,
-        "stop": 119,
-        "hardExit": 114,
-        "target": 156,
-        "horizon": "weeks",
-        "basis": "watch dynamic band from current price"
-      },
-      "reaction": {
-        "state": "HOLD_TRACK",
-        "permission": "HOLD / TRACK",
-        "priority": 3,
-        "read": "No immediate reaction trigger; keep tracking."
-      },
-      "strategy": {
-        "posture": "AI power / electricity demand compounder watch",
-        "holdUntil": "Hold while AI/data-center electricity-demand thesis remains intact and valuation does not outrun power/cash-flow evidence.",
-        "addWhen": "Add only after pullback into defined buy zone or when power-price/contract evidence confirms upside without crowded-extension risk.",
-        "trimWhen": "Trim if power/AI narrative becomes euphoric, valuation outruns earnings/cash-flow, or combined VST+CEG power exposure exceeds risk budget.",
-        "exitWhen": "Exit review if data-center power thesis weakens, regulatory/merchant-power risk rises, or price breaks technical support on distribution volume.",
-        "invalidation": "Power-demand upside fails to translate into durable earnings/cash-flow or position becomes duplicate CEG exposure without better risk/reward.",
-        "review": "Earnings / power pricing / data-center contracts / regulatory headlines."
-      },
-      "confirmation": [
-        "price zone",
-        "thesis confirmation",
-        "portfolio fit"
-      ],
-      "context": null,
-      "weightPct": 3.6,
-      "healthScore": 70,
-      "source": "Yahoo Finance chart API (public/unofficial; 1m intraday when available)"
-    },
-    {
-      "ticker": "MA",
-      "price": 663.34,
-      "asOf": "2026-12-11T13:42:46.000Z",
-      "freshness": {
-        "status": "fresh_cycle",
-        "minutesOld": 18.7,
-        "actionAllowed": true,
-        "note": "Within current refresh cycle."
-      },
-      "signal": "HOLD",
-      "computedSignal": "HOLD",
-      "levels": {
-        "current": 663,
-        "entryLow": 610,
-        "entryHigh": 637,
-        "addBelow": 597,
-        "trimLow": 743,
-        "trimHigh": 796,
-        "stop": 570,
-        "hardExit": 544,
-        "target": 783,
-        "horizon": "weeks to quarters",
-        "basis": "core dynamic band from current price"
-      },
-      "reaction": {
-        "state": "HOLD_TRACK",
-        "permission": "HOLD / TRACK",
-        "priority": 3,
-        "read": "No immediate reaction trigger; keep tracking."
-      },
-      "strategy": {
-        "posture": "Quality compounder / diversifier",
-        "holdUntil": "Hold while payment volume and cross-border spend remain durable.",
-        "addWhen": "Add on quality-stock pullback without accelerating consumer stress.",
-        "trimWhen": "Trim if regulation/consumer stress weakens risk-reward.",
-        "exitWhen": "Exit review if network moat or volume growth deteriorates.",
-        "invalidation": "Network durability no longer supports premium valuation.",
-        "review": "Earnings / consumer data / regulation."
-      },
-      "confirmation": [
-        "price zone",
-        "thesis confirmation",
-        "portfolio fit"
-      ],
-      "context": null,
-      "weightPct": 3.92,
-      "healthScore": 78,
-      "source": "Yahoo Finance chart API (public/unofficial; 1m intraday when available)"
-    },
-    {
       "ticker": "IAU",
-      "price": 70.09,
-      "asOf": "2026-12-11T13:35:00.000Z",
+      "price": 69.96,
+      "asOf": "2026-12-11T18:57:16.000Z",
       "freshness": {
         "status": "fresh_cycle",
-        "minutesOld": 26.4,
+        "minutesOld": 8.1,
         "actionAllowed": true,
         "note": "Within current refresh cycle."
       },
       "signal": "REVIEW",
       "computedSignal": "REVIEW",
       "levels": {
-        "current": 70.09,
-        "entryLow": 64.48,
-        "entryHigh": 67.29,
-        "addBelow": 63.08,
-        "trimLow": 78.5,
-        "trimHigh": 84.11,
-        "stop": 60.28,
-        "hardExit": 57.47,
-        "target": 82.71,
+        "current": 69.96,
+        "entryLow": 64.36,
+        "entryHigh": 67.16,
+        "addBelow": 62.96,
+        "trimLow": 78.36,
+        "trimHigh": 83.95,
+        "stop": 60.17,
+        "hardExit": 57.37,
+        "target": 82.55,
         "horizon": "weeks to quarters",
         "basis": "core dynamic band from current price"
       },
@@ -790,8 +690,108 @@
         "portfolio fit"
       ],
       "context": null,
-      "weightPct": 9.3,
+      "weightPct": 9.22,
       "healthScore": 70,
+      "source": "Yahoo Finance chart API (public/unofficial; 1m intraday when available)"
+    },
+    {
+      "ticker": "VST",
+      "price": 128.65,
+      "asOf": "2026-12-11T18:57:16.000Z",
+      "freshness": {
+        "status": "fresh_cycle",
+        "minutesOld": 8.1,
+        "actionAllowed": true,
+        "note": "Within current refresh cycle."
+      },
+      "signal": "REVIEW",
+      "computedSignal": "REVIEW",
+      "levels": {
+        "current": 129,
+        "entryLow": 116,
+        "entryHigh": 121,
+        "addBelow": 112,
+        "trimLow": 142,
+        "trimHigh": 149,
+        "stop": 113,
+        "hardExit": 108,
+        "target": 148,
+        "horizon": "weeks",
+        "basis": "watch dynamic band from current price"
+      },
+      "reaction": {
+        "state": "HOLD_TRACK",
+        "permission": "HOLD / TRACK",
+        "priority": 3,
+        "read": "No immediate reaction trigger; keep tracking."
+      },
+      "strategy": {
+        "posture": "AI power / electricity demand compounder watch",
+        "holdUntil": "Hold while AI/data-center electricity-demand thesis remains intact and valuation does not outrun power/cash-flow evidence.",
+        "addWhen": "Add only after pullback into defined buy zone or when power-price/contract evidence confirms upside without crowded-extension risk.",
+        "trimWhen": "Trim if power/AI narrative becomes euphoric, valuation outruns earnings/cash-flow, or combined VST+CEG power exposure exceeds risk budget.",
+        "exitWhen": "Exit review if data-center power thesis weakens, regulatory/merchant-power risk rises, or price breaks technical support on distribution volume.",
+        "invalidation": "Power-demand upside fails to translate into durable earnings/cash-flow or position becomes duplicate CEG exposure without better risk/reward.",
+        "review": "Earnings / power pricing / data-center contracts / regulatory headlines."
+      },
+      "confirmation": [
+        "price zone",
+        "thesis confirmation",
+        "portfolio fit"
+      ],
+      "context": null,
+      "weightPct": 3.39,
+      "healthScore": 70,
+      "source": "Yahoo Finance chart API (public/unofficial; 1m intraday when available)"
+    },
+    {
+      "ticker": "UBER",
+      "price": 60.24,
+      "asOf": "2026-12-11T18:57:18.000Z",
+      "freshness": {
+        "status": "fresh_cycle",
+        "minutesOld": 8.1,
+        "actionAllowed": true,
+        "note": "Within current refresh cycle."
+      },
+      "signal": "REVIEW",
+      "computedSignal": "REVIEW",
+      "levels": {
+        "current": 60.24,
+        "entryLow": 55.42,
+        "entryHigh": 57.83,
+        "addBelow": 54.22,
+        "trimLow": 67.47,
+        "trimHigh": 72.29,
+        "stop": 51.81,
+        "hardExit": 49.4,
+        "target": 71.08,
+        "horizon": "weeks to quarters",
+        "basis": "core dynamic band from current price"
+      },
+      "reaction": {
+        "state": "HOLD_TRACK",
+        "permission": "HOLD / TRACK",
+        "priority": 3,
+        "read": "No immediate reaction trigger; keep tracking."
+      },
+      "strategy": {
+        "posture": "Needs strategy",
+        "holdUntil": "Define thesis first.",
+        "addWhen": "Do not add until thesis is documented.",
+        "trimWhen": "Trim if risk exceeds conviction.",
+        "exitWhen": "Exit review if thesis cannot be verified.",
+        "invalidation": "Unknown.",
+        "review": "Review manually."
+      },
+      "confirmation": [
+        "price zone",
+        "thesis confirmation",
+        "portfolio fit"
+      ],
+      "context": null,
+      "weightPct": 2.65,
+      "healthScore": 64,
       "source": "Yahoo Finance chart API (public/unofficial; 1m intraday when available)"
     }
   ]

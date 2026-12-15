@@ -1,17 +1,17 @@
 {
   "artifact": "dollar-stress-state",
   "version": 1,
-  "generatedAt": "2026-12-15T11:02:42.796Z",
+  "generatedAt": "2026-12-15T13:29:19.681Z",
   "generatedBy": "scripts/generate-dollar-stress-state.cjs",
   "anchorDate": "2026-12-15",
   "coverage": "FULL",
   "partial": false,
   "staleInputs": [],
   "verdict": "NORMAL_RISK_OFF",
-  "verdictLabel": "Equity stress — dollar bid not confirmed",
-  "dollarHaven": "NOT_CONFIRMED",
-  "implication": "Equities are selling off but the dollar is not bid and yields are not rising — this is equity stress first, not a dollar-liquidity event and not a Sell-America pattern.",
-  "whatWouldChange": "A dollar bid (DXY 5d >= +0.3%) confirms NORMAL_RISK_OFF; a falling dollar with yields up >= +10bp flips it to SELL_AMERICA_STRESS.",
+  "verdictLabel": "Normal risk-off — haven bid working",
+  "dollarHaven": "WORKING",
+  "implication": "Equities down, dollar up, Treasury yields down: the classic haven bid is working. Hold dry powder in T-bills; forced selling is not extreme yet.",
+  "whatWouldChange": "Escalates to DOLLAR_LIQUIDITY_STRESS on a DXY 5d spike >= +2.0%, VIX >= 35, or HY OAS widening >= +50bp in 5d. Flips to SELL_AMERICA_STRESS if the dollar starts falling while yields rise into equity weakness.",
   "thresholds": {
     "spyDown5": -1,
     "spyDown20": -3,
@@ -24,18 +24,18 @@
   },
   "inputs": {
     "dxy": {
-      "level": 105.939,
+      "level": 106.037,
       "asOf": "2026-12-15",
-      "change5dPct": 0.255,
-      "change20dPct": 2.189,
+      "change5dPct": 0.347,
+      "change20dPct": 2.283,
       "window5d": {
         "fromDate": "2026-12-10",
         "fromValue": 105.67,
         "toDate": "2026-12-15",
-        "toValue": 105.939,
-        "pctChange": 0.255,
-        "delta": 0.269,
-        "deltaBp": 26.9,
+        "toValue": 106.037,
+        "pctChange": 0.347,
+        "delta": 0.367,
+        "deltaBp": 36.7,
         "spanDays": 5,
         "windowDays": 5
       },
@@ -43,10 +43,10 @@
         "fromDate": "2026-11-25",
         "fromValue": 103.67,
         "toDate": "2026-12-15",
-        "toValue": 105.939,
-        "pctChange": 2.189,
-        "delta": 2.269,
-        "deltaBp": 226.9,
+        "toValue": 106.037,
+        "pctChange": 2.283,
+        "delta": 2.367,
+        "deltaBp": 236.7,
         "spanDays": 20,
         "windowDays": 20
       }
@@ -80,17 +80,17 @@
       }
     },
     "vix": {
-      "level": 24.08,
+      "level": 23.3,
       "asOf": "2026-12-15",
-      "change5dDelta": -2.15,
+      "change5dDelta": -2.93,
       "window5d": {
         "fromDate": "2026-12-10",
         "fromValue": 26.23,
         "toDate": "2026-12-15",
-        "toValue": 24.08,
-        "pctChange": -8.197,
-        "delta": -2.15,
-        "deltaBp": -215,
+        "toValue": 23.3,
+        "pctChange": -11.17,
+        "delta": -2.93,
+        "deltaBp": -293,
         "spanDays": 5,
         "windowDays": 5
       }
@@ -156,9 +156,9 @@
       }
     },
     "gold": {
-      "level": 3723.9,
+      "level": 3730.7,
       "asOf": "2026-12-15",
-      "change5dPct": -0.585
+      "change5dPct": -0.403
     }
   },
   "rules": [

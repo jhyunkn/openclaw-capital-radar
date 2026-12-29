@@ -1,27 +1,27 @@
 {
-  "as_of": "2026-12-29T13:44:04.827Z",
+  "as_of": "2026-12-29T19:13:50.493Z",
   "artifact": "strategy-routing-state",
-  "route_id": "rate_constrained_growth",
-  "route": "rate-constrained growth",
-  "risk_budget": "constrained",
-  "add_permission": "quality_only",
-  "trim_permission": "duration_beta",
-  "opportunity_permission": "quality_discount_only",
-  "confirmation_score": 87,
+  "route_id": "defensive",
+  "route": "defensive",
+  "risk_budget": "reduced",
+  "add_permission": "blocked",
+  "trim_permission": "active",
+  "opportunity_permission": "blocked_until_reclaim",
+  "confirmation_score": 69,
   "market_lens_regime": "defensive pressure",
   "inputs": {
-    "SPX": "SUPPORTIVE",
+    "SPX": "DEFENSIVE",
     "QQQ": "DEFENSIVE",
     "TLT": "DEFENSIVE",
     "BTC": "DEFENSIVE",
     "VIX": "CONTAINED",
-    "operational_chart": "Trend intact but extended"
+    "operational_chart": "Below long-term regime line"
   },
   "permissions": [
     {
       "domain": "Core index / broad equity",
-      "permission": "HOLD / SELECTIVE ADD",
-      "driver": "SPX SUPPORTIVE"
+      "permission": "DEFEND",
+      "driver": "SPX DEFENSIVE"
     },
     {
       "domain": "AI / growth compounders",
@@ -40,22 +40,22 @@
     },
     {
       "domain": "Opportunity promotion",
-      "permission": "QUALITY DISCOUNT ONLY",
-      "driver": "route rate-constrained growth"
+      "permission": "BLOCKED UNTIL RECLAIM",
+      "driver": "route defensive"
     }
   ],
   "blocks": [
+    "SPX below regime support blocks broad adds.",
     "Rate pressure constrains duration/growth multiple expansion."
   ],
   "promotes": [
-    "Broad market trend supports holding core exposure.",
     "Contained volatility supports staying invested."
   ],
   "action_protocol": [
     {
       "rule": "ADD",
-      "permission": "quality_only",
-      "condition": "Only inside ruled buy zones with source tier AUTH/PARTIAL and evidence score high."
+      "permission": "blocked",
+      "condition": "No adds until route improves."
     },
     {
       "rule": "HOLD",
@@ -64,17 +64,17 @@
     },
     {
       "rule": "TRIM",
-      "permission": "duration_beta",
+      "permission": "active",
       "condition": "Trim weak beta or concentration when price enters trim zones or route deteriorates."
     },
     {
       "rule": "PROMOTE OPPORTUNITY",
-      "permission": "quality_discount_only",
+      "permission": "blocked_until_reclaim",
       "condition": "Candidate must match active route and pass evidence/valuation/asymmetry gates."
     },
     {
       "rule": "DEFEND",
-      "permission": "standby",
+      "permission": "active",
       "condition": "Activate if SPX loses defense line or VIX enters stress."
     }
   ],

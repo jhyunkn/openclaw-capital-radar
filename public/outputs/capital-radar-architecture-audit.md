@@ -1,6 +1,6 @@
 # Capital Radar Architecture Audit
 
-Generated: 2026-12-29T22:49:18.498Z
+Generated: 2026-12-30T01:25:07.765Z
 
 ## Layer Coverage
 

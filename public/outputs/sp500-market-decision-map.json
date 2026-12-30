@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-29T22:53:29.270Z",
+  "generatedAt": "2026-12-30T01:21:28.238Z",
   "artifact": "sp500-market-decision-map",
   "version": 1,
   "status": "SOURCE_LIMITED_PUBLIC_MARKET_DATA",
   "purpose": "Annotated market-direction decision map inspired by chart-reader workflows: combine SPY/SPX trend, Nasdaq leadership, breadth, fear/volatility, rates, credit, and portfolio translation.",
   "sourceBoundary": "Uses public/unofficial Yahoo chart candles plus FRED rates/credit from Capital Radar. Fear & Greed is modeled as a required future adapter, not claimed unless sourced.",
-  "headline": "DEFENSIVE_WATCH_REDUCE_BETA: score 35/100",
-  "score": 35,
-  "regime": "DEFENSIVE_WATCH",
-  "decision": "DEFENSIVE_WATCH_REDUCE_BETA",
+  "headline": "RISK_ON_BUT_DO_NOT_CHASE: score 88/100",
+  "score": 88,
+  "regime": "RISK_ON_TREND",
+  "decision": "RISK_ON_BUT_DO_NOT_CHASE",
   "chartPanels": [
     {
       "id": "spy_price_structure",
@@ -19,7 +19,7 @@
         "support/resistance zones",
         "annotated breakout/pullback areas"
       ],
-      "currentRead": "SPY 736.27; 20D 723.13, 50D 737.41, 200D 737.77."
+      "currentRead": "SPY 738.58; 20D 722.96, 50D 737.95, 200D 737.4."
     },
     {
       "id": "momentum",
@@ -28,7 +28,7 @@
         "RSI14",
         "MACD histogram"
       ],
-      "currentRead": "RSI14 54.54, MACD hist 4.35."
+      "currentRead": "RSI14 55.86, MACD hist 4.59."
     },
     {
       "id": "fear_greed_volatility",
@@ -48,7 +48,7 @@
         "IWM vs SPY",
         "proxy basket above 50D/200D"
       ],
-      "currentRead": "53.85% proxy basket above 50D, 38.46% above 200D."
+      "currentRead": "61.54% proxy basket above 50D, 46.15% above 200D."
     },
     {
       "id": "macro_constraints",
@@ -74,37 +74,43 @@
     {
       "points": 8,
       "label": "SPY above 20D trend",
-      "evidence": "price 736.27 > 20D 723.13",
+      "evidence": "price 738.58 > 20D 722.96",
       "implication": "near-term trend constructive"
     },
     {
-      "points": -12,
-      "label": "SPY below 50D trend",
-      "evidence": "price 736.27 < 50D 737.41",
-      "implication": "intermediate trend blocks risk-on"
+      "points": 10,
+      "label": "SPY above 50D trend",
+      "evidence": "price 738.58 > 50D 737.95",
+      "implication": "intermediate trend supports risk"
     },
     {
-      "points": -18,
-      "label": "SPY below 200D regime line",
-      "evidence": "price 736.27 < 200D 737.77",
-      "implication": "bear/regime risk"
+      "points": 8,
+      "label": "SPY above 200D regime line",
+      "evidence": "price 738.58 > 200D 737.4",
+      "implication": "long-term regime intact"
     },
     {
       "points": 2,
       "label": "RSI neutral/usable",
-      "evidence": "RSI14 54.54",
+      "evidence": "RSI14 55.86",
       "implication": "momentum not at an extreme"
     },
     {
       "points": 5,
+      "label": "MACD improving",
+      "evidence": "hist 4.59",
+      "implication": "momentum confirmation"
+    },
+    {
+      "points": 5,
       "label": "Nasdaq leadership",
-      "evidence": "QQQ 20D vs SPY +2.06 pts",
+      "evidence": "QQQ 20D vs SPY +2.84 pts",
       "implication": "growth risk appetite leads"
     },
     {
       "points": -4,
       "label": "Small caps lagging",
-      "evidence": "IWM 20D vs SPY -3.02 pts",
+      "evidence": "IWM 20D vs SPY -3.81 pts",
       "implication": "rally may be narrow"
     },
     {
@@ -130,7 +136,7 @@
     {
       "scenario": "base_case",
       "label": "Trend continues but chase risk is elevated",
-      "probabilityPct": 30,
+      "probabilityPct": 55,
       "conditions": [
         "SPY holds 20D/50D area",
         "VIX remains below stress zone",
@@ -141,7 +147,7 @@
     {
       "scenario": "pullback_case",
       "label": "Healthy pullback / consolidation",
-      "probabilityPct": 35,
+      "probabilityPct": 30,
       "conditions": [
         "RSI cools",
         "SPY retests 20D or 50D",
@@ -181,7 +187,7 @@
     ]
   },
   "portfolioTranslation": {
-    "currentBias": "DEFENSIVE_WATCH_REDUCE_BETA",
+    "currentBias": "RISK_ON_BUT_DO_NOT_CHASE",
     "allowed": [
       "Hold core exposure",
       "Use pullbacks to evaluate evidence-gated adds",
@@ -192,18 +198,18 @@
       "Do not promote opportunities from chart signal alone",
       "Do not add levered products without explicit risk budget"
     ],
-    "rebalanceImplication": "Reduce beta/levered exposure before core quality."
+    "rebalanceImplication": "Maintain exposure, but shift from broad enthusiasm to selective evidence-backed adds."
   },
   "directionRadar": {
     "question": "Is the S&P 500 trend confirming risk-on, setting up a normal pullback, or warning of risk-off?",
-    "answer": "DEFENSIVE_WATCH_REDUCE_BETA",
+    "answer": "RISK_ON_BUT_DO_NOT_CHASE",
     "marketDirectionLikelihoods": {
-      "continuationPct": 30,
-      "pullbackConsolidationPct": 35,
+      "continuationPct": 55,
+      "pullbackConsolidationPct": 30,
       "riskOffBreakdownPct": 15
     },
     "channelRead": "constructive_above_20d",
-    "nextInflection": "SPY remains above 20D by 1.82%; trend is intact while 20D/50D hold.",
+    "nextInflection": "SPY remains above 20D by 2.16%; trend is intact while 20D/50D hold.",
     "invalidation": "Risk-on interpretation weakens if SPY loses 50D with VIX > 22, breadth < 45% above 50D, or credit spreads widen.",
     "confirmation": "Risk-on interpretation strengthens if SPY holds/reclaims 20D after cooling, QQQ leadership persists, VIX stays calm, and breadth expands."
   },
@@ -223,12 +229,12 @@
   "assetBalanceGuidance": [
     {
       "lane": "Core quality / broad equity",
-      "stance": "protect",
+      "stance": "hold / maintain",
       "rule": "Core exposure follows the S&P regime unless credit/volatility confirm stress."
     },
     {
       "lane": "Levered / synthetic beta",
-      "stance": "reduce / block",
+      "stance": "no chase; only after pullback confirmation",
       "rule": "Levered products require 20D/50D support, VIX calm, and explicit stop/invalidation."
     },
     {
@@ -308,39 +314,39 @@
   },
   "data": {
     "sp": {
-      "price": 736.27,
-      "date": "2026-12-29",
-      "sma20": 723.1294999999999,
-      "sma50": 737.4060000000002,
-      "sma100": 752.9538999999999,
-      "sma200": 737.7705000000002,
-      "rsi14": 54.537824601896915,
+      "price": 738.58,
+      "date": "2026-12-28",
+      "sma20": 722.9619999999999,
+      "sma50": 737.9456000000002,
+      "sma100": 753.2767999999998,
+      "sma200": 737.4006000000003,
+      "rsi14": 55.864717522966906,
       "macd": {
-        "line": 0.10936872666832187,
-        "signal": -4.2366331489048905,
-        "histogram": 4.346001875573212,
-        "priorHistogram": 4.591895898431348
+        "line": -0.7312377193668453,
+        "signal": -5.323133617798193,
+        "histogram": 4.591895898431348,
+        "priorHistogram": 4.44238655783589
       },
       "bollinger": {
-        "lower": 691.3679147278508,
-        "mid": 723.1294999999999,
-        "upper": 754.891085272149,
-        "bandwidthPct": 8.784480586713482
+        "lower": 691.444983897583,
+        "mid": 722.9619999999999,
+        "upper": 754.4790161024167,
+        "bandwidthPct": 8.71885828091015
       },
-      "perf5d": 0.6548367692896573,
-      "perf20d": 0.4570758063635827,
-      "perf60d": -4.335793357933582,
-      "drawdownFrom1yHigh": -5.496155771476985
+      "perf5d": 1.538376936718966,
+      "perf20d": 1.4087214411247828,
+      "perf60d": -3.3259597638712557,
+      "drawdownFrom1yHigh": -5.199656008933495
     },
     "qqq": {
-      "perf20d": 2.5176631466990784,
-      "perf60d": -9.9869260119,
-      "relative20dVsSPY": 2.0605873403354957,
+      "perf20d": 4.25198543756431,
+      "perf60d": -8.538738325943696,
+      "relative20dVsSPY": 2.8432639964395268,
       "above50": true
     },
     "iwm": {
-      "perf20d": -2.5657894736842213,
-      "relative20dVsSPY": -3.022865280047804,
+      "perf20d": -2.4033018006501483,
+      "relative20dVsSPY": -3.812023241774931,
       "above50": false
     },
     "volatility": {
@@ -350,29 +356,29 @@
       "state": "CALM"
     },
     "breadth": {
-      "breadth50Pct": 53.85,
-      "breadth200Pct": 38.46,
+      "breadth50Pct": 61.54,
+      "breadth200Pct": 46.15,
       "rows": [
         {
           "symbol": "SPY",
-          "close": 736.27,
-          "above50": false,
-          "above200": false,
-          "perf20": 0.4570758063635827
+          "close": 738.58,
+          "above50": true,
+          "above200": true,
+          "perf20": 1.4087214411247828
         },
         {
           "symbol": "QQQ",
-          "close": 674.72,
+          "close": 678.67,
           "above50": true,
           "above200": false,
-          "perf20": 2.5176631466990784
+          "perf20": 4.25198543756431
         },
         {
           "symbol": "IWM",
-          "close": 266.58,
+          "close": 267.21,
           "above50": false,
           "above200": false,
-          "perf20": -2.5657894736842213
+          "perf20": -2.4033018006501483
         },
         {
           "symbol": "MSFT",
@@ -383,45 +389,45 @@
         },
         {
           "symbol": "AMZN",
-          "close": 273.99,
+          "close": 274.04,
           "above50": true,
           "above200": true,
-          "perf20": 5.893947592177473
+          "perf20": 7.838816307256424
         },
         {
           "symbol": "META",
-          "close": 722.07,
+          "close": 729.11,
           "above50": true,
           "above200": true,
-          "perf20": 13.986455554327758
+          "perf20": 15.923111167641824
         },
         {
           "symbol": "NVDA",
-          "close": 140.11,
+          "close": 141.85,
           "above50": false,
           "above200": false,
-          "perf20": -8.154703375942308
+          "perf20": -5.741245265466155
         },
         {
           "symbol": "AVGO",
-          "close": 397.98,
+          "close": 404.12,
           "above50": true,
           "above200": true,
-          "perf20": 22.719703977798346
+          "perf20": 29.384644938208382
         },
         {
           "symbol": "VRT",
-          "close": 183.45,
+          "close": 187.58,
           "above50": false,
           "above200": false,
-          "perf20": -2.2850751038670625
+          "perf20": 4.963348441609305
         },
         {
           "symbol": "GOOGL",
-          "close": 285.55,
+          "close": 290.16,
           "above50": false,
           "above200": false,
-          "perf20": -3.255861227808654
+          "perf20": 5.528076811172555
         },
         {
           "symbol": "CEG",
@@ -432,17 +438,17 @@
         },
         {
           "symbol": "MA",
-          "close": 683.18,
+          "close": 682.01,
           "above50": true,
           "above200": true,
-          "perf20": 2.924205673652014
+          "perf20": 2.2565071368597645
         },
         {
           "symbol": "NFLX",
-          "close": 63.03,
+          "close": 64.6,
           "above50": true,
           "above200": false,
-          "perf20": 2.35466060409224
+          "perf20": 6.023305432463477
         }
       ]
     },
